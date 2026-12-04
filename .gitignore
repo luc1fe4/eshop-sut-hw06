@@ -1,0 +1,7 @@
+**/node_modules/
+hw06-m5/.npm-cache/
+hw06-m5/.runtime/
+hw06-m5/tmp/
+hw06-m5/postman/local.environment.json
+*.zip
+.DS_Store
