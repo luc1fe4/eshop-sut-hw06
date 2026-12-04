@@ -3,7 +3,7 @@
 - **Hệ thống kiểm thử (SUT):** EShop (`https://github.com/ttbhanh/eshop-sut`)
 - **Public GitHub Repository bài nộp cá nhân:** https://github.com/luc1fe4/eshop-sut-hw06
 - **Phạm vi:** 3 APIs từ 3 Pools — **FR-04** (`GET/PUT /api/users/me`), **FR-11** (`GET /api/orders/my-orders`, `GET /api/orders/:id`), **FR-16** (`POST /api/admin/import-products`).
-- **Trạng thái hiện tại:** Đã phê duyệt 105 test cases AI, bổ sung 15 test cases mở rộng (tổng 120 cases), thực thi Newman + SQLite sidecar, công bố 8 GitHub Issues (`#1`–`#8`), hoàn tất 2 GitHub Actions CI runs (All-Pass & 1-Fail), tái tạo Excel 7 sheets và 3 PDFs. Còn lại 2 hạng mục thủ công chống gian lận (§11: sơ đồ tự vẽ `evidence/generator-diagram.png` và ảnh chụp Postman Desktop Console) trước khi chạy `python scripts/package-zip.py`.
+- **Trạng thái hiện tại:** Đã phê duyệt 105 test cases AI, bổ sung 15 test cases mở rộng (tổng 120 cases), thực thi Newman + SQLite sidecar, công bố 8 GitHub Issues (`#1`–`#8`), hoàn tất 2 GitHub Actions CI runs (All-Pass & 1-Fail), hoàn thiện sơ đồ kiến trúc generator (`docs/generator-diagram.mmd` & `evidence/generator-diagram.png`), tái tạo Excel 7 sheets và 3 PDFs. Còn lại ảnh chụp Postman Desktop Console thật trước khi chạy `python scripts/package-zip.py`.
 
 ## 1. Test Summary Report (§14)
 
@@ -59,6 +59,6 @@ python scripts/package-zip.py   # Đóng gói 23120330_HW06_AI_API_095.zip sau k
 - **OpenAPI 3.0.3 & Audit (Bonus):** `docs/openapi.yaml`, `docs/openapi-audit.md`
 - **Bug Reports & GitHub Issues:** `reports/Bug_Report.md`, `reports/bugs/M5-BUG-01..08.md`, https://github.com/luc1fe4/eshop-sut-hw06/issues
 - **CI/CD:** `../.github/workflows/hw06-m5.yml`, `reports/CI_CD_Report.md`, `evidence/ci-run-pass.png`, `evidence/ci-run-fail.png`
-- **Agent Skill & Generator:** `skills/api-test-generator/SKILL.md`, `docs/generator-design.md`, `docs/diagram-instructions.md`
+- **Agent Skill & Generator:** `skills/api-test-generator/SKILL.md`, `docs/generator-design.md`, `docs/generator-diagram.mmd`, `evidence/generator-diagram.png`
 - **Git Commit Log:** `git-commit-log.txt`
 - **Checklist hoàn tất trước khi nộp:** `submission-checklist.md`

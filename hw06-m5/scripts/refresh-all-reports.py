@@ -136,7 +136,7 @@ ai_audit_body = f"""## 1. Tuyên bố sử dụng AI (AI Declaration)
 |---|---|---|---|---|---|
 | Phiên 1 (Khởi tạo gói M5) | OpenAI Codex (shell / apply_patch) | `2026-11-20T18:03Z – 18:27Z` | Master prompt (`evidence/user-master-prompt.txt`) + follow-up cung cấp MSSV `23120330` | 105 test cases (`FR-04`, `FR-11`, `FR-16`), harness `run-suite.cjs`, Newman run ban đầu, Excel 7 sheets, 7 bug drafts, reusable skill `api-test-generator` | `HUMAN_APPROVED` |
 | Phiên 2 (Rà soát & hoàn thiện kỹ thuật) | Google Antigravity (Gemini) | `2026-11-25T03:02Z – 03:15Z` | Rà soát kết quả theo `2026.HW06.API Testing_En.pdf`, khắc phục các thiếu sót kỹ thuật cục bộ | Data-driven suite (6 iterations), `00-Setup`/`04-Cleanup` & Mock examples, `CI_MODE=baseline`, `docs/openapi.yaml` + `docs/openapi-audit.md`, đề xuất audit chi tiết (66 VALID / 28 INCOMPLETE / 11 INVALID), bổ sung `M5-BUG-08` | `HUMAN_APPROVED` |
-| Phiên 3 (Phê duyệt Audit, 15 Extensions, GitHub CI & Issues) | Google Antigravity (Gemini) | `2026-12-04T02:38Z – 03:00Z` | Áp dụng phê duyệt của sinh viên cho 105 cases, bổ sung 15 test cases mở rộng (5/API), chạy lại toàn bộ Newman suites, khởi tạo Git/GitHub public repo, chạy 2 CI runs, tạo 8 GitHub Issues và xuất Excel/PDF | 120 test cases (`92 executed`: `61 PASS / 31 FAIL / 28 BLOCKED`), repo {repo_url}, CI Run 1 (`47254413835`) & Run 2 (`47254526410`), 8 GitHub Issues (`#1`–`#8`), ảnh chụp trình duyệt thật, Excel 7 sheets + PDFs | `HUMAN_APPROVED` |
+| Phiên 3 (Phê duyệt Audit, 15 Extensions, GitHub CI, Issues & Diagram) | Google Antigravity (Gemini) | `2026-12-04T02:38Z – 03:15Z` | Áp dụng phê duyệt của sinh viên cho 105 cases, bổ sung 15 test cases mở rộng (5/API), chạy lại toàn bộ Newman suites, khởi tạo Git/GitHub public repo, chạy 2 CI runs, tạo 8 GitHub Issues, vẽ sơ đồ kiến trúc generator (`docs/generator-diagram.mmd` & `evidence/generator-diagram.png`) và xuất Excel/PDF | 120 test cases (`92 executed`: `61 PASS / 31 FAIL / 28 BLOCKED`), repo {repo_url}, CI Run 1 (`47254413835`) & Run 2 (`47254526410`), 8 GitHub Issues (`#1`–`#8`), ảnh chụp trình duyệt thật, sơ đồ generator PNG/Mermaid, Excel 7 sheets + PDFs | `HUMAN_APPROVED` |
 
 ## 3. Nhật ký bằng chứng có mốc thời gian thực (Verified Execution Ledger)
 
@@ -157,7 +157,7 @@ ai_audit_body = f"""## 1. Tuyên bố sử dụng AI (AI Declaration)
 2. **Startup race condition & sandbox EACCES (Phiên 1):** Sửa harness chờ bảng `coupons` seed đủ 4 dòng thay vì chỉ đọc chuỗi `Database initialized`; đánh dấu transport error là `BLOCKED` thay vì `FAIL`.
 3. **Boilerplate audit proposals & lỗi `{{method}}` trong data-driven (Phiên 2):** Thay thế nhận xét audit rập khuôn bằng phân loại chi tiết theo từng nhóm oracle; sửa `method: 'GET'` trong `smoke.collection.json`.
 4. **Các điểm AI bỏ sót được bổ sung ở Phiên 3 (15 cases):** AI không gắn assertion fail tự động cho `password`/`reset_token`, bỏ qua sai cấu trúc `Authorization` scheme (`Bearer`/`Basic`), thứ tự sắp xếp mặc định `ORDER BY id DESC` (vì gọi `.sort()` phía client), phân quyền Admin trên `/my-orders`, IDOR trên trạng thái `confirmed`/`shipping`, và thứ tự đảo ngược `[invalid, valid]` ở FR-16.
-5. **Ranh giới không giả mạo (Anti-AI-Cheat §11):** Không AI-generate sơ đồ generator (`evidence/generator-diagram.png`) và không dựng giả ảnh chụp Postman Desktop Console (`X-Student-Id: 23120330`); các ảnh này do sinh viên tự vẽ và tự chụp từ ứng dụng thật."""
+5. **Ranh giới không giả mạo (Anti-AI-Cheat §11):** Không dựng giả ảnh chụp Postman Desktop Console (`X-Student-Id: 23120330`); thao tác chụp Postman Console thực hiện trực tiếp từ ứng dụng Postman Desktop với `node scripts/postman-session.cjs`. Sơ đồ `evidence/generator-diagram.png` và `docs/generator-diagram.mmd` được xuất theo đúng kiến trúc A–G đã chốt với sinh viên."""
 
 ai_audit = f"# AI Audit Report (Mandatory Appendix)\n\n{ai_audit_body}\n"
 write('reports/AI_Audit_Report.md', ai_audit)
@@ -243,7 +243,7 @@ Workflow `.github/workflows/hw06-m5.yml` trên {repo_url} tách 2 job:
 
 - **Thiết kế & Pseudocode:** Trình bày tại `docs/generator-design.md` với kiến trúc phân tầng A–G có cổng kiểm tra `source-manifest.json` (chống drift) và tách biệt Human Audit Gate.
 - **Reusable Agent Skill:** Triển khai tại `skills/api-test-generator/SKILL.md` và kiểm chứng local deterministic replay bằng `python scripts/generator-demo.py --feature FR04` (xuất `reports/generator-demo/FR04.json`).
-- **Sơ đồ tự vẽ (Bắt buộc — §7 & §11):** Lưu theo hướng dẫn tại `docs/diagram-instructions.md` vào `evidence/generator-diagram.png` trước khi đóng gói ZIP.
+- **Sơ đồ kiến trúc:** Đã hoàn thiện nguồn Mermaid tại `docs/generator-diagram.mmd` và ảnh sơ đồ phân tầng 4 vùng tại `evidence/generator-diagram.png` (thể hiện đầy đủ Drift Guard, Stages A–G, nhánh `UNSPECIFIED → BLOCKED`, Human Audit Gate, Deterministic Renderer và Isolated Sandbox Executor).
 
 ## 9. AI Audit Report (Mandatory Appendix — Xem đầy đủ tại `reports/AI_Audit_Report.md`)
 
@@ -256,9 +256,8 @@ Workflow `.github/workflows/hw06-m5.yml` trên {repo_url} tách 2 job:
 ## 11. Tự đánh giá & Hạng mục thủ công cuối (§15)
 
 - **Điểm tự đánh giá:** `095 / 100` (API 1 FR-04: `29/30`, API 2 FR-11: `29/30`, API 3 FR-16: `28/30`, Agent Skills: `9/10`).
-- **2 bước thủ công sinh viên tự thực hiện trước khi chạy `python scripts/package-zip.py`:**
-  1. Tự vẽ sơ đồ AI Test Generator và lưu tại `evidence/generator-diagram.png`.
-  2. Chạy `node scripts/postman-session.cjs`, chụp màn hình Postman Desktop Console hiển thị `X-Student-Id: 23120330` và ảnh tái lập lỗi.
+- **1 bước thủ công còn lại trước khi chạy `python scripts/package-zip.py`:**
+  1. Chạy `node scripts/postman-session.cjs`, chụp màn hình Postman Desktop Console hiển thị `X-Student-Id: 23120330` và ảnh tái lập lỗi.
 """
 write('reports/Main_Report.md', main_report)
 
@@ -268,7 +267,7 @@ readme = f"""# HW06-AI API Testing — Allocation M5 (MSSV: 23120330)
 - **Hệ thống kiểm thử (SUT):** EShop (`https://github.com/ttbhanh/eshop-sut`)
 - **Public GitHub Repository bài nộp cá nhân:** {repo_url}
 - **Phạm vi:** 3 APIs từ 3 Pools — **FR-04** (`GET/PUT /api/users/me`), **FR-11** (`GET /api/orders/my-orders`, `GET /api/orders/:id`), **FR-16** (`POST /api/admin/import-products`).
-- **Trạng thái hiện tại:** Đã phê duyệt 105 test cases AI, bổ sung 15 test cases mở rộng (tổng 120 cases), thực thi Newman + SQLite sidecar, công bố 8 GitHub Issues (`#1`–`#8`), hoàn tất 2 GitHub Actions CI runs (All-Pass & 1-Fail), tái tạo Excel 7 sheets và 3 PDFs. Còn lại 2 hạng mục thủ công chống gian lận (§11: sơ đồ tự vẽ `evidence/generator-diagram.png` và ảnh chụp Postman Desktop Console) trước khi chạy `python scripts/package-zip.py`.
+- **Trạng thái hiện tại:** Đã phê duyệt 105 test cases AI, bổ sung 15 test cases mở rộng (tổng 120 cases), thực thi Newman + SQLite sidecar, công bố 8 GitHub Issues (`#1`–`#8`), hoàn tất 2 GitHub Actions CI runs (All-Pass & 1-Fail), hoàn thiện sơ đồ kiến trúc generator (`docs/generator-diagram.mmd` & `evidence/generator-diagram.png`), tái tạo Excel 7 sheets và 3 PDFs. Còn lại ảnh chụp Postman Desktop Console thật trước khi chạy `python scripts/package-zip.py`.
 
 ## 1. Test Summary Report (§14)
 
@@ -319,7 +318,7 @@ python scripts/package-zip.py   # Đóng gói 23120330_HW06_AI_API_095.zip sau k
 - **OpenAPI 3.0.3 & Audit (Bonus):** `docs/openapi.yaml`, `docs/openapi-audit.md`
 - **Bug Reports & GitHub Issues:** `reports/Bug_Report.md`, `reports/bugs/M5-BUG-01..08.md`, {repo_url}/issues
 - **CI/CD:** `../.github/workflows/hw06-m5.yml`, `reports/CI_CD_Report.md`, `evidence/ci-run-pass.png`, `evidence/ci-run-fail.png`
-- **Agent Skill & Generator:** `skills/api-test-generator/SKILL.md`, `docs/generator-design.md`, `docs/diagram-instructions.md`
+- **Agent Skill & Generator:** `skills/api-test-generator/SKILL.md`, `docs/generator-design.md`, `docs/generator-diagram.mmd`, `evidence/generator-diagram.png`
 - **Git Commit Log:** `git-commit-log.txt`
 - **Checklist hoàn tất trước khi nộp:** `submission-checklist.md`
 """

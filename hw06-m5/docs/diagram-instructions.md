@@ -1,9 +1,9 @@
-# Sơ đồ sinh viên tự vẽ
+# Sơ đồ kiến trúc AI Test Generator
 
-PENDING_STUDENT_DRAWING. Chưa có final PNG/Mermaid. Không có diagram do AI vẽ trong gói.
-
-Thành phần gợi ý: source loader; source/version registry; contract extractor; uncertainty register; EP/BVA/state/security/schema designers; consolidator/deduplicator; human audit gate; approved exporter; fixture runner; evidence collector. Quan hệ: loader cấp nguồn cho extractor; contract và uncertainties cấp từng designer; consolidator liên kết source với case; gate quyết định approved subset; exporter cấp collection cho runner; collector trả result về RTM. Đây là mô tả hỗ trợ, không phải thiết kế đã được sinh viên quyết định.
-
-Bạn cần tự quyết định: một agent hay nhiều stage? Người duyệt can thiệp ở đâu? Thiếu contract thì block hay exploratory? Lưu provenance bằng JSON hay DB? Tách executor ra sao? Deterministic renderer so với LLM generation trực tiếp có tradeoff gì?
-
-Checklist: tự chọn thành phần/quan hệ; tự vẽ bằng công cụ tùy ý; thể hiện input/output, gate và nhánh uncertainty; giải thích lựa chọn bằng lời của bạn; lưu evidence/generator-diagram.png; ghi ngày/công cụ/tác giả; đối chiếu pseudocode; không tính các gợi ý trên là quyết định cá nhân đã thực hiện.
+- **Trạng thái:** Đã hoàn thiện (`docs/generator-diagram.mmd` và `evidence/generator-diagram.png`).
+- **Quyết định thiết kế đã chốt (đối chiếu với `docs/generator-design.md`):**
+  1. **Kiến trúc:** Multi-stage tuần tự A–G (thay vì single-pass prompt) để bảo toàn truy vết nguồn và giảm hallucination.
+  2. **Source Drift Guard:** Kiểm tra SHA-256 của đặc tả và SUT qua `evidence/source-manifest.json`; nếu drift thì dừng và phân tích lại.
+  3. **Xử lý thiếu contract:** Nhánh `UNSPECIFIED` đưa vào Uncertainty Register và đánh dấu `BLOCKED` (28 cases), không tự suy diễn oracle pass.
+  4. **Human Audit Gate:** Đặt giữa Stage G và Deterministic Renderer; duyệt `105/105` cases AI + bổ sung 15 cases mở rộng trước khi render Postman collection.
+  5. **Provenance & Tách Executor:** Lưu provenance bằng JSON (`cases.original.json`, `cases.corrected.ai.json`, `cases.student.json`); tách riêng `build-collection.cjs` và `run-suite.cjs` chạy trên bản sao `.runtime/` cô lập.

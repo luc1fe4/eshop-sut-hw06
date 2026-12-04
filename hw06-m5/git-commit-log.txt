@@ -1,4 +1,59 @@
-﻿commit 6371304e25c63ba0c07d233e65f77c3e8e344ccd (HEAD -> main, origin/main)
+﻿commit 6d15d611843595dba575b21a81ffd8658370711b (HEAD -> main, origin/main)
+Author: Le Cong Phuc <lcphuc.1105@gmail.com>
+Date:   2026-12-04 09:57:03 +0700
+
+    docs(hw06): restore CI baseline and finalize reports, Excel, PDFs, issues, and CI evidence
+
+ .github/workflows/hw06-m5.yml               |   2 +-
+ hw06-m5/README.md                           |  52 ++--
+ hw06-m5/evidence/ci-run-fail.png            | Bin 0 -> 163253 bytes
+ hw06-m5/evidence/ci-run-pass.png            | Bin 0 -> 166479 bytes
+ hw06-m5/evidence/github-issue-m5-bug-02.png | Bin 0 -> 237344 bytes
+ hw06-m5/evidence/github-issues-list.png     | Bin 0 -> 234126 bytes
+ hw06-m5/evidence/source-manifest.json       |  15 +-
+ hw06-m5/git-commit-log.txt                  | 412 +++++++++++++++++++++++++++-
+ hw06-m5/reports/AI_Audit_Report.md          |  22 +-
+ hw06-m5/reports/AI_Audit_Report.pdf         | Bin 87956 -> 89780 bytes
+ hw06-m5/reports/AI_Critique.md              |   5 +
+ hw06-m5/reports/AI_Critique.pdf             | Bin 0 -> 80999 bytes
+ hw06-m5/reports/AI_Critique_Draft.md        |   4 +-
+ hw06-m5/reports/AI_Critique_Draft.pdf       | Bin 81470 -> 81005 bytes
+ hw06-m5/reports/Bug_Report.md               |  50 ++--
+ hw06-m5/reports/CI_CD_Report.md             |  26 +-
+ hw06-m5/reports/Main_Report.md              | 134 +++++----
+ hw06-m5/reports/Main_Report.pdf             | Bin 105850 -> 107874 bytes
+ hw06-m5/reports/Test_Cases.xlsx             | Bin 42020 -> 46871 bytes
+ hw06-m5/reports/bugs.json                   |  50 ++--
+ hw06-m5/reports/bugs/M5-BUG-01.md           |   8 +-
+ hw06-m5/reports/bugs/M5-BUG-02.md           |  10 +-
+ hw06-m5/reports/bugs/M5-BUG-03.md           |   8 +-
+ hw06-m5/reports/bugs/M5-BUG-04.md           |  10 +-
+ hw06-m5/reports/bugs/M5-BUG-05.md           |  14 +-
+ hw06-m5/reports/bugs/M5-BUG-06.md           |   8 +-
+ hw06-m5/reports/bugs/M5-BUG-07.md           |  10 +-
+ hw06-m5/reports/bugs/M5-BUG-08.md           |  10 +-
+ hw06-m5/reports/critique-word-count.json    |   2 +-
+ hw06-m5/reports/deliverable-validation.json |  38 ++-
+ hw06-m5/reports/generator-demo/FR04.json    |   2 +-
+ hw06-m5/reports/issue-drafts/M5-BUG-01.md   |   9 +-
+ hw06-m5/reports/issue-drafts/M5-BUG-02.md   |  11 +-
+ hw06-m5/reports/issue-drafts/M5-BUG-03.md   |   9 +-
+ hw06-m5/reports/issue-drafts/M5-BUG-04.md   |  11 +-
+ hw06-m5/reports/issue-drafts/M5-BUG-05.md   |  15 +-
+ hw06-m5/reports/issue-drafts/M5-BUG-06.md   |   9 +-
+ hw06-m5/reports/issue-drafts/M5-BUG-07.md   |  11 +-
+ hw06-m5/reports/issue-drafts/M5-BUG-08.md   |  11 +-
+ hw06-m5/reports/pdf-validation.json         |  16 +-
+ hw06-m5/reports/test-summary.md             |  24 +-
+ hw06-m5/scripts/build-pdfs.py               | 159 +++++++----
+ hw06-m5/scripts/build-workbook.py           | 270 ++++++++++++++++++
+ hw06-m5/scripts/package-zip.py              |  57 ++++
+ hw06-m5/scripts/refresh-all-reports.py      | 248 +++++++++--------
+ hw06-m5/scripts/verify-deliverables.py      |  30 +-
+ hw06-m5/submission-checklist.md             |  28 +-
+ 47 files changed, 1316 insertions(+), 494 deletions(-)
+
+commit 6371304e25c63ba0c07d233e65f77c3e8e344ccd
 Author: Le Cong Phuc <lcphuc.1105@gmail.com>
 Date:   2026-12-04 09:49:14 +0700
 

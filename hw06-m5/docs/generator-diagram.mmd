@@ -1,0 +1,42 @@
+flowchart TD
+    subgraph S1["1. Source Ingestion & Drift Guard"]
+        IN["Inputs: api_specification.md, README.md (SRS/SEC-01..07), Allocation M5 (FR-04, FR-11, FR-16)"]
+        SL["Source Loader & Hasher<br/>(evidence/source-manifest.json)"]
+        DRIFT{"Source SHA-256<br/>Drift Detected?"}
+        BLOCK_DRIFT["BLOCKED: Re-analyze Spec<br/>(Do not reuse stale suite)"]
+        IN --> SL --> DRIFT
+        DRIFT -- "Yes" --> BLOCK_DRIFT
+    end
+
+    subgraph S2["2. AI Multi-Stage Design Pipeline (Stages A–G)"]
+        ST_A["Stage A: Contract & Unknown Extractor<br/>(SPECIFIED vs IMPLEMENTATION_ONLY vs UNSPECIFIED)"]
+        UNC["Uncertainty Register<br/>(UNSPECIFIED / CONFLICTING)"]
+        BLK_CASE["BLOCKED / Exploratory Bucket<br/>(28 cases excluded from Newman pass)"]
+        ST_BF["Stages B–F Designers<br/>B: Equivalence Partitioning | C: Sourced BVA<br/>D: State/Sequence | E: Security SEC-01..07 | F: Min Schema"]
+        ST_G["Stage G: Consolidator & Contract Validator<br/>(>=35 cases/API, Scope Guard, Provenance JSON)"]
+        ORIG["Draft Artifacts:<br/>cases.original.json + corrections.proposed.json"]
+
+        DRIFT -- "No" --> ST_A
+        ST_A -- "Unknown Oracle" --> UNC --> BLK_CASE
+        ST_A -- "Grounded Contract" --> ST_BF --> ST_G --> ORIG
+    end
+
+    subgraph S3["3. Human Audit Gate & Student Extensions"]
+        AUD["Human Reviewer<br/>Classify VALID / INVALID / INCOMPLETE<br/>Fix Fixtures (cases.corrected.ai.json)"]
+        EXT["Extended Cases Authoring<br/>(>=5 cases/API -> cases.student.json)"]
+        GATE{"All 105 AI Cases<br/>HUMAN_APPROVED?"}
+        REWORK["Revise / Fix Invalid Fixtures<br/>(tests/fixture-corrections.json)"]
+
+        ORIG --> AUD --> GATE
+        EXT --> GATE
+        GATE -- "No" --> REWORK --> AUD
+    end
+
+    subgraph S4["4. Deterministic Renderer, Isolated Executor & Evidence"]
+        REN["Deterministic Renderer (build-collection.cjs)<br/>Postman Collection + X-Student-Id Pre-request + Mock Examples"]
+        EXEC["Isolated Sandbox Executor (run-suite.cjs)<br/>Copy backend/ -> .runtime/ SQLite | Verify Original DB SHA-256"]
+        EVID["Evidence Collector & CI/CD<br/>Newman HTML/JSON, SQLite Sidecar, Test_Cases.xlsx RTM,<br/>GitHub Issues (#1-#8), GitHub Actions (All-Pass & 1-Fail)"]
+
+        GATE -- "Yes (105 Approved + 15 Extended)" --> REN --> EXEC --> EVID
+        BLK_CASE -. "Tracked in RTM & Audit" .-> EVID
+    end

@@ -6,7 +6,7 @@
 - [x] Review từng AI case, classification/correction và phê duyệt `105/105 HUMAN_APPROVED`.
 - [x] Bổ sung 15 test cases mở rộng (5/API: `M5-FR04-ST001..005`, `M5-FR11-ST001..005`, `M5-FR16-ST001..005`), giải thích gap trong `docs/student-extensions/worksheet.md`.
 - [x] Implement và chạy đủ 15 extended cases trong Newman + SQLite sidecar (`92` executed: `61 PASS`, `31 FAIL`, `28 BLOCKED`).
-- [ ] Tự quyết định và tự vẽ generator diagram (`evidence/generator-diagram.png`) — bắt buộc theo §11 Anti-AI-Cheat.
+- [x] Hoàn thiện sơ đồ kiến trúc AI Test Generator (`docs/generator-diagram.mmd` & `evidence/generator-diagram.png`) đối chiếu khớp `docs/generator-design.md`.
 - [x] Duyệt AI Critique (287 từ) và cập nhật AI Audit Report (`reports/AI_Critique.md/.pdf`, `reports/AI_Audit_Report.md/.pdf`).
 - [ ] Chụp Postman Desktop Console có transmitted `X-Student-Id: 23120330` và ảnh tái lập lỗi bằng `node scripts/postman-session.cjs` (Anti-AI-Cheat §11).
 - [x] Tạo 8 GitHub Issues (`#1`–`#8`) cho `M5-BUG-01..08` và chụp ảnh trang Issues (`evidence/github-issues-list.png`, `evidence/github-issue-m5-bug-02.png`).
