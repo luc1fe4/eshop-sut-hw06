@@ -7,7 +7,7 @@
 | FR-16 (CSV Import) | 35 | 35 | 5 | 30 | 21 | 9 | 10 |
 | **Overall (3 APIs)** | **105** | **105** | **15** | **92** | **61** | **31** | **28** |
 
-- **Primary Full Run:** `reports/newman/2026-12-04T02-46-21-016Z` (`2026-12-04T02:46:38.128Z`)
+- **Primary Full Run:** `reports/newman/2026-12-04T03-16-53-919Z` (`2026-12-04T03:17:08.388Z`)
   - Main HTTP requests: **138** (transport failures: **0**), Newman assertions: **360** (**317 PASS** / **43 FAIL**).
   - Data-driven run (`postman/smoke.collection.json` + `postman/data/smoke.json`): **6** requests / **18** assertions (**100% PASS**).
   - SQLite sidecar checks: **23** assertions (**14 PASS** / **9 FAIL**).

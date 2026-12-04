@@ -1,0 +1,410 @@
+[
+  {
+    "case": "M5-FR16-TC001",
+    "expectedRows": 1,
+    "actualRows": 1,
+    "passed": true,
+    "rows": [
+      {
+        "name": "M5-FR16-TC001-0-M5_IMPORT",
+        "price": 10000,
+        "description": "Mô tả",
+        "imageUrl": "",
+        "category_id": 1
+      }
+    ]
+  },
+  {
+    "case": "M5-FR16-TC002",
+    "expectedRows": 2,
+    "actualRows": 2,
+    "passed": true,
+    "rows": [
+      {
+        "name": "M5-FR16-TC002-0-M5_IMPORT",
+        "price": 10000,
+        "description": "Mô tả",
+        "imageUrl": "",
+        "category_id": 1
+      },
+      {
+        "name": "M5-FR16-TC002-1-M5_IMPORT_2",
+        "price": 20000,
+        "description": "Mô tả",
+        "imageUrl": "",
+        "category_id": 1
+      }
+    ]
+  },
+  {
+    "case": "M5-FR16-TC007",
+    "expectedRows": 0,
+    "actualRows": 1,
+    "passed": false,
+    "rows": [
+      {
+        "name": "M5-FR16-TC007-0-M5_IMPORT",
+        "price": 10000,
+        "description": "Mô tả",
+        "imageUrl": "",
+        "category_id": 1
+      }
+    ]
+  },
+  {
+    "case": "M5-FR16-TC008",
+    "expectedRows": 0,
+    "actualRows": 1,
+    "passed": false,
+    "rows": [
+      {
+        "name": "M5-FR16-TC008-0-M5_IMPORT",
+        "price": 0,
+        "description": "Mô tả",
+        "imageUrl": "",
+        "category_id": 1
+      }
+    ]
+  },
+  {
+    "case": "M5-FR16-TC009",
+    "expectedRows": 0,
+    "actualRows": 1,
+    "passed": false,
+    "rows": [
+      {
+        "name": "M5-FR16-TC009-0-M5_IMPORT",
+        "price": -1,
+        "description": "Mô tả",
+        "imageUrl": "",
+        "category_id": 1
+      }
+    ]
+  },
+  {
+    "case": "M5-FR16-TC010",
+    "expectedRows": 1,
+    "actualRows": 1,
+    "passed": true,
+    "rows": [
+      {
+        "name": "M5-FR16-TC010-0-M5_IMPORT",
+        "price": 0.01,
+        "description": "Mô tả",
+        "imageUrl": "",
+        "category_id": 1
+      }
+    ]
+  },
+  {
+    "case": "M5-FR16-TC011",
+    "expectedRows": 1,
+    "actualRows": 1,
+    "passed": true,
+    "rows": [
+      {
+        "name": "M5-FR16-TC011-0-M5_IMPORT",
+        "price": 1,
+        "description": "Mô tả",
+        "imageUrl": "",
+        "category_id": 1
+      }
+    ]
+  },
+  {
+    "case": "M5-FR16-TC013",
+    "expectedRows": 0,
+    "actualRows": 1,
+    "passed": false,
+    "rows": [
+      {
+        "name": "M5-FR16-TC013-0-M5_IMPORT",
+        "price": "abc",
+        "description": "Mô tả",
+        "imageUrl": "",
+        "category_id": 1
+      }
+    ]
+  },
+  {
+    "case": "M5-FR16-TC014",
+    "expectedRows": 0,
+    "actualRows": 1,
+    "passed": false,
+    "rows": [
+      {
+        "name": "M5-FR16-TC014-0-M5_IMPORT",
+        "price": null,
+        "description": "Mô tả",
+        "imageUrl": "",
+        "category_id": 1
+      }
+    ]
+  },
+  {
+    "case": "M5-FR16-TC018",
+    "expectedRows": 0,
+    "actualRows": 0,
+    "passed": true,
+    "rows": []
+  },
+  {
+    "case": "M5-FR16-TC019",
+    "expectedRows": 0,
+    "actualRows": 0,
+    "passed": true,
+    "rows": []
+  },
+  {
+    "case": "M5-FR16-TC022",
+    "expectedRows": 1,
+    "actualRows": 1,
+    "passed": true,
+    "rows": [
+      {
+        "name": "M5-FR16-TC022-0-M5_IMPORT",
+        "price": 10000,
+        "description": "Cà phê Việt",
+        "imageUrl": "",
+        "category_id": 1
+      }
+    ]
+  },
+  {
+    "case": "M5-FR16-TC023",
+    "expectedRows": 1,
+    "actualRows": 1,
+    "passed": true,
+    "rows": [
+      {
+        "name": "M5-FR16-TC023-0-M5_IMPORT",
+        "price": 10000,
+        "description": "a, \"b\"",
+        "imageUrl": "",
+        "category_id": 1
+      }
+    ]
+  },
+  {
+    "case": "M5-FR16-TC024",
+    "expectedRows": 1,
+    "actualRows": 1,
+    "passed": true,
+    "rows": [
+      {
+        "name": "M5-FR16-TC024-0-M5_IMPORT",
+        "price": 10000,
+        "description": "x'); DROP TABLE products;--",
+        "imageUrl": "",
+        "category_id": 1
+      }
+    ]
+  },
+  {
+    "case": "M5-FR16-TC025",
+    "expectedRows": 1,
+    "actualRows": 1,
+    "passed": true,
+    "rows": [
+      {
+        "name": "M5-FR16-TC025-0-M5_IMPORT",
+        "price": 10000,
+        "description": "=1+1",
+        "imageUrl": "",
+        "category_id": 1
+      }
+    ]
+  },
+  {
+    "case": "M5-FR16-TC026",
+    "expectedRows": 0,
+    "actualRows": 1,
+    "passed": false,
+    "rows": [
+      {
+        "name": "M5-FR16-TC026-0-M5_IMPORT",
+        "price": 10000,
+        "description": "Mô tả",
+        "imageUrl": "",
+        "category_id": 1
+      }
+    ]
+  },
+  {
+    "case": "M5-FR16-TC027",
+    "expectedRows": 0,
+    "actualRows": 2,
+    "passed": false,
+    "rows": [
+      {
+        "name": "M5-FR16-TC027-0-M5_IMPORT",
+        "price": 10000,
+        "description": "Mô tả",
+        "imageUrl": "",
+        "category_id": 1
+      },
+      {
+        "name": "M5-FR16-TC027-1-M5_IMPORT",
+        "price": -1,
+        "description": "Mô tả",
+        "imageUrl": "",
+        "category_id": 1
+      }
+    ]
+  },
+  {
+    "case": "M5-FR16-ST001",
+    "expectedRows": 0,
+    "actualRows": 1,
+    "passed": false,
+    "rows": [
+      {
+        "name": "M5-FR16-ST001-second-valid",
+        "price": 30000,
+        "description": "Valid row second",
+        "imageUrl": "",
+        "category_id": 1
+      }
+    ]
+  },
+  {
+    "case": "M5-FR16-ST002",
+    "expectedRows": 0,
+    "actualRows": 2,
+    "passed": false,
+    "rows": [
+      {
+        "name": "M5-FR16-ST002-unauth-1",
+        "price": 15000,
+        "description": "Unauth",
+        "imageUrl": "",
+        "category_id": 1
+      },
+      {
+        "name": "M5-FR16-ST002-unauth-2",
+        "price": 25000,
+        "description": "Unauth",
+        "imageUrl": "",
+        "category_id": 1
+      }
+    ]
+  },
+  {
+    "case": "M5-FR16-ST003",
+    "expectedRows": 1,
+    "actualRows": 1,
+    "passed": true,
+    "rows": [
+      {
+        "name": "M5-FR16-ST003-high-price",
+        "price": 999999999,
+        "description": "High value item",
+        "imageUrl": "https://example.invalid/p.png",
+        "category_id": 1
+      }
+    ]
+  },
+  {
+    "case": "M5-FR16-ST004",
+    "expectedRows": 5,
+    "actualRows": 5,
+    "passed": true,
+    "rows": [
+      {
+        "name": "M5-FR16-ST004-p1",
+        "price": 10000,
+        "description": "P1",
+        "imageUrl": "",
+        "category_id": 1
+      },
+      {
+        "name": "M5-FR16-ST004-p2",
+        "price": 20000,
+        "description": "P2",
+        "imageUrl": "",
+        "category_id": 2
+      },
+      {
+        "name": "M5-FR16-ST004-p3",
+        "price": 30000,
+        "description": "P3",
+        "imageUrl": "",
+        "category_id": 1
+      },
+      {
+        "name": "M5-FR16-ST004-p4",
+        "price": 40000,
+        "description": "P4",
+        "imageUrl": "",
+        "category_id": 2
+      },
+      {
+        "name": "M5-FR16-ST004-p5",
+        "price": 50000,
+        "description": "P5",
+        "imageUrl": "",
+        "category_id": 1
+      }
+    ]
+  },
+  {
+    "case": "FIXTURE-ORDERS-READONLY",
+    "passed": true,
+    "actual": [
+      {
+        "id": 201,
+        "user_id": 101,
+        "total_amount": 20100,
+        "status": "pending",
+        "shipping_address": "M5 address",
+        "created_at": "2026-01-01 00:00:00"
+      },
+      {
+        "id": 202,
+        "user_id": 101,
+        "total_amount": 20200,
+        "status": "delivered",
+        "shipping_address": "M5 address",
+        "created_at": "2026-01-01 00:00:00"
+      },
+      {
+        "id": 203,
+        "user_id": 102,
+        "total_amount": 20300,
+        "status": "canceled",
+        "shipping_address": "M5 address",
+        "created_at": "2026-01-01 00:00:00"
+      },
+      {
+        "id": 204,
+        "user_id": 101,
+        "total_amount": 20400,
+        "status": "confirmed",
+        "shipping_address": "M5 address",
+        "created_at": "2026-01-01 00:00:00"
+      },
+      {
+        "id": 205,
+        "user_id": 101,
+        "total_amount": 20500,
+        "status": "shipping",
+        "shipping_address": "M5 address",
+        "created_at": "2026-01-01 00:00:00"
+      }
+    ]
+  },
+  {
+    "case": "FR04-OTHER-USER-UNCHANGED",
+    "passed": true,
+    "actual": [
+      {
+        "id": 102,
+        "name": "M5 User 102",
+        "email": "m5-102@example.invalid",
+        "role": "user",
+        "phone": "0912345678",
+        "shipping_address": "M5 baseline"
+      }
+    ]
+  }
+]

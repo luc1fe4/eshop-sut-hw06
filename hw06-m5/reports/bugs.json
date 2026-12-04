@@ -11,7 +11,7 @@
     "status": "CONFIRMED / PUBLISHED_ON_GITHUB",
     "evidence": "reports/newman/2026-12-04T02-46-21-016Z/case-results.json",
     "issue": "https://github.com/luc1fe4/eshop-sut-hw06/issues/1",
-    "screenshot": "NEEDS_EVIDENCE"
+    "screenshot": "evidence/github-issues-list.png"
   },
   {
     "id": "M5-BUG-02",
@@ -25,7 +25,7 @@
     "status": "CONFIRMED / PUBLISHED_ON_GITHUB",
     "evidence": "reports/newman/2026-12-04T02-46-21-016Z/case-results.json",
     "issue": "https://github.com/luc1fe4/eshop-sut-hw06/issues/2",
-    "screenshot": "NEEDS_EVIDENCE"
+    "screenshot": "evidence/postman-bug-repro-fr04.jpg"
   },
   {
     "id": "M5-BUG-03",
@@ -39,7 +39,7 @@
     "status": "CONFIRMED / PUBLISHED_ON_GITHUB",
     "evidence": "reports/newman/2026-12-04T02-46-21-016Z/case-results.json",
     "issue": "https://github.com/luc1fe4/eshop-sut-hw06/issues/3",
-    "screenshot": "NEEDS_EVIDENCE"
+    "screenshot": "evidence/github-issues-list.png"
   },
   {
     "id": "M5-BUG-04",
@@ -53,7 +53,7 @@
     "status": "CONFIRMED / PUBLISHED_ON_GITHUB",
     "evidence": "reports/newman/2026-12-04T02-46-21-016Z/case-results.json",
     "issue": "https://github.com/luc1fe4/eshop-sut-hw06/issues/4",
-    "screenshot": "NEEDS_EVIDENCE"
+    "screenshot": "evidence/github-issues-list.png"
   },
   {
     "id": "M5-BUG-05",
@@ -67,7 +67,7 @@
     "status": "CONFIRMED / PUBLISHED_ON_GITHUB",
     "evidence": "reports/newman/2026-12-04T02-46-21-016Z/case-results.json",
     "issue": "https://github.com/luc1fe4/eshop-sut-hw06/issues/5",
-    "screenshot": "NEEDS_EVIDENCE"
+    "screenshot": "evidence/github-issues-list.png"
   },
   {
     "id": "M5-BUG-06",
@@ -81,7 +81,7 @@
     "status": "CONFIRMED / PUBLISHED_ON_GITHUB",
     "evidence": "reports/newman/2026-12-04T02-46-21-016Z/case-results.json",
     "issue": "https://github.com/luc1fe4/eshop-sut-hw06/issues/6",
-    "screenshot": "NEEDS_EVIDENCE"
+    "screenshot": "evidence/github-issues-list.png"
   },
   {
     "id": "M5-BUG-07",
@@ -95,7 +95,7 @@
     "status": "CONFIRMED / PUBLISHED_ON_GITHUB",
     "evidence": "reports/newman/2026-12-04T02-46-21-016Z/case-results.json",
     "issue": "https://github.com/luc1fe4/eshop-sut-hw06/issues/7",
-    "screenshot": "NEEDS_EVIDENCE"
+    "screenshot": "evidence/github-issues-list.png"
   },
   {
     "id": "M5-BUG-08",
@@ -109,6 +109,6 @@
     "status": "CONFIRMED / PUBLISHED_ON_GITHUB",
     "evidence": "reports/newman/2026-12-04T02-46-21-016Z/case-results.json",
     "issue": "https://github.com/luc1fe4/eshop-sut-hw06/issues/8",
-    "screenshot": "NEEDS_EVIDENCE"
+    "screenshot": "evidence/postman-bug-repro-fr04.jpg"
   }
 ]

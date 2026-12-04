@@ -3,7 +3,7 @@
 - **Hệ thống kiểm thử (SUT):** EShop (`https://github.com/ttbhanh/eshop-sut`)
 - **Public GitHub Repository bài nộp cá nhân:** https://github.com/luc1fe4/eshop-sut-hw06
 - **Phạm vi:** 3 APIs từ 3 Pools — **FR-04** (`GET/PUT /api/users/me`), **FR-11** (`GET /api/orders/my-orders`, `GET /api/orders/:id`), **FR-16** (`POST /api/admin/import-products`).
-- **Trạng thái hiện tại:** Đã phê duyệt 105 test cases AI, bổ sung 15 test cases mở rộng (tổng 120 cases), thực thi Newman + SQLite sidecar, công bố 8 GitHub Issues (`#1`–`#8`), hoàn tất 2 GitHub Actions CI runs (All-Pass & 1-Fail), hoàn thiện sơ đồ kiến trúc generator (`docs/generator-diagram.mmd` & `evidence/generator-diagram.png`), tái tạo Excel 7 sheets và 3 PDFs. Còn lại ảnh chụp Postman Desktop Console thật trước khi chạy `python scripts/package-zip.py`.
+- **Trạng thái hiện tại:** Đã hoàn thiện toàn bộ hạng mục theo yêu cầu: phê duyệt 105 test cases AI, bổ sung 15 test cases mở rộng (tổng 120 cases), thực thi Newman + SQLite sidecar, chụp Postman Desktop Console (`X-Student-Id: 23120330`) & tái lập lỗi FR-04, công bố 8 GitHub Issues (`#1`–`#8`), hoàn tất 2 GitHub Actions CI runs (All-Pass & 1-Fail), hoàn thiện sơ đồ kiến trúc generator (`docs/generator-diagram.mmd` & `evidence/generator-diagram.png`), tái tạo Excel 7 sheets, 3 PDFs và gói nộp `23120330_HW06_AI_API_095.zip`.
 
 ## 1. Test Summary Report (§14)
 

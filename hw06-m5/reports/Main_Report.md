@@ -33,7 +33,7 @@ Hệ thống kiểm thử (SUT) là **EShop** (Node.js / Express 5 / SQLite 3; n
 | **Data-Driven Testing (Iteration Data)** | Đã dùng | `postman/smoke.collection.json` chạy với `postman/data/smoke.json` (6 iterations kiểm tra ownership trên FR-04 và FR-11 cho 3 tài khoản khác nhau). |
 | **Saved Mock Server Examples** | Đã dùng | Lưu sẵn response examples (`200 OK`) cho FR-04, FR-11, FR-16 trong `postman/collection.json` và `docs/openapi.yaml` để tạo Postman Mock Server. |
 | **Newman CLI & HTML Extra Reporters** | Đã dùng | Xuất đồng thời báo cáo CLI, JSON (đã redact secret) và HTML (`suite.html`, `data-driven.html`). |
-| **Postman UI Console Screenshot** | Chờ sinh viên chụp | Chạy `node scripts/postman-session.cjs` trên Postman Desktop để chụp màn hình Console thật theo §11 Anti-AI-Cheat. |
+| **Postman UI Console Screenshot** | Đã chụp | Mở Postman Desktop với `node scripts/postman-session.cjs`, chụp Console hiển thị `X-Student-Id: 23120330` (`evidence/postman-console-x-student-id.jpg`) và tái lập lỗi FR-04 (`evidence/postman-bug-repro-fr04.jpg`). |
 
 ## 4. Phương pháp thiết kế, Kiểm định Audit & Mở rộng (§6.1–6.3)
 
@@ -53,7 +53,7 @@ Hệ thống kiểm thử (SUT) là **EShop** (Node.js / Express 5 / SQLite 3; n
 | FR-16 (CSV Import) | 35 | 35 | 5 | 30 | 21 | 9 | 10 |
 | **Overall (3 APIs)** | **105** | **105** | **15** | **92** | **61** | **31** | **28** |
 
-- **Primary Run:** `reports/newman/2026-12-04T02-46-21-016Z` (`2026-12-04T02:46:38.128Z`) — 138 main HTTP requests (0 transport failures), 360 assertions (317 PASS / 43 FAIL), 6 data-driven requests (18/18 assertions PASS), 23 SQLite sidecar checks (14 PASS / 9 FAIL).
+- **Primary Run:** `reports/newman/2026-12-04T03-16-53-919Z` (`2026-12-04T03:17:08.388Z`) — 138 main HTTP requests (0 transport failures), 360 assertions (317 PASS / 43 FAIL), 6 data-driven requests (18/18 assertions PASS), 23 SQLite sidecar checks (14 PASS / 9 FAIL).
 - **FR-04:** 35 executed (23 PASS / 12 FAIL), 5 BLOCKED. Phát hiện lỗi không validate phone (`M5-BUG-01`), Mass Assignment `role` (`M5-BUG-02`), và lộ `password`/`reset_token` (`M5-BUG-08`).
 - **FR-11:** 27 executed (17 PASS / 10 FAIL), 13 BLOCKED. Phát hiện `GET /api/orders/:id` thiếu JWT (`M5-BUG-03`) và lỗ hổng IDOR đọc đơn người khác (`M5-BUG-04`).
 - **FR-16:** 30 executed (21 PASS / 9 FAIL), 10 BLOCKED. Phát hiện user thường gọi được API Admin (`M5-BUG-05`), không kiểm tra `price > 0` (`M5-BUG-06`), và partial commit khi batch có dòng lỗi (`M5-BUG-07`).
@@ -71,7 +71,7 @@ Hệ thống kiểm thử (SUT) là **EShop** (Node.js / Express 5 / SQLite 3; n
 | `M5-BUG-07` | FR16 | `POST /api/admin/import-products` | Vi phạm tính toàn vẹn giao dịch (All-or-Nothing Rollback) khi batch import có dòng lỗi | High | `backend/server.js:209-240` | [#7](https://github.com/luc1fe4/eshop-sut-hw06/issues/7) |
 | `M5-BUG-08` | FR04 | `GET /api/users/me` | Rò rỉ dữ liệu nhạy cảm (Sensitive Data Exposure): GET /api/users/me trả về password plaintext và reset_token | High | `backend/server.js:113` | [#8](https://github.com/luc1fe4/eshop-sut-hw06/issues/8) |
 
-Chi tiết từng lỗi (kèm lệnh cURL tái lập và gợi ý sửa lỗi) nằm tại `reports/Bug_Report.md`, `reports/bugs/M5-BUG-01..08.md`. Ảnh chụp trang GitHub Issues lưu tại `evidence/github-issues-list.png` và `evidence/github-issue-m5-bug-02.png`.
+Chi tiết từng lỗi (kèm lệnh cURL tái lập và gợi ý sửa lỗi) nằm tại `reports/Bug_Report.md`, `reports/bugs/M5-BUG-01..08.md`. Ảnh chụp trang GitHub Issues lưu tại `evidence/github-issues-list.png`, `evidence/github-issue-m5-bug-02.png` và ảnh tái lập trực tiếp trên Postman Desktop lưu tại `evidence/postman-bug-repro-fr04.jpg`.
 
 ## 7. Tích hợp CI/CD (GitHub Actions)
 
@@ -109,7 +109,7 @@ Workflow `.github/workflows/hw06-m5.yml` trên https://github.com/luc1fe4/eshop-
 | Artifact / Evidence | Timestamp thực tế (UTC) | Mô tả thực thi |
 |---|---|---|
 | `evidence/source-manifest.json` | `recorded_at` trong JSON | SHA-256 của toàn bộ tệp nguồn SUT và `database.sqlite` gốc |
-| `reports/newman/2026-12-04T02-46-21-016Z` | `2026-12-04T02:46:38.128Z` | Full suite (AI + Student): 92 executed (61 PASS, 31 FAIL, 28 BLOCKED), 138 main + 6 data-driven requests, 23 SQLite checks |
+| `reports/newman/2026-12-04T03-16-53-919Z` | `2026-12-04T03:17:08.388Z` | Full suite (AI + Student): 92 executed (61 PASS, 31 FAIL, 28 BLOCKED), 138 main + 6 data-driven requests, 23 SQLite checks |
 | `reports/newman/2026-12-04T02-46-49-355Z` | `2026-12-04T02:46:58.479Z` | CI Baseline Pass (`--ci-baseline`): 61/61 PASS + 6/6 data-driven PASS (`exit 0`) |
 | `reports/newman/2026-12-04T02-46-59-897Z` | `2026-12-04T02:47:09.075Z` | CI Controlled 1-Fail (`--ci-baseline --demo-fail`): 60 PASS / 1 FAIL (`exit 1`) |
 | `reports/newman/2026-11-20T18-08-37-483Z` | `2026-11-20T18:08:39.771Z` | Tái lập độc lập 7 lỗi business/security (11 requests, 27 assertions) |
@@ -131,8 +131,8 @@ Trong quá trình hợp tác với AI cho bài tập HW06 (nhóm M5: FR-04, FR-1
 
 Nguyên nhân cốt lõi là AI ưu tiên tính trôi chảy về mặt hình thức hơn là kiểm chứng ngữ nghĩa dữ liệu, quan hệ giữa fixture với oracle, và những khoảng trống không được ghi trong tài liệu đặc tả. Bài học quan trọng nhất tôi rút ra khi làm việc với AI trong kiểm thử phần mềm là: không bao giờ coi output của AI là chân lý cuối cùng. Con người phải giữ vai trò kiểm định độc lập — đối chiếu ngược với đặc tả gốc, tách bạch rõ dữ liệu thật với suy diễn, chạy kiểm chứng thực tế trên môi trường cô lập và tự chịu trách nhiệm với mọi kết luận lỗi.
 
-## 11. Tự đánh giá & Hạng mục thủ công cuối (§15)
+## 11. Tự đánh giá & Trạng thái hoàn tất (§15)
 
 - **Điểm tự đánh giá:** `095 / 100` (API 1 FR-04: `29/30`, API 2 FR-11: `29/30`, API 3 FR-16: `28/30`, Agent Skills: `9/10`).
-- **1 bước thủ công còn lại trước khi chạy `python scripts/package-zip.py`:**
-  1. Chạy `node scripts/postman-session.cjs`, chụp màn hình Postman Desktop Console hiển thị `X-Student-Id: 23120330` và ảnh tái lập lỗi.
+- **Minh chứng §11 đã hoàn tất đầy đủ:** `evidence/postman-console-x-student-id.jpg`, `evidence/postman-bug-repro-fr04.jpg`, `evidence/generator-diagram.png`, `evidence/ci-run-pass.png`, `evidence/ci-run-fail.png`, `evidence/github-issues-list.png`.
+- **Đóng gói nộp Moodle:** `23120330_HW06_AI_API_095.zip` (tạo bằng `python scripts/package-zip.py`).

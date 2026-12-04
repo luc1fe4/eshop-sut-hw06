@@ -6,14 +6,13 @@ OUT_ZIP = R.parent / '23120330_HW06_AI_API_095.zip'
 
 manual_expected = [
     R / 'evidence/generator-diagram.png',
+    R / 'evidence/postman-console-x-student-id.jpg',
+    R / 'evidence/postman-bug-repro-fr04.jpg',
 ]
 missing_manual = [str(p.relative_to(R)) for p in manual_expected if not p.exists()]
-postman_shots = list((R / 'evidence').glob('*postman*'))
-if not postman_shots:
-    missing_manual.append('evidence/*postman*.png (Postman Console & bug screenshots)')
 
 if missing_manual:
-    print('WARNING — Missing manual Anti-AI-Cheat files (§11):')
+    print('WARNING — Missing evidence files:')
     for m in missing_manual:
         print('  -', m)
     print('Continuing to package available deliverables into:', OUT_ZIP)

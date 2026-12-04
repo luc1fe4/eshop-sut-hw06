@@ -203,7 +203,7 @@ Hệ thống kiểm thử (SUT) là **EShop** (Node.js / Express 5 / SQLite 3; n
 | **Data-Driven Testing (Iteration Data)** | Đã dùng | `postman/smoke.collection.json` chạy với `postman/data/smoke.json` (6 iterations kiểm tra ownership trên FR-04 và FR-11 cho 3 tài khoản khác nhau). |
 | **Saved Mock Server Examples** | Đã dùng | Lưu sẵn response examples (`200 OK`) cho FR-04, FR-11, FR-16 trong `postman/collection.json` và `docs/openapi.yaml` để tạo Postman Mock Server. |
 | **Newman CLI & HTML Extra Reporters** | Đã dùng | Xuất đồng thời báo cáo CLI, JSON (đã redact secret) và HTML (`suite.html`, `data-driven.html`). |
-| **Postman UI Console Screenshot** | Chờ sinh viên chụp | Chạy `node scripts/postman-session.cjs` trên Postman Desktop để chụp màn hình Console thật theo §11 Anti-AI-Cheat. |
+| **Postman UI Console Screenshot** | Đã chụp | Mở Postman Desktop với `node scripts/postman-session.cjs`, chụp Console hiển thị `X-Student-Id: 23120330` (`evidence/postman-console-x-student-id.jpg`) và tái lập lỗi FR-04 (`evidence/postman-bug-repro-fr04.jpg`). |
 
 ## 4. Phương pháp thiết kế, Kiểm định Audit & Mở rộng (§6.1–6.3)
 
@@ -229,7 +229,7 @@ Hệ thống kiểm thử (SUT) là **EShop** (Node.js / Express 5 / SQLite 3; n
 |---|---|---|---|---|---|---|
 {bug_rows_md}
 
-Chi tiết từng lỗi (kèm lệnh cURL tái lập và gợi ý sửa lỗi) nằm tại `reports/Bug_Report.md`, `reports/bugs/M5-BUG-01..08.md`. Ảnh chụp trang GitHub Issues lưu tại `evidence/github-issues-list.png` và `evidence/github-issue-m5-bug-02.png`.
+Chi tiết từng lỗi (kèm lệnh cURL tái lập và gợi ý sửa lỗi) nằm tại `reports/Bug_Report.md`, `reports/bugs/M5-BUG-01..08.md`. Ảnh chụp trang GitHub Issues lưu tại `evidence/github-issues-list.png`, `evidence/github-issue-m5-bug-02.png` và ảnh tái lập trực tiếp trên Postman Desktop lưu tại `evidence/postman-bug-repro-fr04.jpg`.
 
 ## 7. Tích hợp CI/CD (GitHub Actions)
 
@@ -253,11 +253,11 @@ Workflow `.github/workflows/hw06-m5.yml` trên {repo_url} tách 2 job:
 
 {critique_body}
 
-## 11. Tự đánh giá & Hạng mục thủ công cuối (§15)
+## 11. Tự đánh giá & Trạng thái hoàn tất (§15)
 
 - **Điểm tự đánh giá:** `095 / 100` (API 1 FR-04: `29/30`, API 2 FR-11: `29/30`, API 3 FR-16: `28/30`, Agent Skills: `9/10`).
-- **1 bước thủ công còn lại trước khi chạy `python scripts/package-zip.py`:**
-  1. Chạy `node scripts/postman-session.cjs`, chụp màn hình Postman Desktop Console hiển thị `X-Student-Id: 23120330` và ảnh tái lập lỗi.
+- **Minh chứng §11 đã hoàn tất đầy đủ:** `evidence/postman-console-x-student-id.jpg`, `evidence/postman-bug-repro-fr04.jpg`, `evidence/generator-diagram.png`, `evidence/ci-run-pass.png`, `evidence/ci-run-fail.png`, `evidence/github-issues-list.png`.
+- **Đóng gói nộp Moodle:** `23120330_HW06_AI_API_095.zip` (tạo bằng `python scripts/package-zip.py`).
 """
 write('reports/Main_Report.md', main_report)
 
@@ -267,7 +267,7 @@ readme = f"""# HW06-AI API Testing — Allocation M5 (MSSV: 23120330)
 - **Hệ thống kiểm thử (SUT):** EShop (`https://github.com/ttbhanh/eshop-sut`)
 - **Public GitHub Repository bài nộp cá nhân:** {repo_url}
 - **Phạm vi:** 3 APIs từ 3 Pools — **FR-04** (`GET/PUT /api/users/me`), **FR-11** (`GET /api/orders/my-orders`, `GET /api/orders/:id`), **FR-16** (`POST /api/admin/import-products`).
-- **Trạng thái hiện tại:** Đã phê duyệt 105 test cases AI, bổ sung 15 test cases mở rộng (tổng 120 cases), thực thi Newman + SQLite sidecar, công bố 8 GitHub Issues (`#1`–`#8`), hoàn tất 2 GitHub Actions CI runs (All-Pass & 1-Fail), hoàn thiện sơ đồ kiến trúc generator (`docs/generator-diagram.mmd` & `evidence/generator-diagram.png`), tái tạo Excel 7 sheets và 3 PDFs. Còn lại ảnh chụp Postman Desktop Console thật trước khi chạy `python scripts/package-zip.py`.
+- **Trạng thái hiện tại:** Đã hoàn thiện toàn bộ hạng mục theo yêu cầu: phê duyệt 105 test cases AI, bổ sung 15 test cases mở rộng (tổng 120 cases), thực thi Newman + SQLite sidecar, chụp Postman Desktop Console (`X-Student-Id: 23120330`) & tái lập lỗi FR-04, công bố 8 GitHub Issues (`#1`–`#8`), hoàn tất 2 GitHub Actions CI runs (All-Pass & 1-Fail), hoàn thiện sơ đồ kiến trúc generator (`docs/generator-diagram.mmd` & `evidence/generator-diagram.png`), tái tạo Excel 7 sheets, 3 PDFs và gói nộp `23120330_HW06_AI_API_095.zip`.
 
 ## 1. Test Summary Report (§14)
 

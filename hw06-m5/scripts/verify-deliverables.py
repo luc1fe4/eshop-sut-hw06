@@ -58,6 +58,7 @@ bugs = load('reports/bugs.json')
 check('8 confirmed bugs published on GitHub Issues', len(bugs) == 8 and all(b['issue'].startswith('https://github.com/luc1fe4/eshop-sut-hw06/issues/') for b in bugs))
 check('GitHub CI and Issues screenshots saved', all((r / 'evidence' / f).stat().st_size > 20000 for f in ['ci-run-pass.png', 'ci-run-fail.png', 'github-issues-list.png', 'github-issue-m5-bug-02.png']))
 check('generator diagram Mermaid and PNG present', (r / 'docs/generator-diagram.mmd').stat().st_size > 500 and (r / 'evidence/generator-diagram.png').stat().st_size > 20000)
+check('authentic Postman Desktop screenshots saved', (r / 'evidence/postman-console-x-student-id.jpg').stat().st_size > 20000 and (r / 'evidence/postman-bug-repro-fr04.jpg').stat().st_size > 20000)
 
 check('OpenAPI 3.0.3 spec and audit present', (r / 'docs/openapi.yaml').stat().st_size > 2000 and (r / 'docs/openapi-audit.md').stat().st_size > 1000)
 

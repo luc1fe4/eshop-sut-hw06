@@ -17,7 +17,7 @@ Pipeline GitHub Actions được cấu hình tại `.github/workflows/hw06-m5.ym
 |---|---|---:|---:|---:|---:|---|---|
 | **CI Baseline All-Passing** | `npm run test:ci` | `0` | 61 | 61 | 0 | 6/6 PASS (18/18 assertions) | `reports/newman/2026-12-04T02-46-49-355Z` |
 | **CI Controlled 1-Failure** | `npm run test:ci-fail` | `1` | 61 | 60 | 1 | 6/6 PASS (18/18 assertions) | `reports/newman/2026-12-04T02-46-59-897Z` |
-| **Full Bug-Discovery Suite** | `npm test` | `1` | 92 | 61 | 31 | 6/6 PASS (18/18 assertions) | `reports/newman/2026-12-04T02-46-21-016Z` |
+| **Full Bug-Discovery Suite** | `npm test` | `1` | 92 | 61 | 31 | 6/6 PASS (18/18 assertions) | `reports/newman/2026-12-04T03-16-53-919Z` |
 
 ## 3. Hai Commit mẫu trên GitHub Actions (§6)
 

@@ -1,4 +1,29 @@
-﻿commit 6d15d611843595dba575b21a81ffd8658370711b (HEAD -> main, origin/main)
+﻿commit 57092756f02124a0db61817d422147c6e9d246fe (HEAD -> main, origin/main)
+Author: Le Cong Phuc <lcphuc.1105@gmail.com>
+Date:   2026-12-04 10:14:50 +0700
+
+    docs(hw06): add AI test generator architecture diagram (Mermaid and PNG)
+
+ hw06-m5/README.md                           |   4 +-
+ hw06-m5/docs/diagram-instructions.md        |  18 ++---
+ hw06-m5/docs/generator-design.md            | 106 ++++++++++++++++++++++------
+ hw06-m5/docs/generator-diagram.mmd          |  42 +++++++++++
+ hw06-m5/evidence/generator-diagram.png      | Bin 0 -> 580974 bytes
+ hw06-m5/git-commit-log.txt                  |  57 ++++++++++++++-
+ hw06-m5/reports/AI_Audit_Report.md          |   4 +-
+ hw06-m5/reports/AI_Audit_Report.pdf         | Bin 89780 -> 89970 bytes
+ hw06-m5/reports/AI_Critique.pdf             | Bin 80999 -> 80999 bytes
+ hw06-m5/reports/AI_Critique_Draft.pdf       | Bin 81005 -> 81005 bytes
+ hw06-m5/reports/Main_Report.md              |  11 ++-
+ hw06-m5/reports/Main_Report.pdf             | Bin 107874 -> 108118 bytes
+ hw06-m5/reports/deliverable-validation.json |   7 +-
+ hw06-m5/reports/pdf-validation.json         |   4 +-
+ hw06-m5/scripts/refresh-all-reports.py      |  15 ++--
+ hw06-m5/scripts/verify-deliverables.py      |   1 +
+ hw06-m5/submission-checklist.md             |   2 +-
+ 17 files changed, 219 insertions(+), 52 deletions(-)
+
+commit 6d15d611843595dba575b21a81ffd8658370711b
 Author: Le Cong Phuc <lcphuc.1105@gmail.com>
 Date:   2026-12-04 09:57:03 +0700
 

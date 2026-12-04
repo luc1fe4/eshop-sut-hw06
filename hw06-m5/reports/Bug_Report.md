@@ -2,8 +2,8 @@
 
 > **Tổng số lỗi phát hiện & tái lập:** **8 lỗi thật** trên SUT (7 lỗi business/security + `M5-BUG-08` sensitive data exposure — tất cả 8 lỗi hiện đều có test case FAIL tự động trong Newman + SQLite sidecar và đã được publish lên GitHub Issues).
 > **Trang danh sách Issues:** https://github.com/luc1fe4/eshop-sut-hw06/issues (Ảnh chụp: `evidence/github-issues-list.png`)
-> **Ảnh minh họa Issue tiêu biểu (`M5-BUG-02`):** `evidence/github-issue-m5-bug-02.png`
-> **Lưu ý Postman UI:** Ảnh chụp tái lập lỗi trực tiếp trong Postman Desktop sẽ được sinh viên đính kèm bổ sung khi chụp màn hình Postman Console.
+> **Ảnh minh họa Issue tiêu biểu (`M5-BUG-02` & `M5-BUG-08`):** `evidence/github-issue-m5-bug-02.png` (GitHub Issue) & `evidence/postman-bug-repro-fr04.jpg` (Postman Desktop UI)
+> **Ảnh Postman Console (`X-Student-Id: 23120330`):** `evidence/postman-console-x-student-id.jpg`
 
 ## Bảng tổng hợp lỗi (Bug Summary)
 
@@ -32,7 +32,7 @@
 - **Actual:** User A (id=101, role="user") gửi PUT /api/users/me kèm "role":"admin" (hoặc "superadmin" ở `M5-FR04-ST003`) nhận HTTP 200; gọi lại GET /api/users/me xác nhận role trong DB đã bị ghi đè.
 - **Expected:** README.md FR-04 & SEC-06; api_specification.md §2.2 (chỉ cho phép cập nhật thông tin cá nhân cơ bản).
 - **Root cause:** `backend/server.js:119,124-127 — Code destructure trực tiếp `role` từ `req.body` và nối `", role = ?"` vào câu lệnh UPDATE.`
-- **GitHub Issue:** https://github.com/luc1fe4/eshop-sut-hw06/issues/2 (`evidence/github-issue-m5-bug-02.png`) | **Chi tiết:** `reports/bugs/M5-BUG-02.md`
+- **GitHub Issue:** https://github.com/luc1fe4/eshop-sut-hw06/issues/2 (`evidence/github-issue-m5-bug-02.png`, `evidence/postman-bug-repro-fr04.jpg`) | **Chi tiết:** `reports/bugs/M5-BUG-02.md`
 
 ### M5-BUG-03 — Thiếu xác thực JWT tại endpoint chi tiết đơn hàng GET /api/orders/:id
 
@@ -74,4 +74,4 @@
 - **Actual:** GET /api/users/me trả về toàn bộ cột của bảng `users`, bao gồm trường `password` ở dạng plaintext và `reset_token` (bị bắt FAIL trực tiếp bởi `M5-FR04-ST001` và ghi nhận trong diagnostic của `M5-FR04-TC001..TC003`).
 - **Expected:** api_specification.md §2.1 & README.md FR-04 / SEC-01 (không để lộ mật khẩu và token khôi phục ra response API).
 - **Root cause:** `backend/server.js:113 — Sử dụng `SELECT * FROM users WHERE id = ?` và trả trực tiếp object `user` qua `res.json(user)` mà không loại bỏ trường nhạy cảm.`
-- **GitHub Issue:** https://github.com/luc1fe4/eshop-sut-hw06/issues/8 | **Chi tiết:** `reports/bugs/M5-BUG-08.md`
+- **GitHub Issue:** https://github.com/luc1fe4/eshop-sut-hw06/issues/8 (`evidence/postman-bug-repro-fr04.jpg`) | **Chi tiết:** `reports/bugs/M5-BUG-08.md`

@@ -20,7 +20,7 @@
 | Artifact / Evidence | Timestamp thực tế (UTC) | Mô tả thực thi |
 |---|---|---|
 | `evidence/source-manifest.json` | `recorded_at` trong JSON | SHA-256 của toàn bộ tệp nguồn SUT và `database.sqlite` gốc |
-| `reports/newman/2026-12-04T02-46-21-016Z` | `2026-12-04T02:46:38.128Z` | Full suite (AI + Student): 92 executed (61 PASS, 31 FAIL, 28 BLOCKED), 138 main + 6 data-driven requests, 23 SQLite checks |
+| `reports/newman/2026-12-04T03-16-53-919Z` | `2026-12-04T03:17:08.388Z` | Full suite (AI + Student): 92 executed (61 PASS, 31 FAIL, 28 BLOCKED), 138 main + 6 data-driven requests, 23 SQLite checks |
 | `reports/newman/2026-12-04T02-46-49-355Z` | `2026-12-04T02:46:58.479Z` | CI Baseline Pass (`--ci-baseline`): 61/61 PASS + 6/6 data-driven PASS (`exit 0`) |
 | `reports/newman/2026-12-04T02-46-59-897Z` | `2026-12-04T02:47:09.075Z` | CI Controlled 1-Fail (`--ci-baseline --demo-fail`): 60 PASS / 1 FAIL (`exit 1`) |
 | `reports/newman/2026-11-20T18-08-37-483Z` | `2026-11-20T18:08:39.771Z` | Tái lập độc lập 7 lỗi business/security (11 requests, 27 assertions) |

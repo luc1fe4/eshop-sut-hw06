@@ -48,5 +48,5 @@ curl -X GET http://127.0.0.1:3000/api/users/me -H "X-Student-Id: 23120330" -H "A
 ## Evidence & References
 - **Primary Run:** `../../reports/newman/2026-12-04T02-46-21-016Z/suite.json`, `case-results.json`, `database-checks.json`
 - **Independent Reproduction:** `../../reports/newman/2026-11-20T18-08-37-483Z/suite.json`, `case-results.json`, `../../reproduction-console.log`
-- **Screenshot:** `NEEDS_EVIDENCE` *(Sinh viên đính kèm ảnh chụp Postman UI thật trước khi publish)*
+- **Screenshot:** `evidence/postman-bug-repro-fr04.jpg` (Postman Desktop UI)
 - **GitHub Issue URL:** https://github.com/luc1fe4/eshop-sut-hw06/issues/8
