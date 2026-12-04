@@ -1,0 +1,502 @@
+openapi: 3.0.3
+info:
+  title: EShop Backend API (HW06 M5 Audited Specification)
+  version: 1.0.0-hw06-m5
+  description: >
+    OpenAPI 3.0.3 conversion of EShop api_specification.md with detailed contract schemas
+    for Allocation M5 (FR-04 Profile, FR-11 Order History, FR-16 Admin CSV Product Import)
+    and baseline paths for remaining EShop endpoints. See docs/openapi-audit.md for the
+    line-by-line audit against api_specification.md, README.md (SRS), and backend/server.js.
+servers:
+  - url: http://127.0.0.1:3000
+    description: Local isolated SUT loopback server
+  - url: http://localhost:3000
+    description: Default EShop local server
+
+tags:
+  - name: FR-04 Profile
+    description: Personal profile management (Pool A — M5)
+  - name: FR-11 Order History
+    description: Customer order history and detail view (Pool B — M5)
+  - name: FR-16 Product Import
+    description: Admin bulk product import from CSV-parsed JSON (Pool C — M5)
+  - name: Other EShop Endpoints
+    description: Reference endpoints from api_specification.md outside M5 execution scope
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT issued by POST /api/login (HMAC-SHA256)
+  parameters:
+    StudentIdHeader:
+      name: X-Student-Id
+      in: header
+      required: true
+      description: Mandatory HW06 attribution header injected via Postman pre-request script
+      schema:
+        type: string
+        pattern: '^\d+$'
+        example: '23120330'
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+          example: Unauthorized
+    UserProfile:
+      type: object
+      description: >
+        Minimum derived schema for GET /api/users/me.
+        AUDIT NOTE (M5-BUG-08): Current SUT returns SELECT * including plaintext password
+        and reset_token; these sensitive fields MUST NOT be part of the intended public schema.
+      required: [id, name, email, role]
+      properties:
+        id:
+          type: integer
+          example: 101
+        name:
+          type: string
+          example: Nguyen Van A
+        email:
+          type: string
+          format: email
+          example: test@domain.com
+        role:
+          type: string
+          enum: [user, admin]
+          example: user
+        phone:
+          type: string
+          nullable: true
+          pattern: '^0\d{9,10}$'
+          example: '0912345678'
+        shipping_address:
+          type: string
+          nullable: true
+          example: 123 Le Loi, Q1, TP.HCM
+    ProfileUpdateRequest:
+      type: object
+      description: Only basic profile fields are permitted (FR-04 / SEC-06). Role, email, and password must be immutable.
+      required: [name, shipping_address, phone]
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          minLength: 1
+          example: Nguyen Van A
+        shipping_address:
+          type: string
+          example: 123 Le Loi, Q1, TP.HCM
+        phone:
+          type: string
+          pattern: '^0\d{9,10}$'
+          description: Vietnamese phone number starting with 0, 10 to 11 digits (SRS FR-04)
+          example: '0912345678'
+    ProfileUpdateResponse:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+          example: Profile updated
+    Order:
+      type: object
+      required: [id, user_id, total_amount, status, created_at]
+      properties:
+        id:
+          type: integer
+          example: 201
+        user_id:
+          type: integer
+          example: 101
+        total_amount:
+          type: number
+          example: 20100
+        status:
+          type: string
+          enum: [pending, confirmed, shipping, delivered, canceled]
+          example: pending
+        shipping_address:
+          type: string
+          nullable: true
+          example: 123 Le Loi, TP.HCM
+        created_at:
+          type: string
+          example: '2026-01-01 00:00:00'
+    ProductImportItem:
+      type: object
+      required: [name, price]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          example: SP 1
+        price:
+          type: number
+          exclusiveMinimum: 0
+          description: Must be strictly greater than 0 (SRS FR-16)
+          example: 10000
+        description:
+          type: string
+          default: ''
+          example: Mo ta 1
+        imageUrl:
+          type: string
+          default: ''
+          example: ''
+        category_id:
+          type: integer
+          default: 1
+          example: 1
+    ProductImportRequest:
+      type: object
+      required: [products]
+      properties:
+        products:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/ProductImportItem'
+    ProductImportResponse:
+      type: object
+      required: [message, inserted, errors]
+      properties:
+        message:
+          type: string
+          example: 'Import hoàn tất: 1/1 sản phẩm được thêm'
+        inserted:
+          type: integer
+          minimum: 0
+          example: 1
+        errors:
+          type: array
+          items:
+            type: string
+
+paths:
+  /api/users/me:
+    get:
+      tags: [FR-04 Profile]
+      summary: Get authenticated user profile (FR-04)
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/StudentIdHeader'
+      responses:
+        '200':
+          description: Authenticated user profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+        '401':
+          description: Missing JWT (implementation baseline)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Invalid, expired, or tampered JWT (implementation baseline)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    put:
+      tags: [FR-04 Profile]
+      summary: Update authenticated user basic profile (FR-04)
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/StudentIdHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProfileUpdateRequest'
+      responses:
+        '200':
+          description: Profile updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfileUpdateResponse'
+        '400':
+          description: Invalid profile input (e.g., invalid phone format — currently unimplemented in SUT, see M5-BUG-01)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Missing JWT
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Invalid JWT or forbidden privilege escalation attempt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/orders/my-orders:
+    get:
+      tags: [FR-11 Order History]
+      summary: Get authenticated user's own order history (FR-11)
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/StudentIdHeader'
+      responses:
+        '200':
+          description: Array of orders belonging strictly to the authenticated user (descending by id)
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Order'
+        '401':
+          description: Missing JWT
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Invalid, expired, or tampered JWT
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/orders/{id}:
+    get:
+      tags: [FR-11 Order History]
+      summary: Get detail of a single order belonging to the authenticated user (FR-11)
+      description: >
+        SRS FR-11 & api_specification §4 require Bearer JWT and owner-only access.
+        AUDIT NOTE: Current SUT omits authenticateToken (M5-BUG-03) and omits user_id ownership check (M5-BUG-04).
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/StudentIdHeader'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+          example: 201
+      responses:
+        '200':
+          description: Order detail object
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '401':
+          description: Missing JWT (required by spec §4 & SEC-02)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Invalid JWT or attempting to access another user's order (IDOR)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Order not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/import-products:
+    post:
+      tags: [FR-16 Product Import]
+      summary: Bulk import products from CSV-parsed JSON array (FR-16, Admin only)
+      description: >
+        Requires Admin role (api_specification §6, FR-12, SEC-03), price > 0, non-empty name,
+        and all-or-nothing atomic rollback on invalid batch (SRS FR-16).
+        AUDIT NOTE: Current SUT lacks admin role check (M5-BUG-05), price validation (M5-BUG-06),
+        and transaction rollback (M5-BUG-07).
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/StudentIdHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductImportRequest'
+      responses:
+        '200':
+          description: Batch import processed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductImportResponse'
+        '400':
+          description: Empty/invalid products payload or row validation error (rollback required)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Missing JWT
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Invalid JWT or non-admin role (SEC-03)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/register:
+    post:
+      tags: [Other EShop Endpoints]
+      summary: Register new user account (FR-01)
+      responses:
+        '200': { description: User registered successfully }
+  /api/login:
+    post:
+      tags: [Other EShop Endpoints]
+      summary: Login and obtain JWT (FR-02)
+      responses:
+        '200': { description: Login successful }
+  /api/forgot-password:
+    post:
+      tags: [Other EShop Endpoints]
+      summary: Request password reset OTP (FR-03)
+      responses:
+        '200': { description: Reset token generated }
+  /api/reset-password:
+    post:
+      tags: [Other EShop Endpoints]
+      summary: Reset password with OTP (FR-03)
+      responses:
+        '200': { description: Password reset successfully }
+  /api/products:
+    get:
+      tags: [Other EShop Endpoints]
+      summary: List/search products (FR-05)
+      responses:
+        '200': { description: Product list }
+    post:
+      tags: [Other EShop Endpoints]
+      summary: Create product (FR-15)
+      responses:
+        '200': { description: Product created }
+  /api/products/{id}:
+    get:
+      tags: [Other EShop Endpoints]
+      summary: Get product detail (FR-06)
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '200': { description: Product detail }
+    put:
+      tags: [Other EShop Endpoints]
+      summary: Update product (FR-15)
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '200': { description: Product updated }
+    delete:
+      tags: [Other EShop Endpoints]
+      summary: Delete product (FR-15)
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '200': { description: Product deleted }
+  /api/categories:
+    get:
+      tags: [Other EShop Endpoints]
+      summary: List categories (FR-14)
+      responses:
+        '200': { description: Category list }
+    post:
+      tags: [Other EShop Endpoints]
+      summary: Create category (FR-14)
+      security: [{ BearerAuth: [] }]
+      responses:
+        '200': { description: Category created }
+  /api/cart:
+    get:
+      tags: [Other EShop Endpoints]
+      summary: Get cart (FR-07)
+      security: [{ BearerAuth: [] }]
+      responses:
+        '200': { description: Cart items }
+    post:
+      tags: [Other EShop Endpoints]
+      summary: Add item to cart (FR-07)
+      security: [{ BearerAuth: [] }]
+      responses:
+        '200': { description: Added to cart }
+  /api/checkout:
+    post:
+      tags: [Other EShop Endpoints]
+      summary: Checkout order (FR-08)
+      security: [{ BearerAuth: [] }]
+      responses:
+        '200': { description: Checkout successful }
+  /api/orders/{id}/cancel:
+    put:
+      tags: [Other EShop Endpoints]
+      summary: Cancel order (FR-10)
+      security: [{ BearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '200': { description: Order canceled }
+  /api/apply-coupon:
+    post:
+      tags: [Other EShop Endpoints]
+      summary: Apply discount coupon (FR-09)
+      responses:
+        '200': { description: Coupon applied }
+  /api/coupons:
+    get:
+      tags: [Other EShop Endpoints]
+      summary: List coupons (FR-17)
+      security: [{ BearerAuth: [] }]
+      responses:
+        '200': { description: Coupon list }
+  /api/admin/users:
+    get:
+      tags: [Other EShop Endpoints]
+      summary: List all users (FR-19)
+      security: [{ BearerAuth: [] }]
+      responses:
+        '200': { description: User list }
+  /api/admin/orders:
+    get:
+      tags: [Other EShop Endpoints]
+      summary: List all orders (FR-18)
+      security: [{ BearerAuth: [] }]
+      responses:
+        '200': { description: Order list }
+  /api/admin/orders/{id}/status:
+    put:
+      tags: [Other EShop Endpoints]
+      summary: Update order status (FR-18)
+      security: [{ BearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '200': { description: Order status updated }
+  /api/admin/coupons:
+    post:
+      tags: [Other EShop Endpoints]
+      summary: Create coupon (FR-17)
+      security: [{ BearerAuth: [] }]
+      responses:
+        '200': { description: Coupon created }

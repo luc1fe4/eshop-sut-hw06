@@ -1,0 +1,124 @@
+{
+  "README.md": [
+    {
+      "line": 62,
+      "text": "### FR-04: Quản lý hồ sơ cá nhân"
+    },
+    {
+      "line": 164,
+      "text": "### FR-11: Xem lịch sử đơn hàng (User)"
+    },
+    {
+      "line": 200,
+      "text": "### FR-16: Import Sản phẩm từ CSV"
+    },
+    {
+      "line": 278,
+      "text": "| SEC-01 | Mật khẩu **không** được lưu dưới dạng plaintext.                                                                |"
+    },
+    {
+      "line": 279,
+      "text": "| SEC-02 | Các API có tính bảo mật phải yêu cầu JWT Token hợp lệ.                                                          |"
+    },
+    {
+      "line": 280,
+      "text": "| SEC-03 | API Admin phải kiểm tra `role = 'admin'` trong Token, không chỉ kiểm tra sự tồn tại của Token.                  |"
+    },
+    {
+      "line": 281,
+      "text": "| SEC-04 | Mọi dữ liệu từ user nhập vào khi hiển thị trên UI phải được escape đúng cách, không dùng `innerHTML` trực tiếp. |"
+    },
+    {
+      "line": 282,
+      "text": "| SEC-05 | Truy vấn CSDL phải dùng Parameterized Query, không nối chuỗi trực tiếp.                                         |"
+    },
+    {
+      "line": 283,
+      "text": "| SEC-06 | API cập nhật hồ sơ không được cho phép thay đổi trường `role` từ client.                                        |"
+    },
+    {
+      "line": 284,
+      "text": "| SEC-07 | OTP đặt lại mật khẩu phải đủ entropy (tối thiểu 6 chữ số), có thời hạn và vô hiệu hóa sau khi dùng.             |"
+    }
+  ],
+  "api_specification.md": [
+    {
+      "line": 62,
+      "text": "- **Endpoint:** `GET /api/users/me`"
+    },
+    {
+      "line": 65,
+      "text": "- **Endpoint:** `PUT /api/users/me`"
+    },
+    {
+      "line": 140,
+      "text": "- **Endpoint:** `GET /api/orders/my-orders`"
+    },
+    {
+      "line": 185,
+      "text": "- **Endpoint:** `POST /api/admin/import-products`"
+    }
+  ],
+  "backend/server.js": [
+    {
+      "line": 100,
+      "text": "const authenticateToken = (req, res, next) => {"
+    },
+    {
+      "line": 112,
+      "text": "app.get(\"/api/users/me\", authenticateToken, (req, res) => {"
+    },
+    {
+      "line": 118,
+      "text": "app.put(\"/api/users/me\", authenticateToken, (req, res) => {"
+    },
+    {
+      "line": 199,
+      "text": "app.post(\"/api/admin/import-products\", authenticateToken, (req, res) => {"
+    },
+    {
+      "line": 311,
+      "text": "app.get(\"/api/orders/my-orders\", authenticateToken, (req, res) => {"
+    },
+    {
+      "line": 344,
+      "text": "app.get(\"/api/orders/:id\", (req, res) => {"
+    }
+  ],
+  "backend/database.js": [
+    {
+      "line": 15,
+      "text": "db.run('DROP TABLE IF EXISTS coupon_usage');"
+    },
+    {
+      "line": 16,
+      "text": "db.run('DROP TABLE IF EXISTS coupons');"
+    },
+    {
+      "line": 17,
+      "text": "db.run('DROP TABLE IF EXISTS users');"
+    },
+    {
+      "line": 18,
+      "text": "db.run('DROP TABLE IF EXISTS products');"
+    },
+    {
+      "line": 19,
+      "text": "db.run('DROP TABLE IF EXISTS categories');"
+    },
+    {
+      "line": 20,
+      "text": "db.run('DROP TABLE IF EXISTS orders');"
+    }
+  ],
+  "frontend-admin/src/App.jsx": [
+    {
+      "line": 368,
+      "text": "const headers = lines[0].split(\",\").map((h) => h.trim());"
+    },
+    {
+      "line": 371,
+      "text": "const values = line.split(\",\").map((v) => v.trim());"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "recorded_at": "2026-11-20T17:58:57.247541+00:00",
+  "sha256": {
+    "README.md": "e44deb191261c190919ffb680db8f19c5f10b9cea5ed2c6c2d0f499806099720",
+    "api_specification.md": "7a0f4f9d8afcd77980e059c514fabb4527a6793951923e2fd21745c9e8bb4ea2",
+    "backend\\server.js": "47573ce5a6bf9a894748d2bb56cc8d1659ad7acd033fdd6db6b3e4d9473eb487",
+    "backend\\database.js": "3366420632bb9c982905b22e3969f69515e39e7a37a4f84eba56ead7e94afed8",
+    "backend\\database.sqlite": "c63f00544180ba1fbb1427a9b9dd3f1784842698809972f33ce90482e7420ba6",
+    "frontend-admin\\src\\App.jsx": "f9343c4bf1f76530ffc6ff8884cedfcfe41083132fd31730259fecf2b44fd92e",
+    "2026.HW06.API Testing_En.pdf": "35d0c1c812a0bfea4e29bf912e630cfae2b828b524c80e984e33a640ee64c0c6"
+  }
+}
