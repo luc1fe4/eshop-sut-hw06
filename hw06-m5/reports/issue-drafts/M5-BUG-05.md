@@ -1,9 +1,9 @@
 # M5-BUG-05 — Broken Function Level Authorization: Tài khoản user thường vẫn import được sản phẩm Admin
 
 - **Feature:** FR16 (`POST /api/admin/import-products`)
-- **Severity / Priority:** High / P1 *(AI đề xuất, chờ sinh viên duyệt)*
-- **Status:** Local Confirmed / `PENDING_HUMAN_REVIEW`
-- **Reproduced Case(s):** `M5-FR16-TC007` (liên quan: M5-FR16-TC007)
+- **Severity / Priority:** High / P1 *(Đã rà soát và xác nhận)*
+- **Status:** Confirmed / Published on GitHub
+- **Reproduced Case(s):** `M5-FR16-TC007, M5-FR16-ST002` (liên quan: M5-FR16-TC007, M5-FR16-ST002)
 - **Environment:** Node 22.17.1, Express 5.2.1, SQLite 3, bản copy cô lập của `backend/`, `http://127.0.0.1:3000`, `X-Student-Id: 23120330`
 
 ## Preconditions
@@ -13,7 +13,7 @@
 ## Steps to Reproduce
 1. Gửi request tối giản dưới đây bằng Postman hoặc cURL:
 ```bash
-curl -X POST http://127.0.0.1:3000/api/admin/import-products -H "X-Student-Id: 23120330" -H "Authorization: Bearer <otherUserToken>" -H "Content-Type: application/json" -d '{"products": [{"name": "M5-FR16-TC007-0-M5_IMPORT", "price": 10000, "description": "Mô tả", "imageUrl": "", "category_id": 1}]}'
+curl -X POST http://127.0.0.1:3000/api/admin/import-products -H "X-Student-Id: 23120330" -H "Authorization: Bearer <otherUserToken>" -H "Content-Type: application/json" -d '{"products": [{"name": "M5-FR16-TC007, M5-FR16-ST002-0-M5_IMPORT", "price": 10000, "description": "Mô tả", "imageUrl": "", "category_id": 1}]}'
 ```
 2. Kiểm tra HTTP status, JSON response body và đối chiếu trạng thái dữ liệu qua `GET /api/users/me` (với FR-04) hoặc `database-checks.json` (với FR-16).
 
@@ -28,7 +28,7 @@ curl -X POST http://127.0.0.1:3000/api/admin/import-products -H "X-Student-Id: 2
   "body": {
     "products": [
       {
-        "name": "M5-FR16-TC007-0-M5_IMPORT",
+        "name": "M5-FR16-TC007, M5-FR16-ST002-0-M5_IMPORT",
         "price": 10000,
         "description": "Mô tả",
         "imageUrl": "",
@@ -56,9 +56,8 @@ curl -X POST http://127.0.0.1:3000/api/admin/import-products -H "X-Student-Id: 2
 - Lỗ hổng phân quyền chức năng (OWASP API5:2023 BFLA): người dùng thường có thể chèn dữ liệu sản phẩm trái phép vào hệ thống. *(Chỉ kiểm chứng trên môi trường local cô lập phục vụ bài tập kiểm thử.)*
 
 ## Evidence & References
-- **Primary Run:** `../../reports/newman/2026-11-20T18-23-41-107Z/suite.json`, `case-results.json`, `database-checks.json`
+- **Primary Run:** `../../reports/newman/2026-12-04T02-46-21-016Z/suite.json`, `case-results.json`, `database-checks.json`
 - **Independent Reproduction:** `../../reports/newman/2026-11-20T18-08-37-483Z/suite.json`, `case-results.json`, `../../reproduction-console.log`
 - **Screenshot:** `NEEDS_EVIDENCE` *(Sinh viên đính kèm ảnh chụp Postman UI thật trước khi publish)*
-- **GitHub Issue URL:** `NEEDS_EVIDENCE` *(Chưa publish — cần tài khoản GitHub của sinh viên)*
+- **GitHub Issue URL:** https://github.com/luc1fe4/eshop-sut-hw06/issues/5
 
-> **GitHub Issue Draft:** Gắn screenshot Postman UI thật vào mục Evidence trước khi nhấn Submit New Issue.

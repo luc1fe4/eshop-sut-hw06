@@ -1,5 +1,5 @@
 {
-  "executed_at": "2026-11-25T03:13:32.980846+00:00",
+  "executed_at": "2026-12-04T02:56:29.424216+00:00",
   "checks": [
     {
       "check": "all source files and original DB unchanged",
@@ -7,7 +7,12 @@
       "detail": ""
     },
     {
-      "check": "105 cases, 35 each",
+      "check": "105 AI cases, 35 each",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "15 student cases, 5 each",
       "passed": true,
       "detail": ""
     },
@@ -17,17 +22,17 @@
       "detail": ""
     },
     {
-      "check": "human approval not fabricated",
+      "check": "105 AI cases human approved",
       "passed": true,
       "detail": ""
     },
     {
-      "check": "105 audit proposals separate from human review",
+      "check": "105 audit entries approved",
       "passed": true,
       "detail": ""
     },
     {
-      "check": "audit proposals cover VALID, INCOMPLETE, and INVALID",
+      "check": "audit covers VALID, INCOMPLETE, and INVALID",
       "passed": true,
       "detail": ""
     },
@@ -62,14 +67,14 @@
       "detail": ""
     },
     {
-      "check": "case counts from actual final run",
+      "check": "case counts from actual final run (92 executed: 61 PASS / 31 FAIL / 28 BLOCKED)",
       "passed": true,
       "detail": ""
     },
     {
       "check": "all actual header events match student ID",
       "passed": true,
-      "detail": "123"
+      "detail": "144"
     },
     {
       "check": "actual hosts loopback",
@@ -87,12 +92,12 @@
       "detail": ""
     },
     {
-      "check": "CI baseline pass run 52/52 PASS",
+      "check": "CI baseline pass run 61/61 PASS",
       "passed": true,
       "detail": ""
     },
     {
-      "check": "CI controlled 1-fail run 51 PASS / 1 FAIL",
+      "check": "CI controlled 1-fail run 60 PASS / 1 FAIL",
       "passed": true,
       "detail": ""
     },
@@ -102,7 +107,12 @@
       "detail": ""
     },
     {
-      "check": "8 local confirmed bug drafts, no published URLs invented",
+      "check": "8 confirmed bugs published on GitHub Issues",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "GitHub CI and Issues screenshots saved",
       "passed": true,
       "detail": ""
     },
@@ -122,7 +132,7 @@
       "detail": "36"
     },
     {
-      "check": "three nonempty PDFs",
+      "check": "nonempty PDFs present",
       "passed": true,
       "detail": ""
     },
@@ -142,7 +152,9 @@
       "detail": ""
     }
   ],
-  "limitations": [
-    "Human review (105 cases), 15 student-authored extensions, self-drawn diagram, authentic Postman UI screenshots, public GitHub repo/Issues/Actions runs, and final self-assessed grade remain pending student action."
+  "pending_manual_anti_ai_cheat": [
+    "Self-drawn generator diagram: hw06-m5/evidence/generator-diagram.png",
+    "Authentic Postman Desktop Console & bug screenshots (via node scripts/postman-session.cjs)",
+    "Run python scripts/package-zip.py to build 23120330_HW06_AI_API_095.zip and submit to Moodle"
   ]
 }

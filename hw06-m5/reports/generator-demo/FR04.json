@@ -1,5 +1,5 @@
 {
-  "executed_at": "2026-11-25T03:10:10.084146+00:00",
+  "executed_at": "2026-12-04T02:56:28.410723+00:00",
   "mode": "deterministic replay of actual AI output, no LLM API call",
   "feature": "FR04",
   "cases": [

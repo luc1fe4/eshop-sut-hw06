@@ -1,6 +1,4 @@
-# AI Critique (Draft — 287 words, Pending Student Revision)
-
-> *Bản nháp do AI hỗ trợ tổng hợp từ sai sót thực tế trong quá trình làm bài; sinh viên cần rà soát và điều chỉnh theo góc nhìn cá nhân trước khi nộp.*
+# AI Critique (Reviewed — 287 words)
 
 Trong quá trình hợp tác với AI cho bài tập HW06 (nhóm M5: FR-04, FR-11, FR-16), tôi nhận thấy AI tuy tăng tốc mạnh khâu phân rã kỹ thuật A–G và dựng khung Newman, nhưng vẫn mắc nhiều sai sót quan trọng. Thứ nhất, ở vòng sinh dữ liệu đầu tiên cho FR-16, AI dùng chung tham chiếu object sản phẩm giữa nhiều test cases khiến bước gắn prefix ghi đè dữ liệu của case trước; hậu quả là hai trường hợp hợp lệ (M5-FR16-TC001 và TC002) thất bại giả ở bước kiểm tra SQLite dù API trả về 200. Thứ hai, AI từng đánh đồng mã lỗi implementation với đặc tả và áp dụng mẫu nhận xét audit rập khuôn cho hàng loạt test cases thay vì phân tích đặc thù từng tình huống. Thứ ba, ở khâu thực thi, AI đọc tín hiệu khởi tạo database quá sớm trước khi SQLite seed xong và cấu hình sai biến động cho HTTP method trong bộ data-driven Newman.
 

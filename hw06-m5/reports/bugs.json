@@ -8,9 +8,9 @@
     "priority": "P2",
     "case": "M5-FR04-TC019",
     "root_cause": "backend/server.js:118-135",
-    "status": "LOCAL_REPRODUCED / PENDING_HUMAN_REVIEW",
-    "evidence": "reports/newman/2026-11-20T18-08-37-483Z/case-results.json",
-    "issue": "NEEDS_EVIDENCE",
+    "status": "CONFIRMED / PUBLISHED_ON_GITHUB",
+    "evidence": "reports/newman/2026-12-04T02-46-21-016Z/case-results.json",
+    "issue": "https://github.com/luc1fe4/eshop-sut-hw06/issues/1",
     "screenshot": "NEEDS_EVIDENCE"
   },
   {
@@ -22,9 +22,9 @@
     "priority": "P1",
     "case": "M5-FR04-TC032",
     "root_cause": "backend/server.js:119,124-127",
-    "status": "LOCAL_REPRODUCED / PENDING_HUMAN_REVIEW",
-    "evidence": "reports/newman/2026-11-20T18-08-37-483Z/case-results.json",
-    "issue": "NEEDS_EVIDENCE",
+    "status": "CONFIRMED / PUBLISHED_ON_GITHUB",
+    "evidence": "reports/newman/2026-12-04T02-46-21-016Z/case-results.json",
+    "issue": "https://github.com/luc1fe4/eshop-sut-hw06/issues/2",
     "screenshot": "NEEDS_EVIDENCE"
   },
   {
@@ -36,9 +36,9 @@
     "priority": "P1",
     "case": "M5-FR11-TC008",
     "root_cause": "backend/server.js:344-349",
-    "status": "LOCAL_REPRODUCED / PENDING_HUMAN_REVIEW",
-    "evidence": "reports/newman/2026-11-20T18-08-37-483Z/case-results.json",
-    "issue": "NEEDS_EVIDENCE",
+    "status": "CONFIRMED / PUBLISHED_ON_GITHUB",
+    "evidence": "reports/newman/2026-12-04T02-46-21-016Z/case-results.json",
+    "issue": "https://github.com/luc1fe4/eshop-sut-hw06/issues/3",
     "screenshot": "NEEDS_EVIDENCE"
   },
   {
@@ -50,9 +50,9 @@
     "priority": "P1",
     "case": "M5-FR11-TC017",
     "root_cause": "backend/server.js:345",
-    "status": "LOCAL_REPRODUCED / PENDING_HUMAN_REVIEW",
-    "evidence": "reports/newman/2026-11-20T18-08-37-483Z/case-results.json",
-    "issue": "NEEDS_EVIDENCE",
+    "status": "CONFIRMED / PUBLISHED_ON_GITHUB",
+    "evidence": "reports/newman/2026-12-04T02-46-21-016Z/case-results.json",
+    "issue": "https://github.com/luc1fe4/eshop-sut-hw06/issues/4",
     "screenshot": "NEEDS_EVIDENCE"
   },
   {
@@ -64,9 +64,9 @@
     "priority": "P1",
     "case": "M5-FR16-TC007",
     "root_cause": "backend/server.js:199",
-    "status": "LOCAL_REPRODUCED / PENDING_HUMAN_REVIEW",
-    "evidence": "reports/newman/2026-11-20T18-08-37-483Z/case-results.json",
-    "issue": "NEEDS_EVIDENCE",
+    "status": "CONFIRMED / PUBLISHED_ON_GITHUB",
+    "evidence": "reports/newman/2026-12-04T02-46-21-016Z/case-results.json",
+    "issue": "https://github.com/luc1fe4/eshop-sut-hw06/issues/5",
     "screenshot": "NEEDS_EVIDENCE"
   },
   {
@@ -78,9 +78,9 @@
     "priority": "P2",
     "case": "M5-FR16-TC008",
     "root_cause": "backend/server.js:213-220",
-    "status": "LOCAL_REPRODUCED / PENDING_HUMAN_REVIEW",
-    "evidence": "reports/newman/2026-11-20T18-08-37-483Z/case-results.json",
-    "issue": "NEEDS_EVIDENCE",
+    "status": "CONFIRMED / PUBLISHED_ON_GITHUB",
+    "evidence": "reports/newman/2026-12-04T02-46-21-016Z/case-results.json",
+    "issue": "https://github.com/luc1fe4/eshop-sut-hw06/issues/6",
     "screenshot": "NEEDS_EVIDENCE"
   },
   {
@@ -92,9 +92,9 @@
     "priority": "P1",
     "case": "M5-FR16-TC026",
     "root_cause": "backend/server.js:209-240",
-    "status": "LOCAL_REPRODUCED / PENDING_HUMAN_REVIEW",
-    "evidence": "reports/newman/2026-11-20T18-08-37-483Z/case-results.json",
-    "issue": "NEEDS_EVIDENCE",
+    "status": "CONFIRMED / PUBLISHED_ON_GITHUB",
+    "evidence": "reports/newman/2026-12-04T02-46-21-016Z/case-results.json",
+    "issue": "https://github.com/luc1fe4/eshop-sut-hw06/issues/7",
     "screenshot": "NEEDS_EVIDENCE"
   },
   {
@@ -104,11 +104,11 @@
     "endpoint": "GET /api/users/me",
     "severity": "High",
     "priority": "P1",
-    "case": "M5-FR04-TC001",
+    "case": "M5-FR04-ST001",
     "root_cause": "backend/server.js:113",
-    "status": "LOCAL_REPRODUCED / PENDING_HUMAN_REVIEW",
-    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/case-results.json",
-    "issue": "NEEDS_EVIDENCE",
+    "status": "CONFIRMED / PUBLISHED_ON_GITHUB",
+    "evidence": "reports/newman/2026-12-04T02-46-21-016Z/case-results.json",
+    "issue": "https://github.com/luc1fe4/eshop-sut-hw06/issues/8",
     "screenshot": "NEEDS_EVIDENCE"
   }
 ]

@@ -34,7 +34,7 @@ jobs:
         env:
           STUDENT_ID: '23120330'
           CI_MODE: 'baseline'
-          DEMO_FAIL: '1'
+          DEMO_FAIL: ${{ inputs.demo_fail && '1' || '0' }}
         run: |
           set -o pipefail
           node scripts/run-suite.cjs --ci-baseline 2>&1 | tee ci-baseline-console.log

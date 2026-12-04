@@ -1,9 +1,9 @@
 # M5-BUG-04 — Lỗ hổng IDOR (Broken Object Level Authorization): User xem được đơn hàng của người khác
 
 - **Feature:** FR11 (`GET /api/orders/:id`)
-- **Severity / Priority:** High / P1 *(AI đề xuất, chờ sinh viên duyệt)*
-- **Status:** Local Confirmed / `PENDING_HUMAN_REVIEW`
-- **Reproduced Case(s):** `M5-FR11-TC017` (liên quan: M5-FR11-TC017..TC020 (4 cases cross-user IDOR))
+- **Severity / Priority:** High / P1 *(Đã rà soát và xác nhận)*
+- **Status:** Confirmed / Published on GitHub
+- **Reproduced Case(s):** `M5-FR11-TC017` (liên quan: M5-FR11-TC017..TC020, M5-FR11-ST003, M5-FR11-ST004 (6 cases cross-user IDOR))
 - **Environment:** Node 22.17.1, Express 5.2.1, SQLite 3, bản copy cô lập của `backend/`, `http://127.0.0.1:3000`, `X-Student-Id: 23120330`
 
 ## Preconditions
@@ -46,7 +46,7 @@ curl -X GET http://127.0.0.1:3000/api/orders/203 -H "X-Student-Id: 23120330" -H 
 - Lộ lọt dữ liệu cá nhân và lịch sử mua hàng giữa các tài khoản (OWASP API1:2023 BOLA/IDOR). *(Chỉ kiểm chứng trên môi trường local cô lập phục vụ bài tập kiểm thử.)*
 
 ## Evidence & References
-- **Primary Run:** `../../reports/newman/2026-11-20T18-23-41-107Z/suite.json`, `case-results.json`, `database-checks.json`
+- **Primary Run:** `../../reports/newman/2026-12-04T02-46-21-016Z/suite.json`, `case-results.json`, `database-checks.json`
 - **Independent Reproduction:** `../../reports/newman/2026-11-20T18-08-37-483Z/suite.json`, `case-results.json`, `../../reproduction-console.log`
 - **Screenshot:** `NEEDS_EVIDENCE` *(Sinh viên đính kèm ảnh chụp Postman UI thật trước khi publish)*
-- **GitHub Issue URL:** `NEEDS_EVIDENCE` *(Chưa publish — cần tài khoản GitHub của sinh viên)*
+- **GitHub Issue URL:** https://github.com/luc1fe4/eshop-sut-hw06/issues/4

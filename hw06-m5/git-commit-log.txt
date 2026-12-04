@@ -1,3 +1,409 @@
-BLOCKED: source export has no .git.
-Actual commands git status --short, git branch --show-current, git remote -v, git log -5 --oneline returned: fatal: not a git repository (or any of the parent directories): .git
-No commit hashes were generated or fabricated.
+﻿commit 6371304e25c63ba0c07d233e65f77c3e8e344ccd (HEAD -> main, origin/main)
+Author: Le Cong Phuc <lcphuc.1105@gmail.com>
+Date:   2026-12-04 09:49:14 +0700
+
+    ci(hw06): inject controlled 1-test-case failure to verify CI gate
+
+ .github/workflows/hw06-m5.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit d651adb00d7130d922ad6a7f057a5919104ed246
+Author: Le Cong Phuc <lcphuc.1105@gmail.com>
+Date:   2026-12-04 09:47:46 +0700
+
+    ci(hw06): add GitHub Actions CI pipeline and initial Newman reports (all-pass baseline)
+
+ .github/workflows/hw06-m5.yml                      |     84 +
+ hw06-m5/README.md                                  |     62 +
+ hw06-m5/ci-baseline-fail.log                       |    Bin 0 -> 75622 bytes
+ hw06-m5/ci-baseline-pass.log                       |    Bin 0 -> 74346 bytes
+ hw06-m5/evidence/README.md                         |     11 +
+ hw06-m5/evidence/command-failures.md               |     21 +
+ hw06-m5/execution-console.log                      |    Bin 0 -> 181642 bytes
+ hw06-m5/git-commit-log.txt                         |      3 +
+ hw06-m5/reports/AI_Audit_Report.md                 |     33 +
+ hw06-m5/reports/AI_Audit_Report.pdf                |    Bin 0 -> 87956 bytes
+ hw06-m5/reports/AI_Critique_Draft.md               |      7 +
+ hw06-m5/reports/AI_Critique_Draft.pdf              |    Bin 0 -> 81470 bytes
+ hw06-m5/reports/Bug_Report.md                      |     75 +
+ hw06-m5/reports/CI_CD_Report.md                    |     33 +
+ hw06-m5/reports/Main_Report.md                     |    141 +
+ hw06-m5/reports/Main_Report.pdf                    |    Bin 0 -> 105850 bytes
+ hw06-m5/reports/Test_Cases.xlsx                    |    Bin 0 -> 42020 bytes
+ hw06-m5/reports/Test_Cases.xlsx.inspect.ndjson     |   4179 +
+ hw06-m5/reports/bugs.json                          |    114 +
+ hw06-m5/reports/bugs/M5-BUG-01.md                  |     56 +
+ hw06-m5/reports/bugs/M5-BUG-02.md                  |     57 +
+ hw06-m5/reports/bugs/M5-BUG-03.md                  |     52 +
+ hw06-m5/reports/bugs/M5-BUG-04.md                  |     52 +
+ hw06-m5/reports/bugs/M5-BUG-05.md                  |     62 +
+ hw06-m5/reports/bugs/M5-BUG-06.md                  |     62 +
+ hw06-m5/reports/bugs/M5-BUG-07.md                  |     69 +
+ hw06-m5/reports/bugs/M5-BUG-08.md                  |     52 +
+ hw06-m5/reports/changed-files.md                   |    181 +
+ hw06-m5/reports/ci-baseline-pass-run.json          |     37 +
+ hw06-m5/reports/ci-demo-fail-run.json              |     37 +
+ hw06-m5/reports/completion-matrix.md               |     16 +
+ hw06-m5/reports/critique-word-count.json           |      5 +
+ hw06-m5/reports/deliverable-manifest.json          |   1043 +
+ hw06-m5/reports/deliverable-validation.json        |    148 +
+ hw06-m5/reports/generator-demo/FR04.json           |   1177 +
+ hw06-m5/reports/issue-drafts/M5-BUG-01.md          |     58 +
+ hw06-m5/reports/issue-drafts/M5-BUG-02.md          |     59 +
+ hw06-m5/reports/issue-drafts/M5-BUG-03.md          |     54 +
+ hw06-m5/reports/issue-drafts/M5-BUG-04.md          |     54 +
+ hw06-m5/reports/issue-drafts/M5-BUG-05.md          |     64 +
+ hw06-m5/reports/issue-drafts/M5-BUG-06.md          |     64 +
+ hw06-m5/reports/issue-drafts/M5-BUG-07.md          |     71 +
+ hw06-m5/reports/issue-drafts/M5-BUG-08.md          |     54 +
+ hw06-m5/reports/latest-run.json                    |     37 +
+ .../newman/2026-11-20T18-03-49-041Z/backend.log    |      1 +
+ .../newman/2026-11-20T18-03-49-041Z/metadata.json  |     10 +
+ .../2026-11-20T18-03-49-041Z/runner-error.txt      |      1 +
+ .../newman/2026-11-20T18-04-04-061Z/backend.log    |      3 +
+ .../2026-11-20T18-04-04-061Z/case-results.json     |   1976 +
+ .../2026-11-20T18-04-04-061Z/data-driven.html      |   1408 +
+ .../2026-11-20T18-04-04-061Z/data-driven.json      |   1035 +
+ .../2026-11-20T18-04-04-061Z/database-checks.json  |    181 +
+ .../2026-11-20T18-04-04-061Z/header-console.log    |    123 +
+ .../newman/2026-11-20T18-04-04-061Z/metadata.json  |     13 +
+ .../newman/2026-11-20T18-04-04-061Z/suite.html     |  26851 +
+ .../newman/2026-11-20T18-04-04-061Z/suite.json     | 568891 ++++++++++++++++++
+ .../newman/2026-11-20T18-04-04-061Z/summary.json   |     33 +
+ .../newman/2026-11-20T18-06-35-564Z/backend.log    |      3 +
+ .../2026-11-20T18-06-35-564Z/case-results.json     |   1348 +
+ .../2026-11-20T18-06-35-564Z/data-driven.html      |   1255 +
+ .../2026-11-20T18-06-35-564Z/data-driven.json      |    576 +
+ .../2026-11-20T18-06-35-564Z/database-checks.json  |    277 +
+ .../2026-11-20T18-06-35-564Z/header-console.log    |    123 +
+ .../newman/2026-11-20T18-06-35-564Z/metadata.json  |     13 +
+ .../newman/2026-11-20T18-06-35-564Z/suite.html     |  16977 +
+ .../newman/2026-11-20T18-06-35-564Z/suite.json     | 135732 +++++
+ .../newman/2026-11-20T18-06-35-564Z/summary.json   |     33 +
+ .../transmitted-headers.jsonl                      |    123 +
+ .../newman/2026-11-20T18-07-23-660Z/backend.log    |      3 +
+ .../2026-11-20T18-07-23-660Z/case-results.json     |    138 +
+ .../2026-11-20T18-07-23-660Z/data-driven.html      |   1255 +
+ .../2026-11-20T18-07-23-660Z/data-driven.json      |    576 +
+ .../2026-11-20T18-07-23-660Z/database-checks.json  |    189 +
+ .../2026-11-20T18-07-23-660Z/header-console.log    |     13 +
+ .../newman/2026-11-20T18-07-23-660Z/metadata.json  |     13 +
+ .../newman/2026-11-20T18-07-23-660Z/suite.html     |   2700 +
+ .../newman/2026-11-20T18-07-23-660Z/suite.json     |   5310 +
+ .../newman/2026-11-20T18-07-23-660Z/summary.json   |     33 +
+ .../transmitted-headers.jsonl                      |     13 +
+ .../newman/2026-11-20T18-07-53-902Z/backend.log    |      3 +
+ .../2026-11-20T18-07-53-902Z/case-results.json     |   1363 +
+ .../2026-11-20T18-07-53-902Z/data-driven.html      |   1255 +
+ .../2026-11-20T18-07-53-902Z/data-driven.json      |    576 +
+ .../2026-11-20T18-07-53-902Z/database-checks.json  |    315 +
+ .../2026-11-20T18-07-53-902Z/header-console.log    |    123 +
+ .../newman/2026-11-20T18-07-53-902Z/metadata.json  |     13 +
+ .../newman/2026-11-20T18-07-53-902Z/suite.html     |  16977 +
+ .../newman/2026-11-20T18-07-53-902Z/suite.json     | 135732 +++++
+ .../newman/2026-11-20T18-07-53-902Z/summary.json   |     33 +
+ .../transmitted-headers.jsonl                      |    123 +
+ .../newman/2026-11-20T18-08-37-483Z/backend.log    |      3 +
+ .../2026-11-20T18-08-37-483Z/case-results.json     |    170 +
+ .../2026-11-20T18-08-37-483Z/data-driven.html      |   1255 +
+ .../2026-11-20T18-08-37-483Z/data-driven.json      |    576 +
+ .../2026-11-20T18-08-37-483Z/database-checks.json  |    107 +
+ .../2026-11-20T18-08-37-483Z/header-console.log    |     13 +
+ .../newman/2026-11-20T18-08-37-483Z/metadata.json  |     13 +
+ .../newman/2026-11-20T18-08-37-483Z/suite.html     |   2700 +
+ .../newman/2026-11-20T18-08-37-483Z/suite.json     |   5310 +
+ .../newman/2026-11-20T18-08-37-483Z/summary.json   |     33 +
+ .../transmitted-headers.jsonl                      |     13 +
+ .../newman/2026-11-20T18-23-41-107Z/backend.log    |      3 +
+ .../2026-11-20T18-23-41-107Z/case-results.json     |   1337 +
+ .../2026-11-20T18-23-41-107Z/data-driven.html      |   1255 +
+ .../2026-11-20T18-23-41-107Z/data-driven.json      |    576 +
+ .../2026-11-20T18-23-41-107Z/database-checks.json  |    315 +
+ .../2026-11-20T18-23-41-107Z/header-console.log    |    117 +
+ .../newman/2026-11-20T18-23-41-107Z/metadata.json  |     13 +
+ .../newman/2026-11-20T18-23-41-107Z/suite.html     |  16123 +
+ .../newman/2026-11-20T18-23-41-107Z/suite.json     | 113908 ++++
+ .../newman/2026-11-20T18-23-41-107Z/summary.json   |     33 +
+ .../transmitted-headers.jsonl                      |    117 +
+ .../newman/2026-11-25T03-09-35-208Z/backend.log    |      3 +
+ .../2026-11-25T03-09-35-208Z/case-results.json     |   1337 +
+ .../2026-11-25T03-09-35-208Z/data-driven.html      |   2426 +
+ .../2026-11-25T03-09-35-208Z/data-driven.json      |   5065 +
+ .../2026-11-25T03-09-35-208Z/database-checks.json  |    315 +
+ .../2026-11-25T03-09-35-208Z/header-console.log    |    123 +
+ .../newman/2026-11-25T03-09-35-208Z/metadata.json  |     14 +
+ .../newman/2026-11-25T03-09-35-208Z/suite.html     |  16377 +
+ .../newman/2026-11-25T03-09-35-208Z/suite.json     | 115546 ++++
+ .../newman/2026-11-25T03-09-35-208Z/summary.json   |     34 +
+ .../transmitted-headers.jsonl                      |    117 +
+ .../newman/2026-11-25T03-09-51-747Z/backend.log    |      3 +
+ .../2026-11-25T03-09-51-747Z/case-results.json     |    616 +
+ .../2026-11-25T03-09-51-747Z/data-driven.html      |   2426 +
+ .../2026-11-25T03-09-51-747Z/data-driven.json      |   5065 +
+ .../2026-11-25T03-09-51-747Z/database-checks.json  |    203 +
+ .../2026-11-25T03-09-51-747Z/header-console.log    |     78 +
+ .../newman/2026-11-25T03-09-51-747Z/metadata.json  |     14 +
+ .../newman/2026-11-25T03-09-51-747Z/suite.html     |   9756 +
+ .../newman/2026-11-25T03-09-51-747Z/suite.json     |  20002 +
+ .../newman/2026-11-25T03-09-51-747Z/summary.json   |     34 +
+ .../transmitted-headers.jsonl                      |     72 +
+ .../newman/2026-11-25T03-10-01-492Z/backend.log    |      3 +
+ .../2026-11-25T03-10-01-492Z/case-results.json     |    621 +
+ .../2026-11-25T03-10-01-492Z/data-driven.html      |   2426 +
+ .../2026-11-25T03-10-01-492Z/data-driven.json      |   5065 +
+ .../2026-11-25T03-10-01-492Z/database-checks.json  |    203 +
+ .../2026-11-25T03-10-01-492Z/header-console.log    |     78 +
+ .../newman/2026-11-25T03-10-01-492Z/metadata.json  |     14 +
+ .../newman/2026-11-25T03-10-01-492Z/suite.html     |   9800 +
+ .../newman/2026-11-25T03-10-01-492Z/suite.json     |  21985 +
+ .../newman/2026-11-25T03-10-01-492Z/summary.json   |     34 +
+ .../transmitted-headers.jsonl                      |     72 +
+ .../newman/2026-11-25T03-11-00-372Z/backend.log    |      3 +
+ .../2026-11-25T03-11-00-372Z/case-results.json     |   1337 +
+ .../2026-11-25T03-11-00-372Z/data-driven.html      |   1767 +
+ .../2026-11-25T03-11-00-372Z/data-driven.json      |   1410 +
+ .../2026-11-25T03-11-00-372Z/database-checks.json  |    315 +
+ .../2026-11-25T03-11-00-372Z/header-console.log    |    123 +
+ .../newman/2026-11-25T03-11-00-372Z/metadata.json  |     14 +
+ .../newman/2026-11-25T03-11-00-372Z/suite.html     |  16377 +
+ .../newman/2026-11-25T03-11-00-372Z/suite.json     | 115546 ++++
+ .../newman/2026-11-25T03-11-00-372Z/summary.json   |     34 +
+ .../transmitted-headers.jsonl                      |    123 +
+ .../newman/2026-11-25T03-11-14-342Z/backend.log    |      3 +
+ .../2026-11-25T03-11-14-342Z/case-results.json     |    574 +
+ .../2026-11-25T03-11-14-342Z/data-driven.html      |   1767 +
+ .../2026-11-25T03-11-14-342Z/data-driven.json      |   1410 +
+ .../2026-11-25T03-11-14-342Z/database-checks.json  |    203 +
+ .../2026-11-25T03-11-14-342Z/header-console.log    |     78 +
+ .../newman/2026-11-25T03-11-14-342Z/metadata.json  |     14 +
+ .../newman/2026-11-25T03-11-14-342Z/suite.html     |   9669 +
+ .../newman/2026-11-25T03-11-14-342Z/suite.json     |  17579 +
+ .../newman/2026-11-25T03-11-14-342Z/summary.json   |     34 +
+ .../transmitted-headers.jsonl                      |     78 +
+ .../newman/2026-11-25T03-11-23-773Z/backend.log    |      3 +
+ .../2026-11-25T03-11-23-773Z/case-results.json     |    579 +
+ .../2026-11-25T03-11-23-773Z/data-driven.html      |   1767 +
+ .../2026-11-25T03-11-23-773Z/data-driven.json      |   1410 +
+ .../2026-11-25T03-11-23-773Z/database-checks.json  |    203 +
+ .../2026-11-25T03-11-23-773Z/header-console.log    |     78 +
+ .../newman/2026-11-25T03-11-23-773Z/metadata.json  |     14 +
+ .../newman/2026-11-25T03-11-23-773Z/suite.html     |   9724 +
+ .../newman/2026-11-25T03-11-23-773Z/suite.json     |  19563 +
+ .../newman/2026-11-25T03-11-23-773Z/summary.json   |     34 +
+ .../transmitted-headers.jsonl                      |     78 +
+ .../newman/2026-12-04T02-46-21-016Z/backend.log    |      3 +
+ .../2026-12-04T02-46-21-016Z/case-results.json     |   1571 +
+ .../2026-12-04T02-46-21-016Z/data-driven.html      |   1767 +
+ .../2026-12-04T02-46-21-016Z/data-driven.json      |   1410 +
+ .../2026-12-04T02-46-21-016Z/database-checks.json  |    410 +
+ .../2026-12-04T02-46-21-016Z/header-console.log    |    144 +
+ .../newman/2026-12-04T02-46-21-016Z/metadata.json  |     14 +
+ .../newman/2026-12-04T02-46-21-016Z/suite.html     |  19092 +
+ .../newman/2026-12-04T02-46-21-016Z/suite.json     | 149878 +++++
+ .../newman/2026-12-04T02-46-21-016Z/summary.json   |     34 +
+ .../transmitted-headers.jsonl                      |    144 +
+ .../newman/2026-12-04T02-46-49-355Z/backend.log    |      3 +
+ .../2026-12-04T02-46-49-355Z/case-results.json     |    673 +
+ .../2026-12-04T02-46-49-355Z/data-driven.html      |   1767 +
+ .../2026-12-04T02-46-49-355Z/data-driven.json      |   1410 +
+ .../2026-12-04T02-46-49-355Z/database-checks.json  |    261 +
+ .../2026-12-04T02-46-49-355Z/header-console.log    |     91 +
+ .../newman/2026-12-04T02-46-49-355Z/metadata.json  |     14 +
+ .../newman/2026-12-04T02-46-49-355Z/suite.html     |  11218 +
+ .../newman/2026-12-04T02-46-49-355Z/suite.json     |  20679 +
+ .../newman/2026-12-04T02-46-49-355Z/summary.json   |     34 +
+ .../transmitted-headers.jsonl                      |     91 +
+ .../newman/2026-12-04T02-46-59-897Z/backend.log    |      3 +
+ .../2026-12-04T02-46-59-897Z/case-results.json     |    678 +
+ .../2026-12-04T02-46-59-897Z/data-driven.html      |   1767 +
+ .../2026-12-04T02-46-59-897Z/data-driven.json      |   1410 +
+ .../2026-12-04T02-46-59-897Z/database-checks.json  |    261 +
+ .../2026-12-04T02-46-59-897Z/header-console.log    |     91 +
+ .../newman/2026-12-04T02-46-59-897Z/metadata.json  |     14 +
+ .../newman/2026-12-04T02-46-59-897Z/suite.html     |  11273 +
+ .../newman/2026-12-04T02-46-59-897Z/suite.json     |  23020 +
+ .../newman/2026-12-04T02-46-59-897Z/summary.json   |     34 +
+ .../transmitted-headers.jsonl                      |     91 +
+ hw06-m5/reports/pdf-validation.json                |     20 +
+ hw06-m5/reports/reproduction-run.json              |     36 +
+ hw06-m5/reports/test-summary.md                    |     19 +
+ hw06-m5/reports/workbook-validation.ndjson         |      2 +
+ hw06-m5/reproduction-console.log                   |    262 +
+ hw06-m5/submission-checklist.md                    |     19 +
+ hw06-m5/tests/cases.execution-view.json            |   4348 +
+ 218 files changed, 1752010 insertions(+)
+
+commit 7cc9b148a2f6779e32de21d2dcb51a9fa8f793c9
+Author: Le Cong Phuc <lcphuc.1105@gmail.com>
+Date:   2026-12-04 09:47:45 +0700
+
+    feat(hw06): add Postman collections, isolated Newman harness, and Agent Skill
+
+ hw06-m5/.gitignore                         |    5 +
+ hw06-m5/docs/diagram-instructions.md       |    9 +
+ hw06-m5/docs/generator-design.md           |   28 +
+ hw06-m5/package-lock.json                  | 3506 +++++++++++++++++++
+ hw06-m5/package.json                       |   21 +
+ hw06-m5/postman/collection.json            | 5115 ++++++++++++++++++++++++++++
+ hw06-m5/postman/data/smoke.json            |   56 +
+ hw06-m5/postman/environment.json           |   76 +
+ hw06-m5/postman/fixtures/header-only.csv   |    1 +
+ hw06-m5/postman/fixtures/mixed-invalid.csv |    3 +
+ hw06-m5/postman/fixtures/valid.csv         |    2 +
+ hw06-m5/postman/smoke.collection.json      |   76 +
+ hw06-m5/scripts/build-cases.py             |  108 +
+ hw06-m5/scripts/build-collection.cjs       |  232 ++
+ hw06-m5/scripts/build-pdfs.py              |   63 +
+ hw06-m5/scripts/design-stages.py           |   41 +
+ hw06-m5/scripts/enrich-contracts.py        |   56 +
+ hw06-m5/scripts/finalize-reports.py        |  190 ++
+ hw06-m5/scripts/generator-demo.py          |   18 +
+ hw06-m5/scripts/inventory.py               |   23 +
+ hw06-m5/scripts/postman-session.cjs        |    3 +
+ hw06-m5/scripts/refresh-all-reports.py     |  314 ++
+ hw06-m5/scripts/run-suite.cjs              |  292 ++
+ hw06-m5/scripts/upgrade-audit-and-bugs.py  |  350 ++
+ hw06-m5/scripts/verify-deliverables.py     |   88 +
+ hw06-m5/scripts/write-docs.py              |  209 ++
+ hw06-m5/skills/api-test-generator/SKILL.md |   12 +
+ 27 files changed, 10897 insertions(+)
+
+commit 4fe5324b238f216279918917dd4fb46c34a1795e
+Author: Le Cong Phuc <lcphuc.1105@gmail.com>
+Date:   2026-12-04 09:47:45 +0700
+
+    feat(hw06): add 15 extended security and state-transition test cases (5 per API)
+
+ hw06-m5/docs/student-extensions/worksheet.md |  34 ++
+ hw06-m5/tests/cases.student.json             | 607 +++++++++++++++++++++++++++
+ 2 files changed, 641 insertions(+)
+
+commit f70ed82c8a2097d21317cbd1b8f095b841e73b73
+Author: Le Cong Phuc <lcphuc.1105@gmail.com>
+Date:   2026-12-04 09:47:45 +0700
+
+    docs(hw06): approve human audit review for 105 AI test cases
+
+ hw06-m5/docs/02-ai-test-audit.md        |  135 +
+ hw06-m5/tests/cases.corrected.ai.json   | 4138 +++++++++++++++++++++++++++++++
+ hw06-m5/tests/corrections.proposed.json | 1157 +++++++++
+ hw06-m5/tests/fixture-corrections.json  |  373 +++
+ 4 files changed, 5803 insertions(+)
+
+commit 9ee564a278a8de44316a979cef6bd2c2dea2083d
+Author: Le Cong Phuc <lcphuc.1105@gmail.com>
+Date:   2026-12-04 09:47:44 +0700
+
+    feat(hw06): add step-by-step AI test design (A-G) and OpenAPI 3.0.3 spec
+
+ hw06-m5/docs/00-repository-audit.md                |   42 +
+ hw06-m5/docs/01-api-contract-analysis.md           |   31 +
+ hw06-m5/docs/ai-generation/FR04/A-input-output.md  |    7 +
+ hw06-m5/docs/ai-generation/FR04/B-equivalence.md   |    7 +
+ hw06-m5/docs/ai-generation/FR04/C-boundary.md      |    7 +
+ hw06-m5/docs/ai-generation/FR04/D-state.md         |    7 +
+ hw06-m5/docs/ai-generation/FR04/E-security.md      |    7 +
+ hw06-m5/docs/ai-generation/FR04/F-schema.md        |    7 +
+ .../FR04/G-test-design.corrected-ai.md             | 1523 +++++++++
+ hw06-m5/docs/ai-generation/FR04/G-test-design.md   |  948 +++++
+ hw06-m5/docs/ai-generation/FR11/A-input-output.md  |    7 +
+ hw06-m5/docs/ai-generation/FR11/B-equivalence.md   |    7 +
+ hw06-m5/docs/ai-generation/FR11/C-boundary.md      |    7 +
+ hw06-m5/docs/ai-generation/FR11/D-state.md         |    7 +
+ hw06-m5/docs/ai-generation/FR11/E-security.md      |    7 +
+ hw06-m5/docs/ai-generation/FR11/F-schema.md        |    7 +
+ .../FR11/G-test-design.corrected-ai.md             | 1403 ++++++++
+ hw06-m5/docs/ai-generation/FR11/G-test-design.md   |  948 +++++
+ hw06-m5/docs/ai-generation/FR16/A-input-output.md  |    7 +
+ hw06-m5/docs/ai-generation/FR16/B-equivalence.md   |    7 +
+ hw06-m5/docs/ai-generation/FR16/C-boundary.md      |    7 +
+ hw06-m5/docs/ai-generation/FR16/D-state.md         |    7 +
+ hw06-m5/docs/ai-generation/FR16/E-security.md      |    7 +
+ hw06-m5/docs/ai-generation/FR16/F-schema.md        |    7 +
+ .../FR16/G-test-design.corrected-ai.md             | 1744 ++++++++++
+ hw06-m5/docs/ai-generation/FR16/G-test-design.md   |  948 +++++
+ hw06-m5/docs/openapi-audit.md                      |   22 +
+ hw06-m5/docs/openapi.yaml                          |  502 +++
+ hw06-m5/docs/requirements-traceability.md          |  111 +
+ hw06-m5/evidence/source-locations.json             |  124 +
+ hw06-m5/evidence/source-manifest.json              |   12 +
+ hw06-m5/evidence/user-master-prompt.txt            | 1169 +++++++
+ hw06-m5/tests/cases.original.json                  | 3613 ++++++++++++++++++++
+ hw06-m5/tests/schemas.json                         |  112 +
+ 34 files changed, 13378 insertions(+)
+
+commit 9673685ea86dcbee74a914c97b9d6da68c1bacec
+Author: Le Cong Phuc <lcphuc.1105@gmail.com>
+Date:   2026-12-04 09:47:44 +0700
+
+    chore: add EShop SUT baseline and HW06 assignment specification
+
+ .gitignore                                |    7 +
+ 2026.HW06.API Testing_En.md               |  187 +
+ README.md                                 |  288 +
+ api_specification.md                      |  214 +
+ backend/database.js                       |  119 +
+ backend/database.sqlite                   |  Bin 0 -> 36864 bytes
+ backend/package-lock.json                 | 1663 ++++++
+ backend/package.json                      |   20 +
+ backend/server.js                         |  572 ++
+ backend/test_profile.js                   |    8 +
+ frontend-admin/.gitignore                 |   24 +
+ frontend-admin/README.md                  |   16 +
+ frontend-admin/eslint.config.js           |   21 +
+ frontend-admin/index.html                 |   13 +
+ frontend-admin/package-lock.json          | 3681 ++++++++++++
+ frontend-admin/package.json               |   32 +
+ frontend-admin/postcss.config.js          |    6 +
+ frontend-admin/public/favicon.svg         |    1 +
+ frontend-admin/public/icons.svg           |   24 +
+ frontend-admin/src/App.css                |  184 +
+ frontend-admin/src/App.jsx                |  922 +++
+ frontend-admin/src/assets/hero.png        |  Bin 0 -> 13057 bytes
+ frontend-admin/src/assets/react.svg       |    1 +
+ frontend-admin/src/assets/vite.svg        |    1 +
+ frontend-admin/src/index.css              |    8 +
+ frontend-admin/src/main.jsx               |   10 +
+ frontend-admin/tailwind.config.js         |   11 +
+ frontend-admin/vite.config.js             |   11 +
+ frontend-mobile/.gitignore                |   41 +
+ frontend-mobile/App.js                    | 1300 +++++
+ frontend-mobile/app.json                  |   29 +
+ frontend-mobile/assets/adaptive-icon.png  |  Bin 0 -> 17547 bytes
+ frontend-mobile/assets/favicon.png        |  Bin 0 -> 1466 bytes
+ frontend-mobile/assets/icon.png           |  Bin 0 -> 22380 bytes
+ frontend-mobile/assets/splash-icon.png    |  Bin 0 -> 17547 bytes
+ frontend-mobile/index.js                  |    8 +
+ frontend-mobile/package-lock.json         | 8773 +++++++++++++++++++++++++++++
+ frontend-mobile/package.json              |   18 +
+ frontend-web/.gitignore                   |   24 +
+ frontend-web/README.md                    |   16 +
+ frontend-web/eslint.config.js             |   21 +
+ frontend-web/index.html                   |   13 +
+ frontend-web/package-lock.json            | 3681 ++++++++++++
+ frontend-web/package.json                 |   32 +
+ frontend-web/postcss.config.js            |    6 +
+ frontend-web/public/favicon.svg           |    1 +
+ frontend-web/public/icons.svg             |   24 +
+ frontend-web/src/App.css                  |  184 +
+ frontend-web/src/App.jsx                  |   71 +
+ frontend-web/src/assets/hero.png          |  Bin 0 -> 13057 bytes
+ frontend-web/src/assets/react.svg         |    1 +
+ frontend-web/src/assets/vite.svg          |    1 +
+ frontend-web/src/context/AuthContext.jsx  |   50 +
+ frontend-web/src/context/CartContext.jsx  |   36 +
+ frontend-web/src/index.css                |   14 +
+ frontend-web/src/main.jsx                 |   10 +
+ frontend-web/src/pages/Cart.jsx           |   79 +
+ frontend-web/src/pages/Checkout.jsx       |  151 +
+ frontend-web/src/pages/ForgotPassword.jsx |  100 +
+ frontend-web/src/pages/Home.jsx           |  116 +
+ frontend-web/src/pages/Login.jsx          |   69 +
+ frontend-web/src/pages/ProductDetail.jsx  |   73 +
+ frontend-web/src/pages/Profile.jsx        |  217 +
+ frontend-web/src/pages/Register.jsx       |   83 +
+ frontend-web/tailwind.config.js           |   11 +
+ frontend-web/vite.config.js               |    7 +
+ run_servers.sh                            |    5 +
+ setup_guide.md                            |  117 +
+ 68 files changed, 23426 insertions(+)

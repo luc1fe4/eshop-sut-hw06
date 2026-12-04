@@ -1,8 +1,8 @@
 # M5-BUG-03 — Thiếu xác thực JWT tại endpoint chi tiết đơn hàng GET /api/orders/:id
 
 - **Feature:** FR11 (`GET /api/orders/:id`)
-- **Severity / Priority:** High / P1 *(AI đề xuất, chờ sinh viên duyệt)*
-- **Status:** Local Confirmed / `PENDING_HUMAN_REVIEW`
+- **Severity / Priority:** High / P1 *(Đã rà soát và xác nhận)*
+- **Status:** Confirmed / Published on GitHub
 - **Reproduced Case(s):** `M5-FR11-TC008` (liên quan: M5-FR11-TC008..TC011 (4 cases: missing/invalid/expired/tampered JWT))
 - **Environment:** Node 22.17.1, Express 5.2.1, SQLite 3, bản copy cô lập của `backend/`, `http://127.0.0.1:3000`, `X-Student-Id: 23120330`
 
@@ -46,7 +46,7 @@ curl -X GET http://127.0.0.1:3000/api/orders/201 -H "X-Student-Id: 23120330"
 - Người dùng chưa đăng nhập có thể truy cập trái phép thông tin đơn hàng và địa chỉ giao hàng của bất kỳ khách hàng nào. *(Chỉ kiểm chứng trên môi trường local cô lập phục vụ bài tập kiểm thử.)*
 
 ## Evidence & References
-- **Primary Run:** `../../reports/newman/2026-11-20T18-23-41-107Z/suite.json`, `case-results.json`, `database-checks.json`
+- **Primary Run:** `../../reports/newman/2026-12-04T02-46-21-016Z/suite.json`, `case-results.json`, `database-checks.json`
 - **Independent Reproduction:** `../../reports/newman/2026-11-20T18-08-37-483Z/suite.json`, `case-results.json`, `../../reproduction-console.log`
 - **Screenshot:** `NEEDS_EVIDENCE` *(Sinh viên đính kèm ảnh chụp Postman UI thật trước khi publish)*
-- **GitHub Issue URL:** `NEEDS_EVIDENCE` *(Chưa publish — cần tài khoản GitHub của sinh viên)*
+- **GitHub Issue URL:** https://github.com/luc1fe4/eshop-sut-hw06/issues/3
