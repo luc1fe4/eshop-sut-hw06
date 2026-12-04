@@ -1,0 +1,56 @@
+[
+  {
+    "scenario": "FR04-DD-01: User A (101) reads own profile",
+    "method": "GET",
+    "endpoint": "/api/users/me",
+    "tokenVar": "userToken",
+    "expectedStatus": 200,
+    "expectedUserId": 101,
+    "expectedOrderCount": -1
+  },
+  {
+    "scenario": "FR04-DD-02: User B (102) reads own profile",
+    "method": "GET",
+    "endpoint": "/api/users/me",
+    "tokenVar": "otherUserToken",
+    "expectedStatus": 200,
+    "expectedUserId": 102,
+    "expectedOrderCount": -1
+  },
+  {
+    "scenario": "FR04-DD-03: Admin (104) reads own profile",
+    "method": "GET",
+    "endpoint": "/api/users/me",
+    "tokenVar": "adminToken",
+    "expectedStatus": 200,
+    "expectedUserId": 104,
+    "expectedOrderCount": -1
+  },
+  {
+    "scenario": "FR11-DD-01: User A (101) sees 4 own orders",
+    "method": "GET",
+    "endpoint": "/api/orders/my-orders",
+    "tokenVar": "userToken",
+    "expectedStatus": 200,
+    "expectedUserId": 101,
+    "expectedOrderCount": 4
+  },
+  {
+    "scenario": "FR11-DD-02: User B (102) sees 1 own order",
+    "method": "GET",
+    "endpoint": "/api/orders/my-orders",
+    "tokenVar": "otherUserToken",
+    "expectedStatus": 200,
+    "expectedUserId": 102,
+    "expectedOrderCount": 1
+  },
+  {
+    "scenario": "FR11-DD-03: User C (103) sees 0 orders (empty state)",
+    "method": "GET",
+    "endpoint": "/api/orders/my-orders",
+    "tokenVar": "emptyUserToken",
+    "expectedStatus": 200,
+    "expectedUserId": 103,
+    "expectedOrderCount": 0
+  }
+]

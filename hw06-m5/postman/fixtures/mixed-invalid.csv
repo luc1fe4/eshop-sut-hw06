@@ -1,0 +1,3 @@
+name,price,description,imageUrl,category_id
+M5 valid,10000,valid,,1
+M5 invalid,-1,invalid,,1

@@ -1,0 +1,76 @@
+{
+  "name": "M5 template — không chứa token",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000",
+      "enabled": true
+    },
+    {
+      "key": "studentId",
+      "value": "23120330",
+      "enabled": true
+    },
+    {
+      "key": "userToken",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "otherUserToken",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "emptyUserToken",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "adminToken",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "invalidToken",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "expiredToken",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "tamperedToken",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "userId",
+      "value": "101",
+      "enabled": true
+    },
+    {
+      "key": "otherUserId",
+      "value": "102",
+      "enabled": true
+    },
+    {
+      "key": "orderId",
+      "value": "201",
+      "enabled": true
+    },
+    {
+      "key": "otherUserOrderId",
+      "value": "203",
+      "enabled": true
+    },
+    {
+      "key": "expectedUserId",
+      "value": "101",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}
