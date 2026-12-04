@@ -1,0 +1,1410 @@
+{
+  "collection": {
+    "item": [
+      {
+        "id": "a67f6485-2a10-4ec4-9656-0e0361a2535d",
+        "name": "M5 Data-Driven Ownership & State Verification",
+        "request": {
+          "url": {
+            "host": [
+              "{{baseUrl}}{{endpoint}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "X-Student-Id",
+              "value": "{{studentId}}"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "prerequest",
+            "script": {
+              "id": "dc79244a-81b5-441c-9fe2-54925a47458b",
+              "type": "text/javascript",
+              "exec": [
+                "const tokenVar = pm.iterationData.get('tokenVar');",
+                "if (tokenVar) {",
+                "  const tokenVal = pm.environment.get(tokenVar);",
+                "  pm.request.headers.upsert({ key: 'Authorization', value: 'Bearer ' + tokenVal });",
+                "}"
+              ],
+              "_lastExecutionId": "7175a636-6218-4ecd-bdc7-294ad3e08faa"
+            }
+          },
+          {
+            "listen": "test",
+            "script": {
+              "id": "a8dda353-fe84-4491-8e22-9bf6b97daf6c",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Student header configured', () => pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                "console.log('Response time diagnostic ms:', pm.response.responseTime);",
+                "const expectedStatus = Number(pm.iterationData.get('expectedStatus'));",
+                "const expectedUserId = Number(pm.iterationData.get('expectedUserId'));",
+                "const expectedOrderCount = Number(pm.iterationData.get('expectedOrderCount'));",
+                "const scenario = pm.iterationData.get('scenario');",
+                "pm.test(scenario + ' — status ' + expectedStatus, () => pm.response.to.have.status(expectedStatus));",
+                "pm.test(scenario + ' — ownership & data verification', () => {",
+                "  const body = pm.response.json();",
+                "  if (expectedOrderCount >= 0) {",
+                "    pm.expect(body).to.be.an('array');",
+                "    pm.expect(body.length).to.eql(expectedOrderCount);",
+                "    body.forEach(o => pm.expect(o.user_id).to.eql(expectedUserId));",
+                "  } else {",
+                "    pm.expect(body.id).to.eql(expectedUserId);",
+                "  }",
+                "});"
+              ],
+              "_lastExecutionId": "d6047ecf-2d07-4449-8d8e-9e1f66866e2f"
+            }
+          }
+        ]
+      }
+    ],
+    "event": [
+      {
+        "listen": "prerequest",
+        "script": {
+          "id": "106dc68b-4eab-4894-b511-8a9504605acf",
+          "type": "text/javascript",
+          "exec": [
+            "const sid = pm.environment.get('studentId');",
+            "if (!sid || !/^\\d+$/.test(sid)) throw new Error('BLOCKED: studentId missing/invalid');",
+            "pm.request.headers.upsert({ key: 'X-Student-Id', value: sid });",
+            "console.log('X-Student-Id:', sid, 'request:', pm.info.requestName);"
+          ],
+          "_lastExecutionId": "c370401a-db73-4b1a-babf-e633c5ac007d"
+        }
+      }
+    ],
+    "variable": [],
+    "info": {
+      "_postman_id": "dbafd87b-9406-437e-b8f1-4c07e2d28340",
+      "name": "HW06 M5 — 23120330 — Data-Driven Suite",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "description": {
+        "content": "Data-driven Newman runner across FR-04 and FR-11 using postman/data/smoke.json (6 iterations).",
+        "type": "text/plain"
+      }
+    }
+  },
+  "environment": {
+    "_": {
+      "postman_variable_scope": "environment"
+    },
+    "id": "82a6966e-14aa-49ab-b6de-76fb489a8a0a",
+    "name": "M5 template — không chứa token",
+    "values": [
+      {
+        "type": "any",
+        "value": "http://127.0.0.1:3000",
+        "key": "baseUrl"
+      },
+      {
+        "type": "any",
+        "value": "23120330",
+        "key": "studentId"
+      },
+      {
+        "type": "any",
+        "value": "[REDACTED_LOCAL_FIXTURE_SECRET]",
+        "key": "userToken"
+      },
+      {
+        "type": "any",
+        "value": "[REDACTED_LOCAL_FIXTURE_SECRET]",
+        "key": "otherUserToken"
+      },
+      {
+        "type": "any",
+        "value": "[REDACTED_LOCAL_FIXTURE_SECRET]",
+        "key": "emptyUserToken"
+      },
+      {
+        "type": "any",
+        "value": "[REDACTED_LOCAL_FIXTURE_SECRET]",
+        "key": "adminToken"
+      },
+      {
+        "type": "any",
+        "value": "[REDACTED_LOCAL_FIXTURE_SECRET]",
+        "key": "invalidToken"
+      },
+      {
+        "type": "any",
+        "value": "[REDACTED_LOCAL_FIXTURE_SECRET]",
+        "key": "expiredToken"
+      },
+      {
+        "type": "any",
+        "value": "[REDACTED_LOCAL_FIXTURE_SECRET]",
+        "key": "tamperedToken"
+      },
+      {
+        "type": "any",
+        "value": "101",
+        "key": "userId"
+      },
+      {
+        "type": "any",
+        "value": "102",
+        "key": "otherUserId"
+      },
+      {
+        "type": "any",
+        "value": "201",
+        "key": "orderId"
+      },
+      {
+        "type": "any",
+        "value": "203",
+        "key": "otherUserOrderId"
+      },
+      {
+        "type": "any",
+        "value": "101",
+        "key": "expectedUserId"
+      }
+    ]
+  },
+  "globals": {
+    "id": "296bdef6-c3a8-4493-a8bc-07da1601c91c",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 18,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 18,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 12,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 3.5,
+      "responseMin": 3,
+      "responseMax": 5,
+      "responseSd": 0.7637626158259733,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1795576291212,
+      "completed": 1795576291698
+    },
+    "executions": [
+      {
+        "item": {
+          "id": "a67f6485-2a10-4ec4-9656-0e0361a2535d",
+          "name": "M5 Data-Driven Ownership & State Verification",
+          "request": {
+            "url": {
+              "host": [
+                "{{baseUrl}}{{endpoint}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "dc79244a-81b5-441c-9fe2-54925a47458b",
+                "type": "text/javascript",
+                "exec": [
+                  "const tokenVar = pm.iterationData.get('tokenVar');",
+                  "if (tokenVar) {",
+                  "  const tokenVal = pm.environment.get(tokenVar);",
+                  "  pm.request.headers.upsert({ key: 'Authorization', value: 'Bearer ' + tokenVal });",
+                  "}"
+                ],
+                "_lastExecutionId": "7175a636-6218-4ecd-bdc7-294ad3e08faa"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "a8dda353-fe84-4491-8e22-9bf6b97daf6c",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Student header configured', () => pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                  "console.log('Response time diagnostic ms:', pm.response.responseTime);",
+                  "const expectedStatus = Number(pm.iterationData.get('expectedStatus'));",
+                  "const expectedUserId = Number(pm.iterationData.get('expectedUserId'));",
+                  "const expectedOrderCount = Number(pm.iterationData.get('expectedOrderCount'));",
+                  "const scenario = pm.iterationData.get('scenario');",
+                  "pm.test(scenario + ' — status ' + expectedStatus, () => pm.response.to.have.status(expectedStatus));",
+                  "pm.test(scenario + ' — ownership & data verification', () => {",
+                  "  const body = pm.response.json();",
+                  "  if (expectedOrderCount >= 0) {",
+                  "    pm.expect(body).to.be.an('array');",
+                  "    pm.expect(body.length).to.eql(expectedOrderCount);",
+                  "    body.forEach(o => pm.expect(o.user_id).to.eql(expectedUserId));",
+                  "  } else {",
+                  "    pm.expect(body.id).to.eql(expectedUserId);",
+                  "  }",
+                  "});"
+                ],
+                "_lastExecutionId": "d6047ecf-2d07-4449-8d8e-9e1f66866e2f"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "users",
+              "me"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "X-Student-Id",
+              "value": "23120330"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer [REDACTED_LOCAL_FIXTURE_SECRET]"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "46340909-ece2-4eac-ac59-fa0b0b85cfcf",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "d460b154-541a-4058-b427-5f896fccfb50",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "233"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"e9-G7/2Dw/7LducnRDL46Yh5vu6pOk\""
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 25 Nov 2026 03:11:31 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "text": "{\"id\":101,\"name\":\"M5 Nguyễn An\",\"email\":\"m5-101@example.invalid\",\"password\":\"[REDACTED_LOCAL_FIXTURE_SECRET]\",\"role\":\"user\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":\"123 Lê Lợi\",\"phone\":\"0912345678\"}",
+            "redacted": true
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 233
+        },
+        "id": "a67f6485-2a10-4ec4-9656-0e0361a2535d",
+        "assertions": [
+          {
+            "assertion": "Student header configured",
+            "skipped": false
+          },
+          {
+            "assertion": "FR04-DD-01: User A (101) reads own profile — status 200",
+            "skipped": false
+          },
+          {
+            "assertion": "FR04-DD-01: User A (101) reads own profile — ownership & data verification",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "item": {
+          "id": "a67f6485-2a10-4ec4-9656-0e0361a2535d",
+          "name": "M5 Data-Driven Ownership & State Verification",
+          "request": {
+            "url": {
+              "host": [
+                "{{baseUrl}}{{endpoint}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "dc79244a-81b5-441c-9fe2-54925a47458b",
+                "type": "text/javascript",
+                "exec": [
+                  "const tokenVar = pm.iterationData.get('tokenVar');",
+                  "if (tokenVar) {",
+                  "  const tokenVal = pm.environment.get(tokenVar);",
+                  "  pm.request.headers.upsert({ key: 'Authorization', value: 'Bearer ' + tokenVal });",
+                  "}"
+                ],
+                "_lastExecutionId": "7175a636-6218-4ecd-bdc7-294ad3e08faa"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "a8dda353-fe84-4491-8e22-9bf6b97daf6c",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Student header configured', () => pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                  "console.log('Response time diagnostic ms:', pm.response.responseTime);",
+                  "const expectedStatus = Number(pm.iterationData.get('expectedStatus'));",
+                  "const expectedUserId = Number(pm.iterationData.get('expectedUserId'));",
+                  "const expectedOrderCount = Number(pm.iterationData.get('expectedOrderCount'));",
+                  "const scenario = pm.iterationData.get('scenario');",
+                  "pm.test(scenario + ' — status ' + expectedStatus, () => pm.response.to.have.status(expectedStatus));",
+                  "pm.test(scenario + ' — ownership & data verification', () => {",
+                  "  const body = pm.response.json();",
+                  "  if (expectedOrderCount >= 0) {",
+                  "    pm.expect(body).to.be.an('array');",
+                  "    pm.expect(body.length).to.eql(expectedOrderCount);",
+                  "    body.forEach(o => pm.expect(o.user_id).to.eql(expectedUserId));",
+                  "  } else {",
+                  "    pm.expect(body.id).to.eql(expectedUserId);",
+                  "  }",
+                  "});"
+                ],
+                "_lastExecutionId": "d6047ecf-2d07-4449-8d8e-9e1f66866e2f"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "users",
+              "me"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "X-Student-Id",
+              "value": "23120330"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer [REDACTED_LOCAL_FIXTURE_SECRET]"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "2e1b4f23-6c0d-40d9-8250-38d946a86b60",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "deca4ff0-954c-4e3a-8b33-852a61f157ce",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "228"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"e4-BtTmQtxHLW0kLjRr5K+ca7r4onw\""
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 25 Nov 2026 03:11:31 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "text": "{\"id\":102,\"name\":\"M5 User 102\",\"email\":\"m5-102@example.invalid\",\"password\":\"[REDACTED_LOCAL_FIXTURE_SECRET]\",\"role\":\"user\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":\"M5 baseline\",\"phone\":\"0912345678\"}",
+            "redacted": true
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 228
+        },
+        "id": "a67f6485-2a10-4ec4-9656-0e0361a2535d",
+        "assertions": [
+          {
+            "assertion": "Student header configured",
+            "skipped": false
+          },
+          {
+            "assertion": "FR04-DD-02: User B (102) reads own profile — status 200",
+            "skipped": false
+          },
+          {
+            "assertion": "FR04-DD-02: User B (102) reads own profile — ownership & data verification",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "item": {
+          "id": "a67f6485-2a10-4ec4-9656-0e0361a2535d",
+          "name": "M5 Data-Driven Ownership & State Verification",
+          "request": {
+            "url": {
+              "host": [
+                "{{baseUrl}}{{endpoint}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "dc79244a-81b5-441c-9fe2-54925a47458b",
+                "type": "text/javascript",
+                "exec": [
+                  "const tokenVar = pm.iterationData.get('tokenVar');",
+                  "if (tokenVar) {",
+                  "  const tokenVal = pm.environment.get(tokenVar);",
+                  "  pm.request.headers.upsert({ key: 'Authorization', value: 'Bearer ' + tokenVal });",
+                  "}"
+                ],
+                "_lastExecutionId": "7175a636-6218-4ecd-bdc7-294ad3e08faa"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "a8dda353-fe84-4491-8e22-9bf6b97daf6c",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Student header configured', () => pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                  "console.log('Response time diagnostic ms:', pm.response.responseTime);",
+                  "const expectedStatus = Number(pm.iterationData.get('expectedStatus'));",
+                  "const expectedUserId = Number(pm.iterationData.get('expectedUserId'));",
+                  "const expectedOrderCount = Number(pm.iterationData.get('expectedOrderCount'));",
+                  "const scenario = pm.iterationData.get('scenario');",
+                  "pm.test(scenario + ' — status ' + expectedStatus, () => pm.response.to.have.status(expectedStatus));",
+                  "pm.test(scenario + ' — ownership & data verification', () => {",
+                  "  const body = pm.response.json();",
+                  "  if (expectedOrderCount >= 0) {",
+                  "    pm.expect(body).to.be.an('array');",
+                  "    pm.expect(body.length).to.eql(expectedOrderCount);",
+                  "    body.forEach(o => pm.expect(o.user_id).to.eql(expectedUserId));",
+                  "  } else {",
+                  "    pm.expect(body.id).to.eql(expectedUserId);",
+                  "  }",
+                  "});"
+                ],
+                "_lastExecutionId": "d6047ecf-2d07-4449-8d8e-9e1f66866e2f"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "users",
+              "me"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "X-Student-Id",
+              "value": "23120330"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer [REDACTED_LOCAL_FIXTURE_SECRET]"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "d054dcc4-f485-4ed8-b4c1-f0326ba9dfe6",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "67b888da-a069-4eb7-843c-458a494c3afe",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "229"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"e5-wjUE3ZcVxrg1/YkDigiW2KKO79E\""
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 25 Nov 2026 03:11:31 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "text": "{\"id\":104,\"name\":\"M5 User 104\",\"email\":\"m5-104@example.invalid\",\"password\":\"[REDACTED_LOCAL_FIXTURE_SECRET]\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":\"M5 baseline\",\"phone\":\"0912345678\"}",
+            "redacted": true
+          },
+          "cookie": [],
+          "responseTime": 5,
+          "responseSize": 229
+        },
+        "id": "a67f6485-2a10-4ec4-9656-0e0361a2535d",
+        "assertions": [
+          {
+            "assertion": "Student header configured",
+            "skipped": false
+          },
+          {
+            "assertion": "FR04-DD-03: Admin (104) reads own profile — status 200",
+            "skipped": false
+          },
+          {
+            "assertion": "FR04-DD-03: Admin (104) reads own profile — ownership & data verification",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "item": {
+          "id": "a67f6485-2a10-4ec4-9656-0e0361a2535d",
+          "name": "M5 Data-Driven Ownership & State Verification",
+          "request": {
+            "url": {
+              "host": [
+                "{{baseUrl}}{{endpoint}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "dc79244a-81b5-441c-9fe2-54925a47458b",
+                "type": "text/javascript",
+                "exec": [
+                  "const tokenVar = pm.iterationData.get('tokenVar');",
+                  "if (tokenVar) {",
+                  "  const tokenVal = pm.environment.get(tokenVar);",
+                  "  pm.request.headers.upsert({ key: 'Authorization', value: 'Bearer ' + tokenVal });",
+                  "}"
+                ],
+                "_lastExecutionId": "7175a636-6218-4ecd-bdc7-294ad3e08faa"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "a8dda353-fe84-4491-8e22-9bf6b97daf6c",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Student header configured', () => pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                  "console.log('Response time diagnostic ms:', pm.response.responseTime);",
+                  "const expectedStatus = Number(pm.iterationData.get('expectedStatus'));",
+                  "const expectedUserId = Number(pm.iterationData.get('expectedUserId'));",
+                  "const expectedOrderCount = Number(pm.iterationData.get('expectedOrderCount'));",
+                  "const scenario = pm.iterationData.get('scenario');",
+                  "pm.test(scenario + ' — status ' + expectedStatus, () => pm.response.to.have.status(expectedStatus));",
+                  "pm.test(scenario + ' — ownership & data verification', () => {",
+                  "  const body = pm.response.json();",
+                  "  if (expectedOrderCount >= 0) {",
+                  "    pm.expect(body).to.be.an('array');",
+                  "    pm.expect(body.length).to.eql(expectedOrderCount);",
+                  "    body.forEach(o => pm.expect(o.user_id).to.eql(expectedUserId));",
+                  "  } else {",
+                  "    pm.expect(body.id).to.eql(expectedUserId);",
+                  "  }",
+                  "});"
+                ],
+                "_lastExecutionId": "d6047ecf-2d07-4449-8d8e-9e1f66866e2f"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "orders",
+              "my-orders"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "X-Student-Id",
+              "value": "23120330"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer [REDACTED_LOCAL_FIXTURE_SECRET]"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "a1fb8e45-557f-411e-bf6d-1248cf799525",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "c698220b-2534-4247-a802-66f33f293f54",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "534"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"216-LFFI2a7Pf2FPZVoRH5FsV1N9/ic\""
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 25 Nov 2026 03:11:31 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "text": "[{\"id\":205,\"user_id\":101,\"total_amount\":20500,\"status\":\"shipping\",\"shipping_address\":\"M5 address\",\"created_at\":\"2026-01-01 00:00:00\"},{\"id\":204,\"user_id\":101,\"total_amount\":20400,\"status\":\"confirmed\",\"shipping_address\":\"M5 address\",\"created_at\":\"2026-01-01 00:00:00\"},{\"id\":202,\"user_id\":101,\"total_amount\":20200,\"status\":\"delivered\",\"shipping_address\":\"M5 address\",\"created_at\":\"2026-01-01 00:00:00\"},{\"id\":201,\"user_id\":101,\"total_amount\":20100,\"status\":\"pending\",\"shipping_address\":\"M5 address\",\"created_at\":\"2026-01-01 00:00:00\"}]",
+            "redacted": true
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 534
+        },
+        "id": "a67f6485-2a10-4ec4-9656-0e0361a2535d",
+        "assertions": [
+          {
+            "assertion": "Student header configured",
+            "skipped": false
+          },
+          {
+            "assertion": "FR11-DD-01: User A (101) sees 4 own orders — status 200",
+            "skipped": false
+          },
+          {
+            "assertion": "FR11-DD-01: User A (101) sees 4 own orders — ownership & data verification",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "item": {
+          "id": "a67f6485-2a10-4ec4-9656-0e0361a2535d",
+          "name": "M5 Data-Driven Ownership & State Verification",
+          "request": {
+            "url": {
+              "host": [
+                "{{baseUrl}}{{endpoint}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "dc79244a-81b5-441c-9fe2-54925a47458b",
+                "type": "text/javascript",
+                "exec": [
+                  "const tokenVar = pm.iterationData.get('tokenVar');",
+                  "if (tokenVar) {",
+                  "  const tokenVal = pm.environment.get(tokenVar);",
+                  "  pm.request.headers.upsert({ key: 'Authorization', value: 'Bearer ' + tokenVal });",
+                  "}"
+                ],
+                "_lastExecutionId": "7175a636-6218-4ecd-bdc7-294ad3e08faa"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "a8dda353-fe84-4491-8e22-9bf6b97daf6c",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Student header configured', () => pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                  "console.log('Response time diagnostic ms:', pm.response.responseTime);",
+                  "const expectedStatus = Number(pm.iterationData.get('expectedStatus'));",
+                  "const expectedUserId = Number(pm.iterationData.get('expectedUserId'));",
+                  "const expectedOrderCount = Number(pm.iterationData.get('expectedOrderCount'));",
+                  "const scenario = pm.iterationData.get('scenario');",
+                  "pm.test(scenario + ' — status ' + expectedStatus, () => pm.response.to.have.status(expectedStatus));",
+                  "pm.test(scenario + ' — ownership & data verification', () => {",
+                  "  const body = pm.response.json();",
+                  "  if (expectedOrderCount >= 0) {",
+                  "    pm.expect(body).to.be.an('array');",
+                  "    pm.expect(body.length).to.eql(expectedOrderCount);",
+                  "    body.forEach(o => pm.expect(o.user_id).to.eql(expectedUserId));",
+                  "  } else {",
+                  "    pm.expect(body.id).to.eql(expectedUserId);",
+                  "  }",
+                  "});"
+                ],
+                "_lastExecutionId": "d6047ecf-2d07-4449-8d8e-9e1f66866e2f"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "orders",
+              "my-orders"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "X-Student-Id",
+              "value": "23120330"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer [REDACTED_LOCAL_FIXTURE_SECRET]"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "77e6cc07-285a-49a3-851d-da5f55fa8246",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "1c77425c-510a-4544-aded-cbefca9c3b98",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "134"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"86-1oeY+Zax090zeULU8PLCYP0ceKQ\""
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 25 Nov 2026 03:11:31 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "text": "[{\"id\":203,\"user_id\":102,\"total_amount\":20300,\"status\":\"canceled\",\"shipping_address\":\"M5 address\",\"created_at\":\"2026-01-01 00:00:00\"}]",
+            "redacted": true
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 134
+        },
+        "id": "a67f6485-2a10-4ec4-9656-0e0361a2535d",
+        "assertions": [
+          {
+            "assertion": "Student header configured",
+            "skipped": false
+          },
+          {
+            "assertion": "FR11-DD-02: User B (102) sees 1 own order — status 200",
+            "skipped": false
+          },
+          {
+            "assertion": "FR11-DD-02: User B (102) sees 1 own order — ownership & data verification",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "item": {
+          "id": "a67f6485-2a10-4ec4-9656-0e0361a2535d",
+          "name": "M5 Data-Driven Ownership & State Verification",
+          "request": {
+            "url": {
+              "host": [
+                "{{baseUrl}}{{endpoint}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "dc79244a-81b5-441c-9fe2-54925a47458b",
+                "type": "text/javascript",
+                "exec": [
+                  "const tokenVar = pm.iterationData.get('tokenVar');",
+                  "if (tokenVar) {",
+                  "  const tokenVal = pm.environment.get(tokenVar);",
+                  "  pm.request.headers.upsert({ key: 'Authorization', value: 'Bearer ' + tokenVal });",
+                  "}"
+                ],
+                "_lastExecutionId": "7175a636-6218-4ecd-bdc7-294ad3e08faa"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "a8dda353-fe84-4491-8e22-9bf6b97daf6c",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Student header configured', () => pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                  "console.log('Response time diagnostic ms:', pm.response.responseTime);",
+                  "const expectedStatus = Number(pm.iterationData.get('expectedStatus'));",
+                  "const expectedUserId = Number(pm.iterationData.get('expectedUserId'));",
+                  "const expectedOrderCount = Number(pm.iterationData.get('expectedOrderCount'));",
+                  "const scenario = pm.iterationData.get('scenario');",
+                  "pm.test(scenario + ' — status ' + expectedStatus, () => pm.response.to.have.status(expectedStatus));",
+                  "pm.test(scenario + ' — ownership & data verification', () => {",
+                  "  const body = pm.response.json();",
+                  "  if (expectedOrderCount >= 0) {",
+                  "    pm.expect(body).to.be.an('array');",
+                  "    pm.expect(body.length).to.eql(expectedOrderCount);",
+                  "    body.forEach(o => pm.expect(o.user_id).to.eql(expectedUserId));",
+                  "  } else {",
+                  "    pm.expect(body.id).to.eql(expectedUserId);",
+                  "  }",
+                  "});"
+                ],
+                "_lastExecutionId": "d6047ecf-2d07-4449-8d8e-9e1f66866e2f"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "orders",
+              "my-orders"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "X-Student-Id",
+              "value": "23120330"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer [REDACTED_LOCAL_FIXTURE_SECRET]"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "f816299f-e421-467e-8c8f-729ba09ed468",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "77480ee4-5bbb-4235-9afe-ce5804304df4",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "2"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w\""
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 25 Nov 2026 03:11:31 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "text": "[]",
+            "redacted": true
+          },
+          "cookie": [],
+          "responseTime": 4,
+          "responseSize": 2
+        },
+        "id": "a67f6485-2a10-4ec4-9656-0e0361a2535d",
+        "assertions": [
+          {
+            "assertion": "Student header configured",
+            "skipped": false
+          },
+          {
+            "assertion": "FR11-DD-03: User C (103) sees 0 orders (empty state) — status 200",
+            "skipped": false
+          },
+          {
+            "assertion": "FR11-DD-03: User C (103) sees 0 orders (empty state) — ownership & data verification",
+            "skipped": false
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 1360
+    },
+    "failures": [],
+    "error": null
+  }
+}

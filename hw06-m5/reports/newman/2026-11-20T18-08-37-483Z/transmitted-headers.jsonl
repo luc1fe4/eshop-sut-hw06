@@ -1,0 +1,13 @@
+{"at":"2026-11-20T18:08:38.268Z","name":"M5-FR04-TC019 baseline [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-20T18:08:38.382Z","name":"M5-FR04-TC019 Phone 9 digits","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-20T18:08:38.451Z","name":"M5-FR04-TC019 verify [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-20T18:08:38.533Z","name":"M5-FR04-TC032 baseline [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-20T18:08:38.629Z","name":"M5-FR04-TC032 Không tự nâng role admin","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-20T18:08:38.704Z","name":"M5-FR04-TC032 verify [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-20T18:08:38.798Z","name":"M5-FR11-TC008 /api/orders/201: thiếu JWT","url":"http://127.0.0.1:3000/api/orders/201","studentId":"23120330","status":200}
+{"at":"2026-11-20T18:08:38.891Z","name":"M5-FR11-TC017 IDOR A đọc B","url":"http://127.0.0.1:3000/api/orders/203","studentId":"23120330","status":200}
+{"at":"2026-11-20T18:08:38.989Z","name":"M5-FR16-TC007 User không phải admin","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":200}
+{"at":"2026-11-20T18:08:39.081Z","name":"M5-FR16-TC008 Price 0","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":200}
+{"at":"2026-11-20T18:08:39.204Z","name":"M5-FR16-TC026 Mixed valid + missing name phải atomic rollback","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":200}
+{"at":"2026-11-20T18:08:39.561Z","name":"M5 data-driven profile ownership","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-20T18:08:39.650Z","name":"M5 data-driven profile ownership","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}

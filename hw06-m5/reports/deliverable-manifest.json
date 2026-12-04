@@ -1,0 +1,1043 @@
+{
+  "recorded_at": "2026-11-20T18:27:43.418461+00:00",
+  "files": [
+    {
+      "path": ".github/workflows/hw06-m5.yml",
+      "purpose": "Prepared GitHub Actions workflow; no actual run claimed",
+      "bytes": 1374,
+      "sha256": "81b17d7f475ce42c4eb04336195c985c3d944ed42a6c3fd7449dc1ad2d0257f6"
+    },
+    {
+      "path": "hw06-m5/.gitignore",
+      "purpose": "Dependency lock, README or execution console",
+      "bytes": 72,
+      "sha256": "ec1d5f23cfefcd43893f3df904aafef80916bdb27c8e50736f2c1de41e4b2dbf"
+    },
+    {
+      "path": "hw06-m5/README.md",
+      "purpose": "Dependency lock, README or execution console",
+      "bytes": 3986,
+      "sha256": "04ffd68630dc643fe001debe2ee0dc6f49cfe8c18b2ab9fa6abbc03e8aa8051b"
+    },
+    {
+      "path": "hw06-m5/docs/00-repository-audit.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 4643,
+      "sha256": "44c56842b27ef22a8a92809269591f69e339b4a94ed613bf3a3b029844a4124b"
+    },
+    {
+      "path": "hw06-m5/docs/01-api-contract-analysis.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 4356,
+      "sha256": "15d3ca8a681feeaf504005100f2a760112b865a8d4b20f388b56aa259160f4ee"
+    },
+    {
+      "path": "hw06-m5/docs/02-ai-test-audit.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 34206,
+      "sha256": "06f9ca380279fe3a17f35965477dad6995f7c261087e5c3394da16a58c2930bf"
+    },
+    {
+      "path": "hw06-m5/docs/ai-generation/FR04/A-input-output.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 445,
+      "sha256": "f3f2fd09c0211e00dcae2fc441f50ec91690ac43c6fb053d0a533e53142653d3"
+    },
+    {
+      "path": "hw06-m5/docs/ai-generation/FR04/B-equivalence.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 432,
+      "sha256": "374152ad371b77ba9185f9afaf027ea0099d9fd96cfe5c6a9b94721f91118a9d"
+    },
+    {
+      "path": "hw06-m5/docs/ai-generation/FR04/C-boundary.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 379,
+      "sha256": "ae7ca6331198d4b0a5ad2e0945a459d3cda8c2334a064895ce8350fb405908c9"
+    },
+    {
+      "path": "hw06-m5/docs/ai-generation/FR04/D-state.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 475,
+      "sha256": "bdea453e4e3ac5aadff5dc66582733b52663ab2cbae65acb46cc65586e0ddd49"
+    },
+    {
+      "path": "hw06-m5/docs/ai-generation/FR04/E-security.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 454,
+      "sha256": "5b45f627c48ab5963f53591c63fe24d82f269d23c0365464e1487bc2024cd2e0"
+    },
+    {
+      "path": "hw06-m5/docs/ai-generation/FR04/F-schema.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 512,
+      "sha256": "a1721b1bcc97fe53727d4b0352288f3483b843ce8285d76f4c83b73f06c7183d"
+    },
+    {
+      "path": "hw06-m5/docs/ai-generation/FR04/G-test-design.corrected-ai.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 57922,
+      "sha256": "80949135caba11add0ddde165ba04adaf4a62dcecd9fd10e80468fb44a660c18"
+    },
+    {
+      "path": "hw06-m5/docs/ai-generation/FR04/G-test-design.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 43491,
+      "sha256": "482d8ac5363c5c254d9fd5eef43e985e826fc73a160682abae6dff93949c040a"
+    },
+    {
+      "path": "hw06-m5/docs/ai-generation/FR11/A-input-output.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 399,
+      "sha256": "6cf2d3cab79552023aa73e1fa6102d796492a21770bcec617ecf47f6bac069f4"
+    },
+    {
+      "path": "hw06-m5/docs/ai-generation/FR11/B-equivalence.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 413,
+      "sha256": "569951566e5a32afe529ca55446ba58743f03cb0f34a42d838e7c92abf363e6f"
+    },
+    {
+      "path": "hw06-m5/docs/ai-generation/FR11/C-boundary.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 399,
+      "sha256": "09f9cfd1c56f63420f86dcba56985fefc3ef8b9832f28d789647650de83878df"
+    },
+    {
+      "path": "hw06-m5/docs/ai-generation/FR11/D-state.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 415,
+      "sha256": "f536ecd80e28f348b4cf1827a412216e04bbcc877c5facca297ac2b7780f6aeb"
+    },
+    {
+      "path": "hw06-m5/docs/ai-generation/FR11/E-security.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 410,
+      "sha256": "1f318a96a6091f49f3564afda570fd3c3777c4b8bbfa9e123db952e56beaecf7"
+    },
+    {
+      "path": "hw06-m5/docs/ai-generation/FR11/F-schema.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 438,
+      "sha256": "4b1a83d79f5f80c4be7b7413d61200250cb1c095e17d10cd620980120aa2bc8d"
+    },
+    {
+      "path": "hw06-m5/docs/ai-generation/FR11/G-test-design.corrected-ai.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 53773,
+      "sha256": "3703ff8ab6da28cfcb6f1840a6ff5fee9584eb78de2f46db2080711e982a483c"
+    },
+    {
+      "path": "hw06-m5/docs/ai-generation/FR11/G-test-design.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 40764,
+      "sha256": "f3daf636fde5c372032d93bbcb51c827079911f8cfa0aad1f0e17aced5db6921"
+    },
+    {
+      "path": "hw06-m5/docs/ai-generation/FR16/A-input-output.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 449,
+      "sha256": "151730db69ed208ff5e8680b49217798875d4c16100c9be1fb24b6190a264af1"
+    },
+    {
+      "path": "hw06-m5/docs/ai-generation/FR16/B-equivalence.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 414,
+      "sha256": "feb132ad3bc3a4cf83f14848b5e780536a002247d4c0c154a9468cd52259d8a5"
+    },
+    {
+      "path": "hw06-m5/docs/ai-generation/FR16/C-boundary.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 396,
+      "sha256": "a34dc3dbe385ed5e47786786b1ca6dd7c8be92f540e227d0c08337daf480fbd7"
+    },
+    {
+      "path": "hw06-m5/docs/ai-generation/FR16/D-state.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 401,
+      "sha256": "56c7a37672936a881a078b2ae12f3001eb2edfd6db1826ad87c3456451a0f464"
+    },
+    {
+      "path": "hw06-m5/docs/ai-generation/FR16/E-security.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 405,
+      "sha256": "1fd4699ac95c2f0723584c44686d12887b94eb78e9e94bf3c70c8897c263b874"
+    },
+    {
+      "path": "hw06-m5/docs/ai-generation/FR16/F-schema.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 474,
+      "sha256": "18939e361010b65f1588b3bbfa69828ef5c8d0243b83a3bbcf8690a1adc88a14"
+    },
+    {
+      "path": "hw06-m5/docs/ai-generation/FR16/G-test-design.corrected-ai.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 62344,
+      "sha256": "63d4a68989944bd9ff66764a981c78321f249a8f83d661f267d3be375ffc2c3b"
+    },
+    {
+      "path": "hw06-m5/docs/ai-generation/FR16/G-test-design.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 48052,
+      "sha256": "7cd910b7144576832d09d9b65fd47c36a4bedb8d830f6e0f7df1476cbebbad46"
+    },
+    {
+      "path": "hw06-m5/docs/diagram-instructions.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 1400,
+      "sha256": "22ab7f352296d026df5ca6126047bd5938b1bfb42e10186615d03e8a2786bcac"
+    },
+    {
+      "path": "hw06-m5/docs/generator-design.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 2314,
+      "sha256": "2dc5883c11c76861a0bf9a9409ecca28ab773d6700fcca5efed84bf0cc6e1162"
+    },
+    {
+      "path": "hw06-m5/docs/requirements-traceability.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 14099,
+      "sha256": "2e09059acc707b43bd5f70142d920daf10d7f380d51ccfafafc3518e4b631809"
+    },
+    {
+      "path": "hw06-m5/docs/student-extensions/worksheet.md",
+      "purpose": "Audit/contract/design/review worksheets",
+      "bytes": 1744,
+      "sha256": "f58b8f00f357e6ae55493603ee54b212d1fd85d19afa2b1e99f6f3978ddbad77"
+    },
+    {
+      "path": "hw06-m5/evidence/README.md",
+      "purpose": "Source/command provenance and capture instructions",
+      "bytes": 1677,
+      "sha256": "b857c29e4a2e9d0ea463cee4cd7822782391fa1351edd3e854b079fa632b92d3"
+    },
+    {
+      "path": "hw06-m5/evidence/command-failures.md",
+      "purpose": "Source/command provenance and capture instructions",
+      "bytes": 2743,
+      "sha256": "aa4222bb469810f8171daf484ae6eb8841cf8c64718e3ab721bef8c0ff7536c8"
+    },
+    {
+      "path": "hw06-m5/evidence/source-locations.json",
+      "purpose": "Source/command provenance and capture instructions",
+      "bytes": 3650,
+      "sha256": "f0d304f968a918ef3d265ed8742e92b40d605dae39c946cbb5f824ec83514ea6"
+    },
+    {
+      "path": "hw06-m5/evidence/source-manifest.json",
+      "purpose": "Source/command provenance and capture instructions",
+      "bytes": 763,
+      "sha256": "66871caa31c0bcfc1d1e9337a6ff9470d71c960e976fbd2ccb1786c1109ff9d7"
+    },
+    {
+      "path": "hw06-m5/evidence/user-master-prompt.txt",
+      "purpose": "Source/command provenance and capture instructions",
+      "bytes": 28567,
+      "sha256": "7856a6e1d7bc87d67f6211652efef7e2395bdeac089d6b51fa341d4cd8b7b44b"
+    },
+    {
+      "path": "hw06-m5/execution-console.log",
+      "purpose": "Dependency lock, README or execution console",
+      "bytes": 71306,
+      "sha256": "822e7b4bb666e492e5ad67d161b04eaa17e7e8552c52ac6ef2c959c9abe1d32d"
+    },
+    {
+      "path": "hw06-m5/git-commit-log.txt",
+      "purpose": "Dependency lock, README or execution console",
+      "bytes": 264,
+      "sha256": "07d16bf661aeb4df5c197dddb9d313eaa6c41118d4a21abf12dc8c32bdac6355"
+    },
+    {
+      "path": "hw06-m5/package-lock.json",
+      "purpose": "Dependency lock, README or execution console",
+      "bytes": 128962,
+      "sha256": "6e0a01b073e51afe23cd332162eae92e77189e87a8c8bd8f5567c95958c2217b"
+    },
+    {
+      "path": "hw06-m5/package.json",
+      "purpose": "Dependency lock, README or execution console",
+      "bytes": 332,
+      "sha256": "7f8ec018f9dbad9da5252a3ef6ea78bfb46e0bacb7ca0288a6dd4a64126e3422"
+    },
+    {
+      "path": "hw06-m5/postman/collection.json",
+      "purpose": "Postman collection/environment/data/CSV fixtures",
+      "bytes": 174534,
+      "sha256": "b9eab505d4046abb615a94f958cb0137d95d5c9f8fbc102c5130d0dbcfab397c"
+    },
+    {
+      "path": "hw06-m5/postman/data/smoke.json",
+      "purpose": "Postman collection/environment/data/CSV fixtures",
+      "bytes": 79,
+      "sha256": "48161768ccb49a0afa776766ddbc678eb7f6a76f7fdd7a55370e1a18df2b39db"
+    },
+    {
+      "path": "hw06-m5/postman/environment.json",
+      "purpose": "Postman collection/environment/data/CSV fixtures",
+      "bytes": 1380,
+      "sha256": "470cae87fbb8bdf54e80b47f59bf671dd9af95162edb09ae9c95d144538dd55c"
+    },
+    {
+      "path": "hw06-m5/postman/fixtures/header-only.csv",
+      "purpose": "Postman collection/environment/data/CSV fixtures",
+      "bytes": 45,
+      "sha256": "eead8b5eb79c3257e6fe767a90f8b688bc9e9c51bd1f705f0ff7b14e4b8b80cd"
+    },
+    {
+      "path": "hw06-m5/postman/fixtures/mixed-invalid.csv",
+      "purpose": "Postman collection/environment/data/CSV fixtures",
+      "bytes": 96,
+      "sha256": "d2880257c8299015cb7203853ae0a44d840e183d335054a4ca7f16bd4e6ade2e"
+    },
+    {
+      "path": "hw06-m5/postman/fixtures/valid.csv",
+      "purpose": "Postman collection/environment/data/CSV fixtures",
+      "bytes": 77,
+      "sha256": "d26c0cfe62c43a30afda12fe5fa3c18aac5608468f4d0b55d7bdba7f07e79e09"
+    },
+    {
+      "path": "hw06-m5/postman/smoke.collection.json",
+      "purpose": "Postman collection/environment/data/CSV fixtures",
+      "bytes": 1811,
+      "sha256": "f59172f0d9a15e7685a5a68966884e5ed566f924769645a493dbf28f340e887c"
+    },
+    {
+      "path": "hw06-m5/reports/AI_Audit_Report.md",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 2649,
+      "sha256": "206dce5daf305e2b7a8c24bcd2cdf0f4fb98839b6ff9d218bf8613f38a5988d8"
+    },
+    {
+      "path": "hw06-m5/reports/AI_Audit_Report.pdf",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 80546,
+      "sha256": "43825991f8fb4a78df44c13cb1ece8868bdaeb970fcee4d4fafffff258c8ffac"
+    },
+    {
+      "path": "hw06-m5/reports/AI_Critique_Draft.md",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 1764,
+      "sha256": "a8030ad94467975e8aa6c5c1c14b83db23a46663e69d9708c80d9d208c9321a1"
+    },
+    {
+      "path": "hw06-m5/reports/AI_Critique_Draft.pdf",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 79588,
+      "sha256": "dc00d48cf2b4884cde7e01ea8bfbd545e4e1b7b6dfae97c692d8369817ac6ccc"
+    },
+    {
+      "path": "hw06-m5/reports/Bug_Report.md",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 2397,
+      "sha256": "ad6440c839c4ff6247c6e2a4dff378b918e7f40c0d6426d6c585c69de0b89715"
+    },
+    {
+      "path": "hw06-m5/reports/CI_CD_Report.md",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 1446,
+      "sha256": "110c1941e6fe8461ba48f8427675d2be69628f14a814b36c653e42bc964ae6c6"
+    },
+    {
+      "path": "hw06-m5/reports/Main_Report.md",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 11609,
+      "sha256": "004e9c98a5a7866ff15d8730ccd40b377f4d00117eef6ac8c5195c8435a5dcc9"
+    },
+    {
+      "path": "hw06-m5/reports/Main_Report.pdf",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 94655,
+      "sha256": "2e2cda35d10c324c53858f2a596936369e5f371c76df07d9a81f0b706de360a0"
+    },
+    {
+      "path": "hw06-m5/reports/Test_Cases.xlsx",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 42020,
+      "sha256": "95f8731c107b1a95d415675c00df2099aa8a0872fe2217dfa2d2ef5f94e4ff74"
+    },
+    {
+      "path": "hw06-m5/reports/Test_Cases.xlsx.inspect.ndjson",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 1361867,
+      "sha256": "957d2712ffe29f8f906d3ae99873bff7f3a43eb51d7876d7e6fffd6003649824"
+    },
+    {
+      "path": "hw06-m5/reports/bugs.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 2848,
+      "sha256": "5a0cc194c6d3ffb6aec93943b44bfe2a34b95da02bd0b977e0963b96e9e578d3"
+    },
+    {
+      "path": "hw06-m5/reports/bugs/M5-BUG-01.md",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 1855,
+      "sha256": "81fbf77578f579669e01fa101188b4633313341d5a19173212e0ad52ff06dc7d"
+    },
+    {
+      "path": "hw06-m5/reports/bugs/M5-BUG-02.md",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 2044,
+      "sha256": "bf085db0094d8f14696ff112aebd101d6debb7b919f16b8543b675f149636301"
+    },
+    {
+      "path": "hw06-m5/reports/bugs/M5-BUG-03.md",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 1782,
+      "sha256": "6353abcbf2996f01b21afa779085f3ddd7ad3c3ec8e72bb073d9c9de7e9c8339"
+    },
+    {
+      "path": "hw06-m5/reports/bugs/M5-BUG-04.md",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 1802,
+      "sha256": "7200e1bed6a660d38477c77358f6d9c421bdcd1fbf9a3033d43b8764e8466343"
+    },
+    {
+      "path": "hw06-m5/reports/bugs/M5-BUG-05.md",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 2067,
+      "sha256": "0e75d433516e84098eb02c11157489642b0255d0b687b359cad53590d1425b19"
+    },
+    {
+      "path": "hw06-m5/reports/bugs/M5-BUG-06.md",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 2051,
+      "sha256": "f4bb7f240ae2dfc8dcab959e1c2f48d75826fba5e03adcbe3bc778357f6a6731"
+    },
+    {
+      "path": "hw06-m5/reports/bugs/M5-BUG-07.md",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 2261,
+      "sha256": "549cbfaf39a8e864663ca692fd78508736487f3f1c6b8ed3a8b88ba57af9eed2"
+    },
+    {
+      "path": "hw06-m5/reports/completion-matrix.md",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 1278,
+      "sha256": "72907ae709c7657bf037750ae40978a86ad859bcc3411fd5b102d629fc39ad59"
+    },
+    {
+      "path": "hw06-m5/reports/critique-word-count.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 123,
+      "sha256": "288144ec04b74d64b0feadaff24d008ccd1ba3895e083cd2f0afdb08c853092a"
+    },
+    {
+      "path": "hw06-m5/reports/deliverable-validation.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 2695,
+      "sha256": "630621d9b5440b43ef54c2c242b2710b5c49138cd104e9206464ea1133f9fad2"
+    },
+    {
+      "path": "hw06-m5/reports/generator-demo/FR04.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 48729,
+      "sha256": "da20b860e13b64d95a5be50376fcf492c51223643835fb5d8f3c4fb09530bb04"
+    },
+    {
+      "path": "hw06-m5/reports/issue-drafts/M5-BUG-01.md",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 1929,
+      "sha256": "556e24d312f3d8c1fba593b18d2e8f3d233061fa4a80018d34d627460d98c7a7"
+    },
+    {
+      "path": "hw06-m5/reports/issue-drafts/M5-BUG-02.md",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 2118,
+      "sha256": "fefd87dc4ccacb316397574034693d57952c8088d4d0319115335542f8ea2b49"
+    },
+    {
+      "path": "hw06-m5/reports/issue-drafts/M5-BUG-03.md",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 1856,
+      "sha256": "eb05f4abf21e2e32b8a3d3391838b29fcc2f9d7d7e7f49c03487625603522058"
+    },
+    {
+      "path": "hw06-m5/reports/issue-drafts/M5-BUG-04.md",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 1876,
+      "sha256": "fc02b8bd655900211179cc50d72d010e074606f915cee26d6130ec7ab97fa04b"
+    },
+    {
+      "path": "hw06-m5/reports/issue-drafts/M5-BUG-05.md",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 2141,
+      "sha256": "0ad372af2fcc69aa7bc122352dd55ab7af0e59375b73c863061fb594042e3882"
+    },
+    {
+      "path": "hw06-m5/reports/issue-drafts/M5-BUG-06.md",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 2125,
+      "sha256": "1fad61310f7f9b8c93c2ac8d8e2a3f0351e0e015fd183118e9a46855c525368c"
+    },
+    {
+      "path": "hw06-m5/reports/issue-drafts/M5-BUG-07.md",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 2335,
+      "sha256": "2ea1b97c5fc71e040f66f333723b728c630da1b34ab7e33cf0872a56e3b5fe76"
+    },
+    {
+      "path": "hw06-m5/reports/latest-run.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 718,
+      "sha256": "c2749c8baea5b93f7e052cb3af0e1f3e7deed862c92d160a947a5a95ad767144"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-03-49-041Z/backend.log",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 43,
+      "sha256": "f44c8715cc1675283c5a563279e78bd07ae8d0cdfea8092b9bbb7a01cea60d28"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-03-49-041Z/metadata.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 482,
+      "sha256": "e4025bc9ae54240bcff44c2e84569e4cccf2e3bedc64717bc4ed0c544f265a9a"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-03-49-041Z/runner-error.txt",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 43,
+      "sha256": "4ed7d7e741975c3e765597729e1b32e6b9e842d9be0d41fb64f289076d300d0b"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-04-04-061Z/backend.log",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 108,
+      "sha256": "f4c1fc74b5919a2e26c10a25a8c4b5c11b031272c368993e1f24c39d565bea25"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-04-04-061Z/case-results.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 55395,
+      "sha256": "3a8eb5ca01ef19fe49b26a9c13776b44ad435ea69e7e4d2bf823b055a1ec3776"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-04-04-061Z/data-driven.html",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 57163,
+      "sha256": "1f6b7eff2fca7359ab24adabf5720c115fd01a294abfe30e9ce2b6498cd04cd9"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-04-04-061Z/data-driven.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 31853,
+      "sha256": "f5fe3decd672f7c58a7ae70e07e76aefdb0ffafa5aee69ccc31ec280c831a3d7"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-04-04-061Z/database-checks.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 3422,
+      "sha256": "9f7a1f042b70d45674c7e094d174dc846ca3d3942f29a0e7aa8e2d55f65f99dd"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-04-04-061Z/header-console.log",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 14820,
+      "sha256": "5a2bf7400a69d1a9d8f1836eb84e60822c72e4d8af99eeb46bd75e9f8091bdda"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-04-04-061Z/metadata.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 659,
+      "sha256": "574b8da7adcf6df8bc2b4cbd9f3c8f2b8b16521b43c1560fb5d510f0c29477ad"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-04-04-061Z/suite.html",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 1957104,
+      "sha256": "f56710581df2309e748a4f1aba71404c19fe44a9435da24bebe976273c817f8f"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-04-04-061Z/suite.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 23255081,
+      "sha256": "fe264c7825aa75fc7ddd5ff08a43499d70fe3e23c302b8e6b0e256cbc824ac7c"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-04-04-061Z/summary.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 581,
+      "sha256": "e2dd45f31557c2d99c42a05b8122ae91a833618e9092fb15238cc304d1a90773"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-06-35-564Z/backend.log",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 108,
+      "sha256": "f4c1fc74b5919a2e26c10a25a8c4b5c11b031272c368993e1f24c39d565bea25"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-06-35-564Z/case-results.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 33010,
+      "sha256": "d8f6dc29dfa4d89d4fe152c622f33062c5a6d31e53b233508d7e1135f800bb11"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-06-35-564Z/data-driven.html",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 46400,
+      "sha256": "1b42da73b429db94e2172d23fd8a1f72d006a6dec75230d43f51fe43f06c2ff6"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-06-35-564Z/data-driven.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 15721,
+      "sha256": "4dcdc23603d2a624607bc5220a3538ead82acfe5023a6531d711d3ca9bd7a31b"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-06-35-564Z/database-checks.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 5517,
+      "sha256": "3530540f80522aaeb2d388350dc6f02371de5e39f313fe337592c8f041eb757d"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-06-35-564Z/header-console.log",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 14820,
+      "sha256": "9488401ecfdf01aac21e884fbe231a65a3229893d2e199cf3e626ce31a92ec5f"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-06-35-564Z/metadata.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 659,
+      "sha256": "ce154193d1e8e8b6ba3cdb1326b895627e5907326c477f4b16ae12827ec69103"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-06-35-564Z/suite.html",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 1244035,
+      "sha256": "3cfc11ee396926e510dca31163dd50a76eae2f7729b9c8cb80cd4e884fe4d4a4"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-06-35-564Z/suite.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 5367216,
+      "sha256": "ad68264c8e19c687d89b2d24275515a94f4443e8c7dcb25401e25e0195c46318"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-06-35-564Z/summary.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 579,
+      "sha256": "cd54bce4065602542072f0b4b065fa9c5aa79ce8f44d1d429e5e2452a6b0eaa7"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-06-35-564Z/transmitted-headers.jsonl",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 19560,
+      "sha256": "46c07e7806d0756e947e9086ba7ac299d11b6c689190b1ff08168305fc8c6189"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-07-23-660Z/backend.log",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 108,
+      "sha256": "f4c1fc74b5919a2e26c10a25a8c4b5c11b031272c368993e1f24c39d565bea25"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-07-23-660Z/case-results.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 3454,
+      "sha256": "ad4a34c944ba909d58ed2a7adf771e8cfcb6925fc3d23bb0ff041d32212b0576"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-07-23-660Z/data-driven.html",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 46400,
+      "sha256": "5f2b00cb39f8b013164500e8b0abf6112c1579e712c08c97d1c2ec34613a90e3"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-07-23-660Z/data-driven.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 15721,
+      "sha256": "93e8be5ac228dc05c0b51b8c12cc80549e7b968d6bf510ccf46fce45625d4001"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-07-23-660Z/database-checks.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 3593,
+      "sha256": "3c9bc8b58fe80ea67858e221304135577bac18522b9972db40bb2ea845ccb071"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-07-23-660Z/header-console.log",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 1591,
+      "sha256": "705277564e8791596da70c5b1420de4c32055707b6a9fccc3e65767520a87dc6"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-07-23-660Z/metadata.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 659,
+      "sha256": "5f262287c4a971275b9d1e0797d5a09ea42e1064a404e7a469de5f6d33f782ce"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-07-23-660Z/suite.html",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 156627,
+      "sha256": "3b0a78a0d45684aa7cb3484f224d5e858f0d5a0e2c90deabb4131092e6633b9f"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-07-23-660Z/suite.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 190139,
+      "sha256": "51b8891272108ff11e99d1a9e839b3a7f4d9bb9034952434a16f4b264ec86a7c"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-07-23-660Z/summary.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 572,
+      "sha256": "2e20b1d98160a7933f117304180ea1b6f19f414d43348234e9cdc192c371974b"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-07-23-660Z/transmitted-headers.jsonl",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 2089,
+      "sha256": "3df7c312a81a23dfa18861b837bbbac88dd6bcd8232601e02ed9ede7b738c21e"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-07-53-902Z/backend.log",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 108,
+      "sha256": "f4c1fc74b5919a2e26c10a25a8c4b5c11b031272c368993e1f24c39d565bea25"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-07-53-902Z/case-results.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 33412,
+      "sha256": "87d530e3c2d65304d5d389b14a54538a581ca7b16c17dd08a3adff5da3e02e59"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-07-53-902Z/data-driven.html",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 46400,
+      "sha256": "471423a027e13b5f2715c00385e029fe3d9593716e5e0f1454b85e7c221e0069"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-07-53-902Z/data-driven.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 15721,
+      "sha256": "80eabc9cc79c2357c240972e1a1e21f19e796c206194c8b6c638e0d69deddacc"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-07-53-902Z/database-checks.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 6379,
+      "sha256": "1008362b88a919f411fc7e705979120078396e08709f634b11e7fc4f8e488c54"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-07-53-902Z/header-console.log",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 14820,
+      "sha256": "baacb1b5fc02a7a9ef3b7e915cad1184ebba58bd020c7378a7fe35f56d1d679c"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-07-53-902Z/metadata.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 659,
+      "sha256": "67bdc2dda16a7d0e870846d56e810b7511626307be0c97af1bbb016856c32a9c"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-07-53-902Z/suite.html",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 1244037,
+      "sha256": "fdba33d27a390a1aec06a067e98e10e2ec199a0769957da231c9deedaf9ae56b"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-07-53-902Z/suite.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 5350578,
+      "sha256": "cabccad81ac31712554dc6ce6a106399d773fcfd5ef41dfbd8a14a3208891576"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-07-53-902Z/summary.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 579,
+      "sha256": "af1715fa900879fc3a1723b454f6783f755a0747dfaff8d2f2b6e7493309f8bb"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-07-53-902Z/transmitted-headers.jsonl",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 19560,
+      "sha256": "575b42ccaf1908af7f76e563619b9abf89888c9e731714659503654a7ade4377"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-08-37-483Z/backend.log",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 108,
+      "sha256": "f4c1fc74b5919a2e26c10a25a8c4b5c11b031272c368993e1f24c39d565bea25"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-08-37-483Z/case-results.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 4166,
+      "sha256": "ab348614fe5522dec2519968105eae35fda506e1e707824c2129cdb11879e40c"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-08-37-483Z/data-driven.html",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 46400,
+      "sha256": "99b24ccc08cdc83d22eab4d29c9d56917c63af6259203d8229d0e4d414962ddc"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-08-37-483Z/data-driven.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 15717,
+      "sha256": "f49d88bb7e6957652dccbf2c2a6d64589b4f199cd406117e277ab930ff589bfb"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-08-37-483Z/database-checks.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 2297,
+      "sha256": "f52521fca61ae33eaa28bccb67c9271d69cc136a13ec4a14dd555f3e8c08cf34"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-08-37-483Z/header-console.log",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 1591,
+      "sha256": "9ef62052fea9f21e7a87707e82647f8f62f6d22f037241308f5f234d7d4f541e"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-08-37-483Z/metadata.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 659,
+      "sha256": "91fe6ce956341811c16278568559b63b7a57636e384c218a4cfc5e5a426e9569"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-08-37-483Z/suite.html",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 156627,
+      "sha256": "4a8791f1a4e5e6f37fe115cbb302976bd98bde2c598a451438c7ce60c196d8ed"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-08-37-483Z/suite.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 187899,
+      "sha256": "88ffc73a21291a74b7420d6e450578bb1142769f65875aee45840b4fb0bad5c6"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-08-37-483Z/summary.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 571,
+      "sha256": "08c9adb1ff94689409debcf12404ab83daa9e8dd094bfca3de8e25725be1b6bc"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-08-37-483Z/transmitted-headers.jsonl",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 2089,
+      "sha256": "a332b90813e46cd9838b752319ea01dda745981047e00e5c3bfe3fd7ba0d153f"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-23-41-107Z/backend.log",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 108,
+      "sha256": "f4c1fc74b5919a2e26c10a25a8c4b5c11b031272c368993e1f24c39d565bea25"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-23-41-107Z/case-results.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 32650,
+      "sha256": "de6d73b6b8552cbf865a26cb49a59fd6883019583f9dde07dcd5a3ea7c009352"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-23-41-107Z/data-driven.html",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 46400,
+      "sha256": "6a586f0e72a4fa1cf591e4d9d97b9be15e6b34feb7672236548cc92ba49b2f49"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-23-41-107Z/data-driven.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 15717,
+      "sha256": "ece4233e67e20a8e11a85e6eef04bbcd3b24cdc5d6f64b7e2d2c7136dc10c13a"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-23-41-107Z/database-checks.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 6379,
+      "sha256": "1008362b88a919f411fc7e705979120078396e08709f634b11e7fc4f8e488c54"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-23-41-107Z/header-console.log",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 14122,
+      "sha256": "ed7faa8303e75d963806de9fe31631cf76a89b8f908caeab62841b26d2da5bbe"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-23-41-107Z/metadata.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 659,
+      "sha256": "405d3d57369d9a18b7e5a88596a76ea412d59c7f267c8e556ca24ad653bad041"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-23-41-107Z/suite.html",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 1179263,
+      "sha256": "77c7f28cd24961d1d63ae1fe5461ab7041f8076f9e8f43335ce73df12ba3a7c0"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-23-41-107Z/suite.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 4488320,
+      "sha256": "959aff12363ff2babb49e5ce085cecd429a2e04afd64eeb4cd87e2452389dd0a"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-23-41-107Z/summary.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 579,
+      "sha256": "97ac7054f2d4bca04e0e3e057b133a3dfec1718a6754916b63385525b5b10108"
+    },
+    {
+      "path": "hw06-m5/reports/newman/2026-11-20T18-23-41-107Z/transmitted-headers.jsonl",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 18652,
+      "sha256": "06c14ec4948648cd3bb1760fa70974c4da5380366f2bdb2bc4d7cc2327af8c4c"
+    },
+    {
+      "path": "hw06-m5/reports/pdf-validation.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 354,
+      "sha256": "41c9c0bb2663a02806f733fe98e2309268e96e544f22d58116e3fbd130846288"
+    },
+    {
+      "path": "hw06-m5/reports/reproduction-run.json",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 710,
+      "sha256": "7eda82dd2b0249cd6224a761de7c6f1e9c156284a2924ace1a714cba002bae3c"
+    },
+    {
+      "path": "hw06-m5/reports/test-summary.md",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 966,
+      "sha256": "c516ac5e302ecb9bc4ed4c652b3a1d08a91c374a8693d8d4e638e1bc87aa4e9e"
+    },
+    {
+      "path": "hw06-m5/reports/workbook-validation.ndjson",
+      "purpose": "Genuine execution output and draft reports",
+      "bytes": 586,
+      "sha256": "1ccaea29fe40c9bfd9a1e8039b9b1a09ac143c2e605d8dbe3b1d1e412af7be76"
+    },
+    {
+      "path": "hw06-m5/reproduction-console.log",
+      "purpose": "Dependency lock, README or execution console",
+      "bytes": 15988,
+      "sha256": "dbfd196b5ea15b27258730a1a404ecc85aca7d0e73b22a335abcc4be6ec68ad4"
+    },
+    {
+      "path": "hw06-m5/scripts/build-cases.py",
+      "purpose": "Reproducible local build/run/validation",
+      "bytes": 14061,
+      "sha256": "99253985483bf051c495d0c5809e6e2356aa6390061dc03d996803ee0166bc8a"
+    },
+    {
+      "path": "hw06-m5/scripts/build-collection.cjs",
+      "purpose": "Reproducible local build/run/validation",
+      "bytes": 7444,
+      "sha256": "ce55564eceae88e94fd117fe57cee07041e13fe8b63145a9e946315e9a6e4a8c"
+    },
+    {
+      "path": "hw06-m5/scripts/build-pdfs.py",
+      "purpose": "Reproducible local build/run/validation",
+      "bytes": 4391,
+      "sha256": "0cafd42851d61397f80bc7c2344ccc318e34d7022d0856764188684d861d4b43"
+    },
+    {
+      "path": "hw06-m5/scripts/design-stages.py",
+      "purpose": "Reproducible local build/run/validation",
+      "bytes": 5921,
+      "sha256": "7ffb93bdf4b9016dc86a9f67d2f1f7952a43b9e5203697511cc5ab87e170615f"
+    },
+    {
+      "path": "hw06-m5/scripts/enrich-contracts.py",
+      "purpose": "Reproducible local build/run/validation",
+      "bytes": 6122,
+      "sha256": "3e20c34f7242eb5e2d1af518711f81b5ea6b616d623d77adaac62ebfd6b9fd23"
+    },
+    {
+      "path": "hw06-m5/scripts/finalize-reports.py",
+      "purpose": "Reproducible local build/run/validation",
+      "bytes": 22628,
+      "sha256": "61ca0d777a1ad19baedc703d22386eb572b8da4efe22e217ac5bc261de8fff4d"
+    },
+    {
+      "path": "hw06-m5/scripts/generator-demo.py",
+      "purpose": "Reproducible local build/run/validation",
+      "bytes": 1504,
+      "sha256": "4445d3705deb8eb1a3fdaef169e5d98e91fb13806b8d54b0f0e6679ac8611c97"
+    },
+    {
+      "path": "hw06-m5/scripts/inventory.py",
+      "purpose": "Reproducible local build/run/validation",
+      "bytes": 2120,
+      "sha256": "fbd22a9869a8dcd2dd4005ff38fbc743f1257d5d949526229520336e6180d742"
+    },
+    {
+      "path": "hw06-m5/scripts/postman-session.cjs",
+      "purpose": "Reproducible local build/run/validation",
+      "bytes": 152,
+      "sha256": "1118da53d24b1ed62442f1a368ad6ac7e4a7c1c8c1419e8db4519f6c1a919e59"
+    },
+    {
+      "path": "hw06-m5/scripts/run-suite.cjs",
+      "purpose": "Reproducible local build/run/validation",
+      "bytes": 11190,
+      "sha256": "eeef45a99f110218dcfdf96a69d3590fd9f1d0eb5339de19116569a2758bb801"
+    },
+    {
+      "path": "hw06-m5/scripts/verify-deliverables.py",
+      "purpose": "Reproducible local build/run/validation",
+      "bytes": 4777,
+      "sha256": "8419bcd18bb74d3d96aa07d15d3af43f7250e3689dfd3603d62fbee9a8a8529b"
+    },
+    {
+      "path": "hw06-m5/scripts/write-docs.py",
+      "purpose": "Reproducible local build/run/validation",
+      "bytes": 22360,
+      "sha256": "8d97c48397fbeb35cc6f24815d9243b5e47b81091356bade35621fe1b81ffc18"
+    },
+    {
+      "path": "hw06-m5/skills/api-test-generator/SKILL.md",
+      "purpose": "Reusable test-generation skill",
+      "bytes": 1891,
+      "sha256": "114a1cb3912c4d18ea4455b53e749f5f523a2153c45d9b6030dd9ed8b5fae760"
+    },
+    {
+      "path": "hw06-m5/submission-checklist.md",
+      "purpose": "Dependency lock, README or execution console",
+      "bytes": 1317,
+      "sha256": "0c88ed528801f843c4c44d12e2be52cda69797f408334b32d0c83220b49fd71d"
+    },
+    {
+      "path": "hw06-m5/tests/cases.corrected.ai.json",
+      "purpose": "Original/corrected cases/schema and audit proposals",
+      "bytes": 178318,
+      "sha256": "6ab2680ed16591f6090917c9f6ce1dfc8b3c26df4c29588bb3ad32ad2e58602b"
+    },
+    {
+      "path": "hw06-m5/tests/cases.execution-view.json",
+      "purpose": "Original/corrected cases/schema and audit proposals",
+      "bytes": 194831,
+      "sha256": "407bcaa034cc39244d64a4c689765f1914d33f1b4d4adb9c6d00a59cd86000a4"
+    },
+    {
+      "path": "hw06-m5/tests/cases.original.json",
+      "purpose": "Original/corrected cases/schema and audit proposals",
+      "bytes": 141988,
+      "sha256": "33b3f0a7f97c950ff3a7437fee5bdec91197b3243ff14776b924e5f245bde02f"
+    },
+    {
+      "path": "hw06-m5/tests/corrections.proposed.json",
+      "purpose": "Original/corrected cases/schema and audit proposals",
+      "bytes": 63977,
+      "sha256": "1566e95951208f6f539bc1a3f781523c048021f1486489856a45b5c3fabae057"
+    },
+    {
+      "path": "hw06-m5/tests/fixture-corrections.json",
+      "purpose": "Original/corrected cases/schema and audit proposals",
+      "bytes": 11700,
+      "sha256": "fe6d7acde9c9250ccb4e839db408b4c3340800507dae0cefd4815bba50a133c6"
+    },
+    {
+      "path": "hw06-m5/tests/schemas.json",
+      "purpose": "Original/corrected cases/schema and audit proposals",
+      "bytes": 2127,
+      "sha256": "53d812b5de772b43934d5fcad36d0ea21a58fda9e2edb027bcdb0c05eaad5397"
+    }
+  ]
+}

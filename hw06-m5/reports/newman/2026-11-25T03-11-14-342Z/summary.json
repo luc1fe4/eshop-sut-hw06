@@ -1,0 +1,34 @@
+{
+  "mode": "ci-baseline-pass",
+  "finished_at": "2026-11-25T03:11:22.372Z",
+  "generated": 105,
+  "humanReviewed": 0,
+  "studentAuthored": 0,
+  "executed": 52,
+  "passed": 52,
+  "failed": 0,
+  "blocked": 0,
+  "mainRequests": {
+    "total": 72,
+    "pending": 0,
+    "failed": 0
+  },
+  "mainAssertions": {
+    "total": 196,
+    "pending": 0,
+    "failed": 0
+  },
+  "dataDrivenRequests": {
+    "total": 6,
+    "pending": 0,
+    "failed": 0
+  },
+  "dataDrivenAssertions": {
+    "total": 18,
+    "pending": 0,
+    "failed": 0
+  },
+  "databaseAssertions": 12,
+  "databaseFailed": 0,
+  "controlledDemo": false
+}

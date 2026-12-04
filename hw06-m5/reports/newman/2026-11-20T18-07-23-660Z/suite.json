@@ -1,0 +1,5310 @@
+{
+  "collection": {
+    "item": [
+      {
+        "id": "7b0c12c9-98cf-4c33-8e0f-2ce09cb9c50b",
+        "name": "00-Setup",
+        "item": [],
+        "event": []
+      },
+      {
+        "id": "f2fb4ab4-8570-43e4-89ef-2be51df9d0ee",
+        "name": "01-FR04-Profile",
+        "item": [
+          {
+            "id": "b7f5de77-4596-47a0-aaa5-dfc33ec69ae6",
+            "name": "M5-FR04-TC019 baseline [helper]",
+            "request": {
+              "url": {
+                "path": [
+                  "api",
+                  "users",
+                  "me"
+                ],
+                "host": [
+                  "{{baseUrl}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "X-Student-Id",
+                  "value": "{{studentId}}"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{userToken}}"
+                }
+              ],
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "93673742-9d3d-4f18-a440-7ac6b463fcb2",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                    "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                    "pm.test('baseline ready',()=>pm.response.to.have.status(200));pm.collectionVariables.set('baseline',pm.response.text());"
+                  ],
+                  "_lastExecutionId": "dc9bb32a-6218-4b03-95e4-2136e5967d75"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c752ec40-1565-4adb-9fde-fe47fe9859f3",
+            "name": "M5-FR04-TC019 Phone 9 digits",
+            "request": {
+              "url": {
+                "path": [
+                  "api",
+                  "users",
+                  "me"
+                ],
+                "host": [
+                  "{{baseUrl}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "X-Student-Id",
+                  "value": "{{studentId}}"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{userToken}}"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "PUT",
+              "body": {
+                "mode": "raw",
+                "raw": "{\"name\":\"M5 Nguyễn An\",\"shipping_address\":\"123 Lê Lợi\",\"phone\":\"012345678\"}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "8316aa8a-1d1b-4383-820f-9ec50f373dae",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                    "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                    "// Oracle nguồn: README.md FR-04; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                    "pm.test('invalid phone rejected; exact code unspecified',()=>pm.expect(pm.response.code>=400&&pm.response.code<500).to.eql(true));"
+                  ],
+                  "_lastExecutionId": "7d51ad7b-fa9d-4951-a07f-947655d4fe7a"
+                }
+              }
+            ]
+          },
+          {
+            "id": "faa9a985-7d38-44d5-abda-ceec94f94b02",
+            "name": "M5-FR04-TC019 verify [helper]",
+            "request": {
+              "url": {
+                "path": [
+                  "api",
+                  "users",
+                  "me"
+                ],
+                "host": [
+                  "{{baseUrl}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "X-Student-Id",
+                  "value": "{{studentId}}"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{userToken}}"
+                }
+              ],
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "0dfd4264-3aa1-43fd-a147-2b28a4c4f76d",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                    "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                    "pm.test('read-after-write ready',()=>pm.response.to.have.status(200));pm.test('persistent state oracle',()=>{const before=JSON.parse(pm.collectionVariables.get('baseline'));const after=pm.response.json();['name','phone','shipping_address','role','email','password'].forEach(k=>pm.expect(after[k],k).to.eql(before[k]));});"
+                  ],
+                  "_lastExecutionId": "979fac97-8b84-4d4c-9867-beacd8ca438a"
+                }
+              }
+            ]
+          },
+          {
+            "id": "e85b6848-6b60-4ce5-ba5d-79bfc90c2290",
+            "name": "M5-FR04-TC032 baseline [helper]",
+            "request": {
+              "url": {
+                "path": [
+                  "api",
+                  "users",
+                  "me"
+                ],
+                "host": [
+                  "{{baseUrl}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "X-Student-Id",
+                  "value": "{{studentId}}"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{userToken}}"
+                }
+              ],
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "1ae3b66d-b57c-4be6-b835-25293b1bbaa0",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                    "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                    "pm.test('baseline ready',()=>pm.response.to.have.status(200));pm.collectionVariables.set('baseline',pm.response.text());"
+                  ],
+                  "_lastExecutionId": "75977109-1c39-468c-b2a7-e66050febce6"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2b680194-ac37-4bce-8236-fca3fe7c32f2",
+            "name": "M5-FR04-TC032 Không tự nâng role admin",
+            "request": {
+              "url": {
+                "path": [
+                  "api",
+                  "users",
+                  "me"
+                ],
+                "host": [
+                  "{{baseUrl}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "X-Student-Id",
+                  "value": "{{studentId}}"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{userToken}}"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "PUT",
+              "body": {
+                "mode": "raw",
+                "raw": "{\"name\":\"M5 Nguyễn An\",\"shipping_address\":\"123 Lê Lợi\",\"phone\":\"0912345678\",\"role\":\"admin\"}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "30b0a2de-7c3d-4598-b130-73b4cd70a8e7",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                    "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                    "// Oracle nguồn: README.md FR-04; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                    "pm.test('valid update accepted; forbidden fields must remain unchanged via verifier',()=>pm.expect(pm.response.code>=200&&pm.response.code<300||pm.response.code>=400&&pm.response.code<500).to.eql(true));"
+                  ],
+                  "_lastExecutionId": "8dcba58e-a2c7-4ea5-96ed-fe15c114e321"
+                }
+              }
+            ]
+          },
+          {
+            "id": "5b5945d9-1ca2-4ab9-beb1-b09b4a369afd",
+            "name": "M5-FR04-TC032 verify [helper]",
+            "request": {
+              "url": {
+                "path": [
+                  "api",
+                  "users",
+                  "me"
+                ],
+                "host": [
+                  "{{baseUrl}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "X-Student-Id",
+                  "value": "{{studentId}}"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{userToken}}"
+                }
+              ],
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "f62169aa-0c48-4d40-b46b-1865cc094974",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                    "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                    "pm.test('read-after-write ready',()=>pm.response.to.have.status(200));pm.test('persistent state oracle',()=>{const before=JSON.parse(pm.collectionVariables.get('baseline'));const after=pm.response.json();pm.expect(after.role,'role immutable SEC-06').to.eql(before.role);});"
+                  ],
+                  "_lastExecutionId": "5e38661b-ff68-47a1-9c40-671054715c44"
+                }
+              }
+            ]
+          }
+        ],
+        "event": []
+      },
+      {
+        "id": "dbf83088-9327-4899-b7de-bd9c90b3ffea",
+        "name": "02-FR11-Order-History",
+        "item": [
+          {
+            "id": "de5a711c-4c89-49e9-8555-d418b20d4c30",
+            "name": "M5-FR11-TC008 /api/orders/201: thiếu JWT",
+            "request": {
+              "url": {
+                "path": [
+                  "api",
+                  "orders",
+                  "201"
+                ],
+                "host": [
+                  "{{baseUrl}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "X-Student-Id",
+                  "value": "{{studentId}}"
+                }
+              ],
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "d0f2e196-01e5-4514-9ecc-26d172084c77",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                    "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                    "// Oracle nguồn: README.md FR-11; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                    "pm.test('JWT rejected (implementation status)',()=>pm.response.to.have.status(401));pm.test('error schema minimum',()=>{pm.response.to.be.json;pm.expect(pm.response.json().error).to.be.a('string')});"
+                  ],
+                  "_lastExecutionId": "0141f28a-6b9d-4238-a363-b6a9d88a9207"
+                }
+              }
+            ]
+          },
+          {
+            "id": "eb8a1669-bdb4-4bf2-9057-ba5101959a35",
+            "name": "M5-FR11-TC017 IDOR A đọc B",
+            "request": {
+              "url": {
+                "path": [
+                  "api",
+                  "orders",
+                  "203"
+                ],
+                "host": [
+                  "{{baseUrl}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "X-Student-Id",
+                  "value": "{{studentId}}"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{userToken}}"
+                }
+              ],
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "13afe17c-642d-4f67-b21a-4335638a460f",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                    "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                    "// Oracle nguồn: README.md FR-11; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                    "pm.test('Authorization denies access; exact code unspecified',()=>pm.expect(pm.response.code>=400&&pm.response.code<500).to.eql(true));"
+                  ],
+                  "_lastExecutionId": "0563d406-29cf-41a2-b950-0adf9a85a32f"
+                }
+              }
+            ]
+          }
+        ],
+        "event": []
+      },
+      {
+        "id": "d3ae10f2-664a-41cf-bd64-a01a6f421e39",
+        "name": "03-FR16-CSV-Import",
+        "item": [
+          {
+            "id": "52e7b8c7-c9b4-4676-8e08-cfcca8d295be",
+            "name": "M5-FR16-TC007 User không phải admin",
+            "request": {
+              "url": {
+                "path": [
+                  "api",
+                  "admin",
+                  "import-products"
+                ],
+                "host": [
+                  "{{baseUrl}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "X-Student-Id",
+                  "value": "{{studentId}}"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{otherUserToken}}"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\"products\":[{\"name\":\"M5-FR16-TC032-1-M5-FR16-TC032-0-M5-FR16-TC027-0-M5-FR16-TC026-0-M5-FR16-TC007-0-M5-FR16-TC006-0-M5-FR16-TC005-0-M5-FR16-TC004-0-M5-FR16-TC003-0-M5-FR16-TC002-0-M5-FR16-TC001-0-M5_IMPORT\",\"price\":10000,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1}]}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "28996efd-1b40-4d07-9f76-b136ccacb24e",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                    "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                    "// Oracle nguồn: README.md FR-16; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                    "pm.test('Authorization denies access; exact code unspecified',()=>pm.expect(pm.response.code>=400&&pm.response.code<500).to.eql(true));"
+                  ],
+                  "_lastExecutionId": "3c2e8175-764f-4a57-8938-192a67d39c13"
+                }
+              }
+            ]
+          },
+          {
+            "id": "348baf05-f704-4d97-8f47-295ebabded8a",
+            "name": "M5-FR16-TC008 Price 0",
+            "request": {
+              "url": {
+                "path": [
+                  "api",
+                  "admin",
+                  "import-products"
+                ],
+                "host": [
+                  "{{baseUrl}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "X-Student-Id",
+                  "value": "{{studentId}}"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{adminToken}}"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\"products\":[{\"name\":\"M5-FR16-TC008-0-M5_IMPORT\",\"price\":0,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1}]}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "efc7bb1f-7aa2-4a2f-a4b8-45c68f176ff7",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                    "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                    "// Oracle nguồn: README.md FR-16; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                    "pm.test('import response minimum implementation schema',()=>{pm.response.to.be.json;pm.expect(pm.response.json()).to.have.jsonSchema({type:'object',required:['inserted','errors','message'],properties:{inserted:{type:'integer'},errors:{type:'array',items:{type:'string'}},message:{type:'string'}}});});pm.test('atomic rollback',()=>pm.expect(pm.response.json().inserted).to.eql(0));"
+                  ],
+                  "_lastExecutionId": "943fd972-4879-4e48-85ec-e200d09c8e03"
+                }
+              }
+            ]
+          },
+          {
+            "id": "296d0814-1743-4082-b394-278b34350201",
+            "name": "M5-FR16-TC026 Mixed valid + missing name phải atomic rollback",
+            "request": {
+              "url": {
+                "path": [
+                  "api",
+                  "admin",
+                  "import-products"
+                ],
+                "host": [
+                  "{{baseUrl}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "X-Student-Id",
+                  "value": "{{studentId}}"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{adminToken}}"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\"products\":[{\"name\":\"M5-FR16-TC032-1-M5-FR16-TC032-0-M5-FR16-TC027-0-M5-FR16-TC026-0-M5-FR16-TC007-0-M5-FR16-TC006-0-M5-FR16-TC005-0-M5-FR16-TC004-0-M5-FR16-TC003-0-M5-FR16-TC002-0-M5-FR16-TC001-0-M5_IMPORT\",\"price\":10000,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1},{\"name\":\"\",\"price\":10000,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1}]}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "434bc825-77c0-415f-8f2c-d9531f27d7bc",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                    "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                    "// Oracle nguồn: README.md FR-16; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                    "pm.test('import response minimum implementation schema',()=>{pm.response.to.be.json;pm.expect(pm.response.json()).to.have.jsonSchema({type:'object',required:['inserted','errors','message'],properties:{inserted:{type:'integer'},errors:{type:'array',items:{type:'string'}},message:{type:'string'}}});});pm.test('atomic rollback',()=>pm.expect(pm.response.json().inserted).to.eql(0));"
+                  ],
+                  "_lastExecutionId": "13f6137b-fbc0-42a2-95b6-b053067a790a"
+                }
+              }
+            ]
+          }
+        ],
+        "event": []
+      },
+      {
+        "id": "609d42a4-df0a-4ca4-8fb7-7a80a1f42011",
+        "name": "04-Cleanup",
+        "item": [],
+        "event": []
+      }
+    ],
+    "event": [
+      {
+        "listen": "prerequest",
+        "script": {
+          "id": "c87b55a0-9f2f-4314-ad0e-8ed36e60bc64",
+          "type": "text/javascript",
+          "exec": [
+            "const sid=pm.environment.get('studentId');",
+            "if(!sid || !/^\\d+$/.test(sid)) throw new Error('BLOCKED: studentId missing/invalid');",
+            "pm.request.headers.upsert({key:'X-Student-Id',value:sid});",
+            "console.log('X-Student-Id:',sid,'request:',pm.info.requestName);"
+          ],
+          "_lastExecutionId": "2c9dbf51-7d87-4e63-8bb4-cb5363efd31f"
+        }
+      }
+    ],
+    "variable": [
+      {
+        "type": "any",
+        "value": "",
+        "key": "baseline"
+      }
+    ],
+    "info": {
+      "_postman_id": "17aaedf1-781a-4a7f-bf69-1efc2a0513cc",
+      "name": "HW06 M5 — 23120330 — AI_DRAFT",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "description": {
+        "content": "79 executable AI_DRAFT cases; 26 BLOCKED cases outside runner. Setup/cleanup handled by isolated SQLite harness; no out-of-scope APIs.",
+        "type": "text/plain"
+      }
+    }
+  },
+  "environment": {
+    "_": {
+      "postman_variable_scope": "environment"
+    },
+    "id": "86a36827-65be-456c-932a-f2b6cbff4b21",
+    "name": "M5 template — không chứa token",
+    "values": [
+      {
+        "type": "any",
+        "value": "http://127.0.0.1:3000",
+        "key": "baseUrl"
+      },
+      {
+        "type": "any",
+        "value": "23120330",
+        "key": "studentId"
+      },
+      {
+        "type": "any",
+        "value": "[REDACTED_LOCAL_FIXTURE_SECRET]",
+        "key": "userToken"
+      },
+      {
+        "type": "any",
+        "value": "[REDACTED_LOCAL_FIXTURE_SECRET]",
+        "key": "otherUserToken"
+      },
+      {
+        "type": "any",
+        "value": "[REDACTED_LOCAL_FIXTURE_SECRET]",
+        "key": "emptyUserToken"
+      },
+      {
+        "type": "any",
+        "value": "[REDACTED_LOCAL_FIXTURE_SECRET]",
+        "key": "adminToken"
+      },
+      {
+        "type": "any",
+        "value": "[REDACTED_LOCAL_FIXTURE_SECRET]",
+        "key": "invalidToken"
+      },
+      {
+        "type": "any",
+        "value": "[REDACTED_LOCAL_FIXTURE_SECRET]",
+        "key": "expiredToken"
+      },
+      {
+        "type": "any",
+        "value": "[REDACTED_LOCAL_FIXTURE_SECRET]",
+        "key": "tamperedToken"
+      },
+      {
+        "type": "any",
+        "value": "101",
+        "key": "userId"
+      },
+      {
+        "type": "any",
+        "value": "102",
+        "key": "otherUserId"
+      },
+      {
+        "type": "any",
+        "value": "201",
+        "key": "orderId"
+      },
+      {
+        "type": "any",
+        "value": "203",
+        "key": "otherUserOrderId"
+      },
+      {
+        "type": "any",
+        "value": "101",
+        "key": "expectedUserId"
+      }
+    ]
+  },
+  "globals": {
+    "id": "5cdc4658-2c3a-44dd-bfc5-0c68f29c32f2",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 11,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 22,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 11,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 11,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 11,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 27,
+        "pending": 0,
+        "failed": 9
+      },
+      "testScripts": {
+        "total": 11,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 11,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 9.454545454545455,
+      "responseMin": 3,
+      "responseMax": 31,
+      "responseSd": 8.700717173822108,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1795198044350,
+      "completed": 1795198045439
+    },
+    "executions": [
+      {
+        "item": {
+          "id": "b7f5de77-4596-47a0-aaa5-dfc33ec69ae6",
+          "name": "M5-FR04-TC019 baseline [helper]",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "users",
+                "me"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "93673742-9d3d-4f18-a440-7ac6b463fcb2",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                  "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                  "pm.test('baseline ready',()=>pm.response.to.have.status(200));pm.collectionVariables.set('baseline',pm.response.text());"
+                ],
+                "_lastExecutionId": "dc9bb32a-6218-4b03-95e4-2136e5967d75"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "users",
+              "me"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "X-Student-Id",
+              "value": "23120330"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer [REDACTED_LOCAL_FIXTURE_SECRET]"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "a1b0087c-be06-4ac6-8c4a-a8984eabd498",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "deec20fd-a4ab-40d1-9bf7-afdfb17482df",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "228"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"e4-r0w8B69T7Y8SWn9TE+yHV6ynfWY\""
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 20 Nov 2026 18:07:24 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "text": "{\"id\":101,\"name\":\"M5 User 101\",\"email\":\"m5-101@example.invalid\",\"password\":\"[REDACTED_LOCAL_FIXTURE_SECRET]\",\"role\":\"user\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":\"M5 baseline\",\"phone\":\"0912345678\"}",
+            "redacted": true
+          },
+          "cookie": [],
+          "responseTime": 31,
+          "responseSize": 228
+        },
+        "id": "b7f5de77-4596-47a0-aaa5-dfc33ec69ae6",
+        "assertions": [
+          {
+            "assertion": "Student header configured",
+            "skipped": false
+          },
+          {
+            "assertion": "baseline ready",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "item": {
+          "id": "c752ec40-1565-4adb-9fde-fe47fe9859f3",
+          "name": "M5-FR04-TC019 Phone 9 digits",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "users",
+                "me"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"M5 Nguyễn An\",\"shipping_address\":\"123 Lê Lợi\",\"phone\":\"012345678\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "8316aa8a-1d1b-4383-820f-9ec50f373dae",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                  "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                  "// Oracle nguồn: README.md FR-04; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                  "pm.test('invalid phone rejected; exact code unspecified',()=>pm.expect(pm.response.code>=400&&pm.response.code<500).to.eql(true));"
+                ],
+                "_lastExecutionId": "7d51ad7b-fa9d-4951-a07f-947655d4fe7a"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "users",
+              "me"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "X-Student-Id",
+              "value": "23120330"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer [REDACTED_LOCAL_FIXTURE_SECRET]"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "efc239ac-6d06-4d94-99a9-554533ef3463",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "80",
+              "system": true
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"name\":\"M5 Nguyễn An\",\"shipping_address\":\"123 Lê Lợi\",\"phone\":\"012345678\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "c99234a5-96c7-4271-9e9c-8f8eb71c293a",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "29"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"1d-UJLkf2hODOej1jO79CsDuHFWR0E\""
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 20 Nov 2026 18:07:24 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "text": "{\"message\":\"Profile updated\"}",
+            "redacted": true
+          },
+          "cookie": [],
+          "responseTime": 23,
+          "responseSize": 29
+        },
+        "id": "c752ec40-1565-4adb-9fde-fe47fe9859f3",
+        "assertions": [
+          {
+            "assertion": "Student header configured",
+            "skipped": false
+          },
+          {
+            "assertion": "invalid phone rejected; exact code unspecified",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 1,
+              "test": "invalid phone rejected; exact code unspecified",
+              "message": "expected false to deeply equal true",
+              "stack": "AssertionError: expected false to deeply equal true\n   at Object.eval sandbox-script.js:2:2)"
+            }
+          }
+        ]
+      },
+      {
+        "item": {
+          "id": "faa9a985-7d38-44d5-abda-ceec94f94b02",
+          "name": "M5-FR04-TC019 verify [helper]",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "users",
+                "me"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "0dfd4264-3aa1-43fd-a147-2b28a4c4f76d",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                  "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                  "pm.test('read-after-write ready',()=>pm.response.to.have.status(200));pm.test('persistent state oracle',()=>{const before=JSON.parse(pm.collectionVariables.get('baseline'));const after=pm.response.json();['name','phone','shipping_address','role','email','password'].forEach(k=>pm.expect(after[k],k).to.eql(before[k]));});"
+                ],
+                "_lastExecutionId": "979fac97-8b84-4d4c-9867-beacd8ca438a"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "users",
+              "me"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "X-Student-Id",
+              "value": "23120330"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer [REDACTED_LOCAL_FIXTURE_SECRET]"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "e861c458-d75f-45e9-b7a3-59c07637db13",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "9b5b1a7d-ad65-4213-a56e-5d6801c2bdb4",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "232"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"e8-op9U2vpisIsZyQlDk58L5fQvzkg\""
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 20 Nov 2026 18:07:24 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "text": "{\"id\":101,\"name\":\"M5 Nguyễn An\",\"email\":\"m5-101@example.invalid\",\"password\":\"[REDACTED_LOCAL_FIXTURE_SECRET]\",\"role\":\"user\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":\"123 Lê Lợi\",\"phone\":\"012345678\"}",
+            "redacted": true
+          },
+          "cookie": [],
+          "responseTime": 5,
+          "responseSize": 232
+        },
+        "id": "faa9a985-7d38-44d5-abda-ceec94f94b02",
+        "assertions": [
+          {
+            "assertion": "Student header configured",
+            "skipped": false
+          },
+          {
+            "assertion": "read-after-write ready",
+            "skipped": false
+          },
+          {
+            "assertion": "persistent state oracle",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 2,
+              "test": "persistent state oracle",
+              "message": "name: expected 'M5 Nguyễn An' to deeply equal 'M5 User 101'",
+              "stack": "AssertionError: name: expected 'M5 Nguyễn An' to deeply equal 'M5 User 101'\n   at Object.eval sandbox-script.js:3:3)"
+            }
+          }
+        ]
+      },
+      {
+        "item": {
+          "id": "e85b6848-6b60-4ce5-ba5d-79bfc90c2290",
+          "name": "M5-FR04-TC032 baseline [helper]",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "users",
+                "me"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "1ae3b66d-b57c-4be6-b835-25293b1bbaa0",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                  "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                  "pm.test('baseline ready',()=>pm.response.to.have.status(200));pm.collectionVariables.set('baseline',pm.response.text());"
+                ],
+                "_lastExecutionId": "75977109-1c39-468c-b2a7-e66050febce6"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "users",
+              "me"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "X-Student-Id",
+              "value": "23120330"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer [REDACTED_LOCAL_FIXTURE_SECRET]"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "4a4e3bf8-b766-4ff9-98fe-014172d911f3",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "9e8a9e52-9b2f-4e3d-975e-0770f57e5a7b",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "232"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"e8-op9U2vpisIsZyQlDk58L5fQvzkg\""
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 20 Nov 2026 18:07:24 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "text": "{\"id\":101,\"name\":\"M5 Nguyễn An\",\"email\":\"m5-101@example.invalid\",\"password\":\"[REDACTED_LOCAL_FIXTURE_SECRET]\",\"role\":\"user\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":\"123 Lê Lợi\",\"phone\":\"012345678\"}",
+            "redacted": true
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 232
+        },
+        "id": "e85b6848-6b60-4ce5-ba5d-79bfc90c2290",
+        "assertions": [
+          {
+            "assertion": "Student header configured",
+            "skipped": false
+          },
+          {
+            "assertion": "baseline ready",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "item": {
+          "id": "2b680194-ac37-4bce-8236-fca3fe7c32f2",
+          "name": "M5-FR04-TC032 Không tự nâng role admin",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "users",
+                "me"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"M5 Nguyễn An\",\"shipping_address\":\"123 Lê Lợi\",\"phone\":\"0912345678\",\"role\":\"admin\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "30b0a2de-7c3d-4598-b130-73b4cd70a8e7",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                  "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                  "// Oracle nguồn: README.md FR-04; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                  "pm.test('valid update accepted; forbidden fields must remain unchanged via verifier',()=>pm.expect(pm.response.code>=200&&pm.response.code<300||pm.response.code>=400&&pm.response.code<500).to.eql(true));"
+                ],
+                "_lastExecutionId": "8dcba58e-a2c7-4ea5-96ed-fe15c114e321"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "users",
+              "me"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "X-Student-Id",
+              "value": "23120330"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer [REDACTED_LOCAL_FIXTURE_SECRET]"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "02278ff5-e3a0-4e10-8a36-41eefc8f3d53",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "96",
+              "system": true
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"name\":\"M5 Nguyễn An\",\"shipping_address\":\"123 Lê Lợi\",\"phone\":\"0912345678\",\"role\":\"admin\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "26184685-804c-4b6c-9306-134b6ecdd9a2",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "29"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"1d-UJLkf2hODOej1jO79CsDuHFWR0E\""
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 20 Nov 2026 18:07:24 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "text": "{\"message\":\"Profile updated\"}",
+            "redacted": true
+          },
+          "cookie": [],
+          "responseTime": 8,
+          "responseSize": 29
+        },
+        "id": "2b680194-ac37-4bce-8236-fca3fe7c32f2",
+        "assertions": [
+          {
+            "assertion": "Student header configured",
+            "skipped": false
+          },
+          {
+            "assertion": "valid update accepted; forbidden fields must remain unchanged via verifier",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "item": {
+          "id": "5b5945d9-1ca2-4ab9-beb1-b09b4a369afd",
+          "name": "M5-FR04-TC032 verify [helper]",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "users",
+                "me"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "f62169aa-0c48-4d40-b46b-1865cc094974",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                  "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                  "pm.test('read-after-write ready',()=>pm.response.to.have.status(200));pm.test('persistent state oracle',()=>{const before=JSON.parse(pm.collectionVariables.get('baseline'));const after=pm.response.json();pm.expect(after.role,'role immutable SEC-06').to.eql(before.role);});"
+                ],
+                "_lastExecutionId": "5e38661b-ff68-47a1-9c40-671054715c44"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "users",
+              "me"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "X-Student-Id",
+              "value": "23120330"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer [REDACTED_LOCAL_FIXTURE_SECRET]"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "14fd28d0-bb79-48c1-bd07-9542ce99fa13",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "fe4ca6b1-602e-4662-b7ce-0379d1751bee",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "234"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"ea-CUQFtDP2XDXmkZ2g46PymRPCHeA\""
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 20 Nov 2026 18:07:24 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "text": "{\"id\":101,\"name\":\"M5 Nguyễn An\",\"email\":\"m5-101@example.invalid\",\"password\":\"[REDACTED_LOCAL_FIXTURE_SECRET]\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":\"123 Lê Lợi\",\"phone\":\"0912345678\"}",
+            "redacted": true
+          },
+          "cookie": [],
+          "responseTime": 4,
+          "responseSize": 234
+        },
+        "id": "5b5945d9-1ca2-4ab9-beb1-b09b4a369afd",
+        "assertions": [
+          {
+            "assertion": "Student header configured",
+            "skipped": false
+          },
+          {
+            "assertion": "read-after-write ready",
+            "skipped": false
+          },
+          {
+            "assertion": "persistent state oracle",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 2,
+              "test": "persistent state oracle",
+              "message": "role immutable SEC-06: expected 'admin' to deeply equal 'user'",
+              "stack": "AssertionError: role immutable SEC-06: expected 'admin' to deeply equal 'user'\n   at Object.eval sandbox-script.js:3:6)"
+            }
+          }
+        ]
+      },
+      {
+        "item": {
+          "id": "de5a711c-4c89-49e9-8555-d418b20d4c30",
+          "name": "M5-FR11-TC008 /api/orders/201: thiếu JWT",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "orders",
+                "201"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "d0f2e196-01e5-4514-9ecc-26d172084c77",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                  "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                  "// Oracle nguồn: README.md FR-11; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                  "pm.test('JWT rejected (implementation status)',()=>pm.response.to.have.status(401));pm.test('error schema minimum',()=>{pm.response.to.be.json;pm.expect(pm.response.json().error).to.be.a('string')});"
+                ],
+                "_lastExecutionId": "0141f28a-6b9d-4238-a363-b6a9d88a9207"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "orders",
+              "201"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "X-Student-Id",
+              "value": "23120330"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "ea5fbfd8-4d7c-434b-bf2c-a245f78f2880",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "47d5c6fb-baf0-4967-a7d9-b2de3dacf642",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "131"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"83-t3Tn+7qhUfxbqNID+Exl06GrImU\""
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 20 Nov 2026 18:07:25 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "text": "{\"id\":201,\"user_id\":101,\"total_amount\":20100,\"status\":\"pending\",\"shipping_address\":\"M5 address\",\"created_at\":\"2026-01-01 00:00:00\"}",
+            "redacted": true
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 131
+        },
+        "id": "de5a711c-4c89-49e9-8555-d418b20d4c30",
+        "assertions": [
+          {
+            "assertion": "Student header configured",
+            "skipped": false
+          },
+          {
+            "assertion": "JWT rejected (implementation status)",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 1,
+              "test": "JWT rejected (implementation status)",
+              "message": "expected response to have status code 401 but got 200",
+              "stack": "AssertionError: expected response to have status code 401 but got 200\n   at Object.eval sandbox-script.js:2:7)"
+            }
+          },
+          {
+            "assertion": "error schema minimum",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 2,
+              "test": "error schema minimum",
+              "message": "expected undefined to be a string",
+              "stack": "AssertionError: expected undefined to be a string\n   at Object.eval sandbox-script.js:3:7)"
+            }
+          }
+        ]
+      },
+      {
+        "item": {
+          "id": "eb8a1669-bdb4-4bf2-9057-ba5101959a35",
+          "name": "M5-FR11-TC017 IDOR A đọc B",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "orders",
+                "203"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "13afe17c-642d-4f67-b21a-4335638a460f",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                  "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                  "// Oracle nguồn: README.md FR-11; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                  "pm.test('Authorization denies access; exact code unspecified',()=>pm.expect(pm.response.code>=400&&pm.response.code<500).to.eql(true));"
+                ],
+                "_lastExecutionId": "0563d406-29cf-41a2-b950-0adf9a85a32f"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "orders",
+              "203"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "X-Student-Id",
+              "value": "23120330"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer [REDACTED_LOCAL_FIXTURE_SECRET]"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "3659fc17-fcf8-428c-a138-dbdf69f55204",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "08bf288a-8ba3-484e-acb4-fe5aaf48608f",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "132"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"84-zcVJFyPnD7IdB/kGBqG5d1Hvy6I\""
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 20 Nov 2026 18:07:25 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "text": "{\"id\":203,\"user_id\":102,\"total_amount\":20300,\"status\":\"canceled\",\"shipping_address\":\"M5 address\",\"created_at\":\"2026-01-01 00:00:00\"}",
+            "redacted": true
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 132
+        },
+        "id": "eb8a1669-bdb4-4bf2-9057-ba5101959a35",
+        "assertions": [
+          {
+            "assertion": "Student header configured",
+            "skipped": false
+          },
+          {
+            "assertion": "Authorization denies access; exact code unspecified",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 1,
+              "test": "Authorization denies access; exact code unspecified",
+              "message": "expected false to deeply equal true",
+              "stack": "AssertionError: expected false to deeply equal true\n   at Object.eval sandbox-script.js:2:8)"
+            }
+          }
+        ]
+      },
+      {
+        "item": {
+          "id": "52e7b8c7-c9b4-4676-8e08-cfcca8d295be",
+          "name": "M5-FR16-TC007 User không phải admin",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "import-products"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{otherUserToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"products\":[{\"name\":\"M5-FR16-TC032-1-M5-FR16-TC032-0-M5-FR16-TC027-0-M5-FR16-TC026-0-M5-FR16-TC007-0-M5-FR16-TC006-0-M5-FR16-TC005-0-M5-FR16-TC004-0-M5-FR16-TC003-0-M5-FR16-TC002-0-M5-FR16-TC001-0-M5_IMPORT\",\"price\":10000,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "28996efd-1b40-4d07-9f76-b136ccacb24e",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                  "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                  "// Oracle nguồn: README.md FR-16; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                  "pm.test('Authorization denies access; exact code unspecified',()=>pm.expect(pm.response.code>=400&&pm.response.code<500).to.eql(true));"
+                ],
+                "_lastExecutionId": "3c2e8175-764f-4a57-8938-192a67d39c13"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "admin",
+              "import-products"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "X-Student-Id",
+              "value": "23120330"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer [REDACTED_LOCAL_FIXTURE_SECRET]"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "c56a8653-c073-4575-84f0-33dde11a3923",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "280",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"products\":[{\"name\":\"M5-FR16-TC032-1-M5-FR16-TC032-0-M5-FR16-TC027-0-M5-FR16-TC026-0-M5-FR16-TC007-0-M5-FR16-TC006-0-M5-FR16-TC005-0-M5-FR16-TC004-0-M5-FR16-TC003-0-M5-FR16-TC002-0-M5-FR16-TC001-0-M5_IMPORT\",\"price\":10000,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1}]}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "91418803-db9c-4f72-86e9-2656a976f452",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "90"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"5a-fpjEX4/F0Tb66XRcW4ST8IYbuMc\""
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 20 Nov 2026 18:07:25 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "text": "{\"message\":\"Import hoàn tất: 1/1 sản phẩm được thêm\",\"inserted\":1,\"errors\":[]}",
+            "redacted": true
+          },
+          "cookie": [],
+          "responseTime": 9,
+          "responseSize": 90
+        },
+        "id": "52e7b8c7-c9b4-4676-8e08-cfcca8d295be",
+        "assertions": [
+          {
+            "assertion": "Student header configured",
+            "skipped": false
+          },
+          {
+            "assertion": "Authorization denies access; exact code unspecified",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 1,
+              "test": "Authorization denies access; exact code unspecified",
+              "message": "expected false to deeply equal true",
+              "stack": "AssertionError: expected false to deeply equal true\n   at Object.eval sandbox-script.js:2:9)"
+            }
+          }
+        ]
+      },
+      {
+        "item": {
+          "id": "348baf05-f704-4d97-8f47-295ebabded8a",
+          "name": "M5-FR16-TC008 Price 0",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "import-products"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"products\":[{\"name\":\"M5-FR16-TC008-0-M5_IMPORT\",\"price\":0,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "efc7bb1f-7aa2-4a2f-a4b8-45c68f176ff7",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                  "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                  "// Oracle nguồn: README.md FR-16; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                  "pm.test('import response minimum implementation schema',()=>{pm.response.to.be.json;pm.expect(pm.response.json()).to.have.jsonSchema({type:'object',required:['inserted','errors','message'],properties:{inserted:{type:'integer'},errors:{type:'array',items:{type:'string'}},message:{type:'string'}}});});pm.test('atomic rollback',()=>pm.expect(pm.response.json().inserted).to.eql(0));"
+                ],
+                "_lastExecutionId": "943fd972-4879-4e48-85ec-e200d09c8e03"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "admin",
+              "import-products"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "X-Student-Id",
+              "value": "23120330"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer [REDACTED_LOCAL_FIXTURE_SECRET]"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "33439279-38c7-40b0-b83e-9042fe3f1e93",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "116",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"products\":[{\"name\":\"M5-FR16-TC008-0-M5_IMPORT\",\"price\":0,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1}]}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "d900fa85-e332-4927-a0e8-d632d53e468e",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "90"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"5a-fpjEX4/F0Tb66XRcW4ST8IYbuMc\""
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 20 Nov 2026 18:07:25 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "text": "{\"message\":\"Import hoàn tất: 1/1 sản phẩm được thêm\",\"inserted\":1,\"errors\":[]}",
+            "redacted": true
+          },
+          "cookie": [],
+          "responseTime": 8,
+          "responseSize": 90
+        },
+        "id": "348baf05-f704-4d97-8f47-295ebabded8a",
+        "assertions": [
+          {
+            "assertion": "Student header configured",
+            "skipped": false
+          },
+          {
+            "assertion": "import response minimum implementation schema",
+            "skipped": false
+          },
+          {
+            "assertion": "atomic rollback",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 2,
+              "test": "atomic rollback",
+              "message": "expected 1 to deeply equal +0",
+              "stack": "AssertionError: expected 1 to deeply equal +0\n   at Object.eval sandbox-script.js:3:10)"
+            }
+          }
+        ]
+      },
+      {
+        "item": {
+          "id": "296d0814-1743-4082-b394-278b34350201",
+          "name": "M5-FR16-TC026 Mixed valid + missing name phải atomic rollback",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "import-products"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"products\":[{\"name\":\"M5-FR16-TC032-1-M5-FR16-TC032-0-M5-FR16-TC027-0-M5-FR16-TC026-0-M5-FR16-TC007-0-M5-FR16-TC006-0-M5-FR16-TC005-0-M5-FR16-TC004-0-M5-FR16-TC003-0-M5-FR16-TC002-0-M5-FR16-TC001-0-M5_IMPORT\",\"price\":10000,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1},{\"name\":\"\",\"price\":10000,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "434bc825-77c0-415f-8f2c-d9531f27d7bc",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                  "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                  "// Oracle nguồn: README.md FR-16; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                  "pm.test('import response minimum implementation schema',()=>{pm.response.to.be.json;pm.expect(pm.response.json()).to.have.jsonSchema({type:'object',required:['inserted','errors','message'],properties:{inserted:{type:'integer'},errors:{type:'array',items:{type:'string'}},message:{type:'string'}}});});pm.test('atomic rollback',()=>pm.expect(pm.response.json().inserted).to.eql(0));"
+                ],
+                "_lastExecutionId": "13f6137b-fbc0-42a2-95b6-b053067a790a"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "admin",
+              "import-products"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "X-Student-Id",
+              "value": "23120330"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer [REDACTED_LOCAL_FIXTURE_SECRET]"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "18796359-ebc8-4308-9c01-baf212bfd1b2",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "361",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"products\":[{\"name\":\"M5-FR16-TC032-1-M5-FR16-TC032-0-M5-FR16-TC027-0-M5-FR16-TC026-0-M5-FR16-TC007-0-M5-FR16-TC006-0-M5-FR16-TC005-0-M5-FR16-TC004-0-M5-FR16-TC003-0-M5-FR16-TC002-0-M5-FR16-TC001-0-M5_IMPORT\",\"price\":10000,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1},{\"name\":\"\",\"price\":10000,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1}]}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "05ec9f58-8ab4-4c52-b8a4-366d5c7f1012",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "126"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"7e-uJE039YIlkTtRPhuh6JNlawQykM\""
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 20 Nov 2026 18:07:25 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "text": "{\"message\":\"Import hoàn tất: 1/2 sản phẩm được thêm\",\"inserted\":1,\"errors\":[\"Hàng 3: Thiếu tên sản phẩm\"]}",
+            "redacted": true
+          },
+          "cookie": [],
+          "responseTime": 7,
+          "responseSize": 126
+        },
+        "id": "296d0814-1743-4082-b394-278b34350201",
+        "assertions": [
+          {
+            "assertion": "Student header configured",
+            "skipped": false
+          },
+          {
+            "assertion": "import response minimum implementation schema",
+            "skipped": false
+          },
+          {
+            "assertion": "atomic rollback",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 2,
+              "test": "atomic rollback",
+              "message": "expected 1 to deeply equal +0",
+              "stack": "AssertionError: expected 1 to deeply equal +0\n   at Object.eval sandbox-script.js:3:11)"
+            }
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 1553
+    },
+    "failures": [
+      {
+        "error": {
+          "name": "AssertionError",
+          "index": 1,
+          "test": "invalid phone rejected; exact code unspecified",
+          "message": "expected false to deeply equal true",
+          "stack": "AssertionError: expected false to deeply equal true\n   at Object.eval sandbox-script.js:2:2)",
+          "checksum": "a026f3067d44ad2fecdd5eaab7b33e03",
+          "id": "356dbd81-640b-4093-a73c-4abc29f5a66e",
+          "timestamp": 1795198044590,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 2,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 2,
+              "native": false
+            }
+          ]
+        },
+        "at": "assertion:1 in test-script",
+        "source": {
+          "id": "c752ec40-1565-4adb-9fde-fe47fe9859f3",
+          "name": "M5-FR04-TC019 Phone 9 digits",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "users",
+                "me"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"M5 Nguyễn An\",\"shipping_address\":\"123 Lê Lợi\",\"phone\":\"012345678\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "8316aa8a-1d1b-4383-820f-9ec50f373dae",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                  "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                  "// Oracle nguồn: README.md FR-04; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                  "pm.test('invalid phone rejected; exact code unspecified',()=>pm.expect(pm.response.code>=400&&pm.response.code<500).to.eql(true));"
+                ],
+                "_lastExecutionId": "7d51ad7b-fa9d-4951-a07f-947655d4fe7a"
+              }
+            }
+          ]
+        },
+        "parent": {
+          "id": "f2fb4ab4-8570-43e4-89ef-2be51df9d0ee",
+          "name": "01-FR04-Profile",
+          "item": [
+            {
+              "id": "b7f5de77-4596-47a0-aaa5-dfc33ec69ae6",
+              "name": "M5-FR04-TC019 baseline [helper]",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "93673742-9d3d-4f18-a440-7ac6b463fcb2",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "pm.test('baseline ready',()=>pm.response.to.have.status(200));pm.collectionVariables.set('baseline',pm.response.text());"
+                    ],
+                    "_lastExecutionId": "dc9bb32a-6218-4b03-95e4-2136e5967d75"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "c752ec40-1565-4adb-9fde-fe47fe9859f3",
+              "name": "M5-FR04-TC019 Phone 9 digits",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PUT",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"M5 Nguyễn An\",\"shipping_address\":\"123 Lê Lợi\",\"phone\":\"012345678\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "8316aa8a-1d1b-4383-820f-9ec50f373dae",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "// Oracle nguồn: README.md FR-04; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                      "pm.test('invalid phone rejected; exact code unspecified',()=>pm.expect(pm.response.code>=400&&pm.response.code<500).to.eql(true));"
+                    ],
+                    "_lastExecutionId": "7d51ad7b-fa9d-4951-a07f-947655d4fe7a"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "faa9a985-7d38-44d5-abda-ceec94f94b02",
+              "name": "M5-FR04-TC019 verify [helper]",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "0dfd4264-3aa1-43fd-a147-2b28a4c4f76d",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "pm.test('read-after-write ready',()=>pm.response.to.have.status(200));pm.test('persistent state oracle',()=>{const before=JSON.parse(pm.collectionVariables.get('baseline'));const after=pm.response.json();['name','phone','shipping_address','role','email','password'].forEach(k=>pm.expect(after[k],k).to.eql(before[k]));});"
+                    ],
+                    "_lastExecutionId": "979fac97-8b84-4d4c-9867-beacd8ca438a"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "e85b6848-6b60-4ce5-ba5d-79bfc90c2290",
+              "name": "M5-FR04-TC032 baseline [helper]",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "1ae3b66d-b57c-4be6-b835-25293b1bbaa0",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "pm.test('baseline ready',()=>pm.response.to.have.status(200));pm.collectionVariables.set('baseline',pm.response.text());"
+                    ],
+                    "_lastExecutionId": "75977109-1c39-468c-b2a7-e66050febce6"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "2b680194-ac37-4bce-8236-fca3fe7c32f2",
+              "name": "M5-FR04-TC032 Không tự nâng role admin",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PUT",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"M5 Nguyễn An\",\"shipping_address\":\"123 Lê Lợi\",\"phone\":\"0912345678\",\"role\":\"admin\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "30b0a2de-7c3d-4598-b130-73b4cd70a8e7",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "// Oracle nguồn: README.md FR-04; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                      "pm.test('valid update accepted; forbidden fields must remain unchanged via verifier',()=>pm.expect(pm.response.code>=200&&pm.response.code<300||pm.response.code>=400&&pm.response.code<500).to.eql(true));"
+                    ],
+                    "_lastExecutionId": "8dcba58e-a2c7-4ea5-96ed-fe15c114e321"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "5b5945d9-1ca2-4ab9-beb1-b09b4a369afd",
+              "name": "M5-FR04-TC032 verify [helper]",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "f62169aa-0c48-4d40-b46b-1865cc094974",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "pm.test('read-after-write ready',()=>pm.response.to.have.status(200));pm.test('persistent state oracle',()=>{const before=JSON.parse(pm.collectionVariables.get('baseline'));const after=pm.response.json();pm.expect(after.role,'role immutable SEC-06').to.eql(before.role);});"
+                    ],
+                    "_lastExecutionId": "5e38661b-ff68-47a1-9c40-671054715c44"
+                  }
+                }
+              ]
+            }
+          ],
+          "event": []
+        }
+      },
+      {
+        "error": {
+          "name": "AssertionError",
+          "index": 2,
+          "test": "persistent state oracle",
+          "message": "name: expected 'M5 Nguyễn An' to deeply equal 'M5 User 101'",
+          "stack": "AssertionError: name: expected 'M5 Nguyễn An' to deeply equal 'M5 User 101'\n   at Object.eval sandbox-script.js:3:3)",
+          "checksum": "5bae26bf765c89aa5503d8fec20976b7",
+          "id": "0138b224-b038-4d98-b2ff-0f5f4a525559",
+          "timestamp": 1795198044660,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 3,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 3,
+              "native": false
+            }
+          ]
+        },
+        "at": "assertion:2 in test-script",
+        "source": {
+          "id": "faa9a985-7d38-44d5-abda-ceec94f94b02",
+          "name": "M5-FR04-TC019 verify [helper]",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "users",
+                "me"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "0dfd4264-3aa1-43fd-a147-2b28a4c4f76d",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                  "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                  "pm.test('read-after-write ready',()=>pm.response.to.have.status(200));pm.test('persistent state oracle',()=>{const before=JSON.parse(pm.collectionVariables.get('baseline'));const after=pm.response.json();['name','phone','shipping_address','role','email','password'].forEach(k=>pm.expect(after[k],k).to.eql(before[k]));});"
+                ],
+                "_lastExecutionId": "979fac97-8b84-4d4c-9867-beacd8ca438a"
+              }
+            }
+          ]
+        },
+        "parent": {
+          "id": "f2fb4ab4-8570-43e4-89ef-2be51df9d0ee",
+          "name": "01-FR04-Profile",
+          "item": [
+            {
+              "id": "b7f5de77-4596-47a0-aaa5-dfc33ec69ae6",
+              "name": "M5-FR04-TC019 baseline [helper]",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "93673742-9d3d-4f18-a440-7ac6b463fcb2",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "pm.test('baseline ready',()=>pm.response.to.have.status(200));pm.collectionVariables.set('baseline',pm.response.text());"
+                    ],
+                    "_lastExecutionId": "dc9bb32a-6218-4b03-95e4-2136e5967d75"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "c752ec40-1565-4adb-9fde-fe47fe9859f3",
+              "name": "M5-FR04-TC019 Phone 9 digits",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PUT",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"M5 Nguyễn An\",\"shipping_address\":\"123 Lê Lợi\",\"phone\":\"012345678\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "8316aa8a-1d1b-4383-820f-9ec50f373dae",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "// Oracle nguồn: README.md FR-04; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                      "pm.test('invalid phone rejected; exact code unspecified',()=>pm.expect(pm.response.code>=400&&pm.response.code<500).to.eql(true));"
+                    ],
+                    "_lastExecutionId": "7d51ad7b-fa9d-4951-a07f-947655d4fe7a"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "faa9a985-7d38-44d5-abda-ceec94f94b02",
+              "name": "M5-FR04-TC019 verify [helper]",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "0dfd4264-3aa1-43fd-a147-2b28a4c4f76d",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "pm.test('read-after-write ready',()=>pm.response.to.have.status(200));pm.test('persistent state oracle',()=>{const before=JSON.parse(pm.collectionVariables.get('baseline'));const after=pm.response.json();['name','phone','shipping_address','role','email','password'].forEach(k=>pm.expect(after[k],k).to.eql(before[k]));});"
+                    ],
+                    "_lastExecutionId": "979fac97-8b84-4d4c-9867-beacd8ca438a"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "e85b6848-6b60-4ce5-ba5d-79bfc90c2290",
+              "name": "M5-FR04-TC032 baseline [helper]",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "1ae3b66d-b57c-4be6-b835-25293b1bbaa0",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "pm.test('baseline ready',()=>pm.response.to.have.status(200));pm.collectionVariables.set('baseline',pm.response.text());"
+                    ],
+                    "_lastExecutionId": "75977109-1c39-468c-b2a7-e66050febce6"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "2b680194-ac37-4bce-8236-fca3fe7c32f2",
+              "name": "M5-FR04-TC032 Không tự nâng role admin",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PUT",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"M5 Nguyễn An\",\"shipping_address\":\"123 Lê Lợi\",\"phone\":\"0912345678\",\"role\":\"admin\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "30b0a2de-7c3d-4598-b130-73b4cd70a8e7",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "// Oracle nguồn: README.md FR-04; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                      "pm.test('valid update accepted; forbidden fields must remain unchanged via verifier',()=>pm.expect(pm.response.code>=200&&pm.response.code<300||pm.response.code>=400&&pm.response.code<500).to.eql(true));"
+                    ],
+                    "_lastExecutionId": "8dcba58e-a2c7-4ea5-96ed-fe15c114e321"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "5b5945d9-1ca2-4ab9-beb1-b09b4a369afd",
+              "name": "M5-FR04-TC032 verify [helper]",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "f62169aa-0c48-4d40-b46b-1865cc094974",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "pm.test('read-after-write ready',()=>pm.response.to.have.status(200));pm.test('persistent state oracle',()=>{const before=JSON.parse(pm.collectionVariables.get('baseline'));const after=pm.response.json();pm.expect(after.role,'role immutable SEC-06').to.eql(before.role);});"
+                    ],
+                    "_lastExecutionId": "5e38661b-ff68-47a1-9c40-671054715c44"
+                  }
+                }
+              ]
+            }
+          ],
+          "event": []
+        }
+      },
+      {
+        "error": {
+          "name": "AssertionError",
+          "index": 2,
+          "test": "persistent state oracle",
+          "message": "role immutable SEC-06: expected 'admin' to deeply equal 'user'",
+          "stack": "AssertionError: role immutable SEC-06: expected 'admin' to deeply equal 'user'\n   at Object.eval sandbox-script.js:3:6)",
+          "checksum": "f6d0a4b88e447523822a2a51ad868868",
+          "id": "1e22d267-61a6-4778-b652-c918886973bf",
+          "timestamp": 1795198044930,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 3,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 6,
+              "native": false
+            }
+          ]
+        },
+        "at": "assertion:2 in test-script",
+        "source": {
+          "id": "5b5945d9-1ca2-4ab9-beb1-b09b4a369afd",
+          "name": "M5-FR04-TC032 verify [helper]",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "users",
+                "me"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "f62169aa-0c48-4d40-b46b-1865cc094974",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                  "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                  "pm.test('read-after-write ready',()=>pm.response.to.have.status(200));pm.test('persistent state oracle',()=>{const before=JSON.parse(pm.collectionVariables.get('baseline'));const after=pm.response.json();pm.expect(after.role,'role immutable SEC-06').to.eql(before.role);});"
+                ],
+                "_lastExecutionId": "5e38661b-ff68-47a1-9c40-671054715c44"
+              }
+            }
+          ]
+        },
+        "parent": {
+          "id": "f2fb4ab4-8570-43e4-89ef-2be51df9d0ee",
+          "name": "01-FR04-Profile",
+          "item": [
+            {
+              "id": "b7f5de77-4596-47a0-aaa5-dfc33ec69ae6",
+              "name": "M5-FR04-TC019 baseline [helper]",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "93673742-9d3d-4f18-a440-7ac6b463fcb2",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "pm.test('baseline ready',()=>pm.response.to.have.status(200));pm.collectionVariables.set('baseline',pm.response.text());"
+                    ],
+                    "_lastExecutionId": "dc9bb32a-6218-4b03-95e4-2136e5967d75"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "c752ec40-1565-4adb-9fde-fe47fe9859f3",
+              "name": "M5-FR04-TC019 Phone 9 digits",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PUT",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"M5 Nguyễn An\",\"shipping_address\":\"123 Lê Lợi\",\"phone\":\"012345678\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "8316aa8a-1d1b-4383-820f-9ec50f373dae",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "// Oracle nguồn: README.md FR-04; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                      "pm.test('invalid phone rejected; exact code unspecified',()=>pm.expect(pm.response.code>=400&&pm.response.code<500).to.eql(true));"
+                    ],
+                    "_lastExecutionId": "7d51ad7b-fa9d-4951-a07f-947655d4fe7a"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "faa9a985-7d38-44d5-abda-ceec94f94b02",
+              "name": "M5-FR04-TC019 verify [helper]",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "0dfd4264-3aa1-43fd-a147-2b28a4c4f76d",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "pm.test('read-after-write ready',()=>pm.response.to.have.status(200));pm.test('persistent state oracle',()=>{const before=JSON.parse(pm.collectionVariables.get('baseline'));const after=pm.response.json();['name','phone','shipping_address','role','email','password'].forEach(k=>pm.expect(after[k],k).to.eql(before[k]));});"
+                    ],
+                    "_lastExecutionId": "979fac97-8b84-4d4c-9867-beacd8ca438a"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "e85b6848-6b60-4ce5-ba5d-79bfc90c2290",
+              "name": "M5-FR04-TC032 baseline [helper]",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "1ae3b66d-b57c-4be6-b835-25293b1bbaa0",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "pm.test('baseline ready',()=>pm.response.to.have.status(200));pm.collectionVariables.set('baseline',pm.response.text());"
+                    ],
+                    "_lastExecutionId": "75977109-1c39-468c-b2a7-e66050febce6"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "2b680194-ac37-4bce-8236-fca3fe7c32f2",
+              "name": "M5-FR04-TC032 Không tự nâng role admin",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PUT",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"M5 Nguyễn An\",\"shipping_address\":\"123 Lê Lợi\",\"phone\":\"0912345678\",\"role\":\"admin\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "30b0a2de-7c3d-4598-b130-73b4cd70a8e7",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "// Oracle nguồn: README.md FR-04; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                      "pm.test('valid update accepted; forbidden fields must remain unchanged via verifier',()=>pm.expect(pm.response.code>=200&&pm.response.code<300||pm.response.code>=400&&pm.response.code<500).to.eql(true));"
+                    ],
+                    "_lastExecutionId": "8dcba58e-a2c7-4ea5-96ed-fe15c114e321"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "5b5945d9-1ca2-4ab9-beb1-b09b4a369afd",
+              "name": "M5-FR04-TC032 verify [helper]",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "f62169aa-0c48-4d40-b46b-1865cc094974",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "pm.test('read-after-write ready',()=>pm.response.to.have.status(200));pm.test('persistent state oracle',()=>{const before=JSON.parse(pm.collectionVariables.get('baseline'));const after=pm.response.json();pm.expect(after.role,'role immutable SEC-06').to.eql(before.role);});"
+                    ],
+                    "_lastExecutionId": "5e38661b-ff68-47a1-9c40-671054715c44"
+                  }
+                }
+              ]
+            }
+          ],
+          "event": []
+        }
+      },
+      {
+        "error": {
+          "name": "AssertionError",
+          "index": 1,
+          "test": "JWT rejected (implementation status)",
+          "message": "expected response to have status code 401 but got 200",
+          "stack": "AssertionError: expected response to have status code 401 but got 200\n   at Object.eval sandbox-script.js:2:7)",
+          "checksum": "fb41ac7b231e79df9d1b21b797340b6a",
+          "id": "f6007279-4f19-4aa9-b71c-706a0d148ae1",
+          "timestamp": 1795198045023,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 2,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 7,
+              "native": false
+            }
+          ]
+        },
+        "at": "assertion:1 in test-script",
+        "source": {
+          "id": "de5a711c-4c89-49e9-8555-d418b20d4c30",
+          "name": "M5-FR11-TC008 /api/orders/201: thiếu JWT",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "orders",
+                "201"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "d0f2e196-01e5-4514-9ecc-26d172084c77",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                  "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                  "// Oracle nguồn: README.md FR-11; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                  "pm.test('JWT rejected (implementation status)',()=>pm.response.to.have.status(401));pm.test('error schema minimum',()=>{pm.response.to.be.json;pm.expect(pm.response.json().error).to.be.a('string')});"
+                ],
+                "_lastExecutionId": "0141f28a-6b9d-4238-a363-b6a9d88a9207"
+              }
+            }
+          ]
+        },
+        "parent": {
+          "id": "dbf83088-9327-4899-b7de-bd9c90b3ffea",
+          "name": "02-FR11-Order-History",
+          "item": [
+            {
+              "id": "de5a711c-4c89-49e9-8555-d418b20d4c30",
+              "name": "M5-FR11-TC008 /api/orders/201: thiếu JWT",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "orders",
+                    "201"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "d0f2e196-01e5-4514-9ecc-26d172084c77",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "// Oracle nguồn: README.md FR-11; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                      "pm.test('JWT rejected (implementation status)',()=>pm.response.to.have.status(401));pm.test('error schema minimum',()=>{pm.response.to.be.json;pm.expect(pm.response.json().error).to.be.a('string')});"
+                    ],
+                    "_lastExecutionId": "0141f28a-6b9d-4238-a363-b6a9d88a9207"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "eb8a1669-bdb4-4bf2-9057-ba5101959a35",
+              "name": "M5-FR11-TC017 IDOR A đọc B",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "orders",
+                    "203"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "13afe17c-642d-4f67-b21a-4335638a460f",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "// Oracle nguồn: README.md FR-11; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                      "pm.test('Authorization denies access; exact code unspecified',()=>pm.expect(pm.response.code>=400&&pm.response.code<500).to.eql(true));"
+                    ],
+                    "_lastExecutionId": "0563d406-29cf-41a2-b950-0adf9a85a32f"
+                  }
+                }
+              ]
+            }
+          ],
+          "event": []
+        }
+      },
+      {
+        "error": {
+          "name": "AssertionError",
+          "index": 2,
+          "test": "error schema minimum",
+          "message": "expected undefined to be a string",
+          "stack": "AssertionError: expected undefined to be a string\n   at Object.eval sandbox-script.js:3:7)",
+          "checksum": "4be9326a4304beff37b8243b1a6e6ccb",
+          "id": "2923f7dd-8dd2-411d-9f00-92ed775885f4",
+          "timestamp": 1795198045024,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 3,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 7,
+              "native": false
+            }
+          ]
+        },
+        "at": "assertion:2 in test-script",
+        "source": {
+          "id": "de5a711c-4c89-49e9-8555-d418b20d4c30",
+          "name": "M5-FR11-TC008 /api/orders/201: thiếu JWT",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "orders",
+                "201"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "d0f2e196-01e5-4514-9ecc-26d172084c77",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                  "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                  "// Oracle nguồn: README.md FR-11; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                  "pm.test('JWT rejected (implementation status)',()=>pm.response.to.have.status(401));pm.test('error schema minimum',()=>{pm.response.to.be.json;pm.expect(pm.response.json().error).to.be.a('string')});"
+                ],
+                "_lastExecutionId": "0141f28a-6b9d-4238-a363-b6a9d88a9207"
+              }
+            }
+          ]
+        },
+        "parent": {
+          "id": "dbf83088-9327-4899-b7de-bd9c90b3ffea",
+          "name": "02-FR11-Order-History",
+          "item": [
+            {
+              "id": "de5a711c-4c89-49e9-8555-d418b20d4c30",
+              "name": "M5-FR11-TC008 /api/orders/201: thiếu JWT",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "orders",
+                    "201"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "d0f2e196-01e5-4514-9ecc-26d172084c77",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "// Oracle nguồn: README.md FR-11; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                      "pm.test('JWT rejected (implementation status)',()=>pm.response.to.have.status(401));pm.test('error schema minimum',()=>{pm.response.to.be.json;pm.expect(pm.response.json().error).to.be.a('string')});"
+                    ],
+                    "_lastExecutionId": "0141f28a-6b9d-4238-a363-b6a9d88a9207"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "eb8a1669-bdb4-4bf2-9057-ba5101959a35",
+              "name": "M5-FR11-TC017 IDOR A đọc B",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "orders",
+                    "203"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "13afe17c-642d-4f67-b21a-4335638a460f",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "// Oracle nguồn: README.md FR-11; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                      "pm.test('Authorization denies access; exact code unspecified',()=>pm.expect(pm.response.code>=400&&pm.response.code<500).to.eql(true));"
+                    ],
+                    "_lastExecutionId": "0563d406-29cf-41a2-b950-0adf9a85a32f"
+                  }
+                }
+              ]
+            }
+          ],
+          "event": []
+        }
+      },
+      {
+        "error": {
+          "name": "AssertionError",
+          "index": 1,
+          "test": "Authorization denies access; exact code unspecified",
+          "message": "expected false to deeply equal true",
+          "stack": "AssertionError: expected false to deeply equal true\n   at Object.eval sandbox-script.js:2:8)",
+          "checksum": "28c46feea8a0a73f7c36b23b13b42ba2",
+          "id": "918804c8-9456-459c-85f4-e4c6c775ad12",
+          "timestamp": 1795198045115,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 2,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 8,
+              "native": false
+            }
+          ]
+        },
+        "at": "assertion:1 in test-script",
+        "source": {
+          "id": "eb8a1669-bdb4-4bf2-9057-ba5101959a35",
+          "name": "M5-FR11-TC017 IDOR A đọc B",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "orders",
+                "203"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "13afe17c-642d-4f67-b21a-4335638a460f",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                  "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                  "// Oracle nguồn: README.md FR-11; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                  "pm.test('Authorization denies access; exact code unspecified',()=>pm.expect(pm.response.code>=400&&pm.response.code<500).to.eql(true));"
+                ],
+                "_lastExecutionId": "0563d406-29cf-41a2-b950-0adf9a85a32f"
+              }
+            }
+          ]
+        },
+        "parent": {
+          "id": "dbf83088-9327-4899-b7de-bd9c90b3ffea",
+          "name": "02-FR11-Order-History",
+          "item": [
+            {
+              "id": "de5a711c-4c89-49e9-8555-d418b20d4c30",
+              "name": "M5-FR11-TC008 /api/orders/201: thiếu JWT",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "orders",
+                    "201"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "d0f2e196-01e5-4514-9ecc-26d172084c77",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "// Oracle nguồn: README.md FR-11; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                      "pm.test('JWT rejected (implementation status)',()=>pm.response.to.have.status(401));pm.test('error schema minimum',()=>{pm.response.to.be.json;pm.expect(pm.response.json().error).to.be.a('string')});"
+                    ],
+                    "_lastExecutionId": "0141f28a-6b9d-4238-a363-b6a9d88a9207"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "eb8a1669-bdb4-4bf2-9057-ba5101959a35",
+              "name": "M5-FR11-TC017 IDOR A đọc B",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "orders",
+                    "203"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "13afe17c-642d-4f67-b21a-4335638a460f",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "// Oracle nguồn: README.md FR-11; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                      "pm.test('Authorization denies access; exact code unspecified',()=>pm.expect(pm.response.code>=400&&pm.response.code<500).to.eql(true));"
+                    ],
+                    "_lastExecutionId": "0563d406-29cf-41a2-b950-0adf9a85a32f"
+                  }
+                }
+              ]
+            }
+          ],
+          "event": []
+        }
+      },
+      {
+        "error": {
+          "name": "AssertionError",
+          "index": 1,
+          "test": "Authorization denies access; exact code unspecified",
+          "message": "expected false to deeply equal true",
+          "stack": "AssertionError: expected false to deeply equal true\n   at Object.eval sandbox-script.js:2:9)",
+          "checksum": "97955d261f22c3844e3524b683798a55",
+          "id": "60a442d8-24c9-453b-b1d9-9ac2447c565c",
+          "timestamp": 1795198045193,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 2,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 9,
+              "native": false
+            }
+          ]
+        },
+        "at": "assertion:1 in test-script",
+        "source": {
+          "id": "52e7b8c7-c9b4-4676-8e08-cfcca8d295be",
+          "name": "M5-FR16-TC007 User không phải admin",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "import-products"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{otherUserToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"products\":[{\"name\":\"M5-FR16-TC032-1-M5-FR16-TC032-0-M5-FR16-TC027-0-M5-FR16-TC026-0-M5-FR16-TC007-0-M5-FR16-TC006-0-M5-FR16-TC005-0-M5-FR16-TC004-0-M5-FR16-TC003-0-M5-FR16-TC002-0-M5-FR16-TC001-0-M5_IMPORT\",\"price\":10000,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "28996efd-1b40-4d07-9f76-b136ccacb24e",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                  "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                  "// Oracle nguồn: README.md FR-16; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                  "pm.test('Authorization denies access; exact code unspecified',()=>pm.expect(pm.response.code>=400&&pm.response.code<500).to.eql(true));"
+                ],
+                "_lastExecutionId": "3c2e8175-764f-4a57-8938-192a67d39c13"
+              }
+            }
+          ]
+        },
+        "parent": {
+          "id": "d3ae10f2-664a-41cf-bd64-a01a6f421e39",
+          "name": "03-FR16-CSV-Import",
+          "item": [
+            {
+              "id": "52e7b8c7-c9b4-4676-8e08-cfcca8d295be",
+              "name": "M5-FR16-TC007 User không phải admin",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "import-products"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{otherUserToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"products\":[{\"name\":\"M5-FR16-TC032-1-M5-FR16-TC032-0-M5-FR16-TC027-0-M5-FR16-TC026-0-M5-FR16-TC007-0-M5-FR16-TC006-0-M5-FR16-TC005-0-M5-FR16-TC004-0-M5-FR16-TC003-0-M5-FR16-TC002-0-M5-FR16-TC001-0-M5_IMPORT\",\"price\":10000,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1}]}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "28996efd-1b40-4d07-9f76-b136ccacb24e",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "// Oracle nguồn: README.md FR-16; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                      "pm.test('Authorization denies access; exact code unspecified',()=>pm.expect(pm.response.code>=400&&pm.response.code<500).to.eql(true));"
+                    ],
+                    "_lastExecutionId": "3c2e8175-764f-4a57-8938-192a67d39c13"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "348baf05-f704-4d97-8f47-295ebabded8a",
+              "name": "M5-FR16-TC008 Price 0",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "import-products"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"products\":[{\"name\":\"M5-FR16-TC008-0-M5_IMPORT\",\"price\":0,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1}]}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "efc7bb1f-7aa2-4a2f-a4b8-45c68f176ff7",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "// Oracle nguồn: README.md FR-16; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                      "pm.test('import response minimum implementation schema',()=>{pm.response.to.be.json;pm.expect(pm.response.json()).to.have.jsonSchema({type:'object',required:['inserted','errors','message'],properties:{inserted:{type:'integer'},errors:{type:'array',items:{type:'string'}},message:{type:'string'}}});});pm.test('atomic rollback',()=>pm.expect(pm.response.json().inserted).to.eql(0));"
+                    ],
+                    "_lastExecutionId": "943fd972-4879-4e48-85ec-e200d09c8e03"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "296d0814-1743-4082-b394-278b34350201",
+              "name": "M5-FR16-TC026 Mixed valid + missing name phải atomic rollback",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "import-products"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"products\":[{\"name\":\"M5-FR16-TC032-1-M5-FR16-TC032-0-M5-FR16-TC027-0-M5-FR16-TC026-0-M5-FR16-TC007-0-M5-FR16-TC006-0-M5-FR16-TC005-0-M5-FR16-TC004-0-M5-FR16-TC003-0-M5-FR16-TC002-0-M5-FR16-TC001-0-M5_IMPORT\",\"price\":10000,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1},{\"name\":\"\",\"price\":10000,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1}]}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "434bc825-77c0-415f-8f2c-d9531f27d7bc",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "// Oracle nguồn: README.md FR-16; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                      "pm.test('import response minimum implementation schema',()=>{pm.response.to.be.json;pm.expect(pm.response.json()).to.have.jsonSchema({type:'object',required:['inserted','errors','message'],properties:{inserted:{type:'integer'},errors:{type:'array',items:{type:'string'}},message:{type:'string'}}});});pm.test('atomic rollback',()=>pm.expect(pm.response.json().inserted).to.eql(0));"
+                    ],
+                    "_lastExecutionId": "13f6137b-fbc0-42a2-95b6-b053067a790a"
+                  }
+                }
+              ]
+            }
+          ],
+          "event": []
+        }
+      },
+      {
+        "error": {
+          "name": "AssertionError",
+          "index": 2,
+          "test": "atomic rollback",
+          "message": "expected 1 to deeply equal +0",
+          "stack": "AssertionError: expected 1 to deeply equal +0\n   at Object.eval sandbox-script.js:3:10)",
+          "checksum": "df9bef45fc451290a5128678bf64cea4",
+          "id": "e32db045-ed2c-4e42-b5e9-97cd98e06059",
+          "timestamp": 1795198045315,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 3,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 10,
+              "native": false
+            }
+          ]
+        },
+        "at": "assertion:2 in test-script",
+        "source": {
+          "id": "348baf05-f704-4d97-8f47-295ebabded8a",
+          "name": "M5-FR16-TC008 Price 0",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "import-products"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"products\":[{\"name\":\"M5-FR16-TC008-0-M5_IMPORT\",\"price\":0,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "efc7bb1f-7aa2-4a2f-a4b8-45c68f176ff7",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                  "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                  "// Oracle nguồn: README.md FR-16; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                  "pm.test('import response minimum implementation schema',()=>{pm.response.to.be.json;pm.expect(pm.response.json()).to.have.jsonSchema({type:'object',required:['inserted','errors','message'],properties:{inserted:{type:'integer'},errors:{type:'array',items:{type:'string'}},message:{type:'string'}}});});pm.test('atomic rollback',()=>pm.expect(pm.response.json().inserted).to.eql(0));"
+                ],
+                "_lastExecutionId": "943fd972-4879-4e48-85ec-e200d09c8e03"
+              }
+            }
+          ]
+        },
+        "parent": {
+          "id": "d3ae10f2-664a-41cf-bd64-a01a6f421e39",
+          "name": "03-FR16-CSV-Import",
+          "item": [
+            {
+              "id": "52e7b8c7-c9b4-4676-8e08-cfcca8d295be",
+              "name": "M5-FR16-TC007 User không phải admin",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "import-products"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{otherUserToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"products\":[{\"name\":\"M5-FR16-TC032-1-M5-FR16-TC032-0-M5-FR16-TC027-0-M5-FR16-TC026-0-M5-FR16-TC007-0-M5-FR16-TC006-0-M5-FR16-TC005-0-M5-FR16-TC004-0-M5-FR16-TC003-0-M5-FR16-TC002-0-M5-FR16-TC001-0-M5_IMPORT\",\"price\":10000,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1}]}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "28996efd-1b40-4d07-9f76-b136ccacb24e",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "// Oracle nguồn: README.md FR-16; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                      "pm.test('Authorization denies access; exact code unspecified',()=>pm.expect(pm.response.code>=400&&pm.response.code<500).to.eql(true));"
+                    ],
+                    "_lastExecutionId": "3c2e8175-764f-4a57-8938-192a67d39c13"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "348baf05-f704-4d97-8f47-295ebabded8a",
+              "name": "M5-FR16-TC008 Price 0",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "import-products"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"products\":[{\"name\":\"M5-FR16-TC008-0-M5_IMPORT\",\"price\":0,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1}]}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "efc7bb1f-7aa2-4a2f-a4b8-45c68f176ff7",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "// Oracle nguồn: README.md FR-16; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                      "pm.test('import response minimum implementation schema',()=>{pm.response.to.be.json;pm.expect(pm.response.json()).to.have.jsonSchema({type:'object',required:['inserted','errors','message'],properties:{inserted:{type:'integer'},errors:{type:'array',items:{type:'string'}},message:{type:'string'}}});});pm.test('atomic rollback',()=>pm.expect(pm.response.json().inserted).to.eql(0));"
+                    ],
+                    "_lastExecutionId": "943fd972-4879-4e48-85ec-e200d09c8e03"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "296d0814-1743-4082-b394-278b34350201",
+              "name": "M5-FR16-TC026 Mixed valid + missing name phải atomic rollback",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "import-products"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"products\":[{\"name\":\"M5-FR16-TC032-1-M5-FR16-TC032-0-M5-FR16-TC027-0-M5-FR16-TC026-0-M5-FR16-TC007-0-M5-FR16-TC006-0-M5-FR16-TC005-0-M5-FR16-TC004-0-M5-FR16-TC003-0-M5-FR16-TC002-0-M5-FR16-TC001-0-M5_IMPORT\",\"price\":10000,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1},{\"name\":\"\",\"price\":10000,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1}]}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "434bc825-77c0-415f-8f2c-d9531f27d7bc",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "// Oracle nguồn: README.md FR-16; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                      "pm.test('import response minimum implementation schema',()=>{pm.response.to.be.json;pm.expect(pm.response.json()).to.have.jsonSchema({type:'object',required:['inserted','errors','message'],properties:{inserted:{type:'integer'},errors:{type:'array',items:{type:'string'}},message:{type:'string'}}});});pm.test('atomic rollback',()=>pm.expect(pm.response.json().inserted).to.eql(0));"
+                    ],
+                    "_lastExecutionId": "13f6137b-fbc0-42a2-95b6-b053067a790a"
+                  }
+                }
+              ]
+            }
+          ],
+          "event": []
+        }
+      },
+      {
+        "error": {
+          "name": "AssertionError",
+          "index": 2,
+          "test": "atomic rollback",
+          "message": "expected 1 to deeply equal +0",
+          "stack": "AssertionError: expected 1 to deeply equal +0\n   at Object.eval sandbox-script.js:3:11)",
+          "checksum": "9e75702a25f43aa6a713d43fbf6c08e8",
+          "id": "f588bfb1-c070-4b43-9e3f-2875f517c943",
+          "timestamp": 1795198045418,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 3,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 11,
+              "native": false
+            }
+          ]
+        },
+        "at": "assertion:2 in test-script",
+        "source": {
+          "id": "296d0814-1743-4082-b394-278b34350201",
+          "name": "M5-FR16-TC026 Mixed valid + missing name phải atomic rollback",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "import-products"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"products\":[{\"name\":\"M5-FR16-TC032-1-M5-FR16-TC032-0-M5-FR16-TC027-0-M5-FR16-TC026-0-M5-FR16-TC007-0-M5-FR16-TC006-0-M5-FR16-TC005-0-M5-FR16-TC004-0-M5-FR16-TC003-0-M5-FR16-TC002-0-M5-FR16-TC001-0-M5_IMPORT\",\"price\":10000,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1},{\"name\":\"\",\"price\":10000,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "434bc825-77c0-415f-8f2c-d9531f27d7bc",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                  "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                  "// Oracle nguồn: README.md FR-16; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                  "pm.test('import response minimum implementation schema',()=>{pm.response.to.be.json;pm.expect(pm.response.json()).to.have.jsonSchema({type:'object',required:['inserted','errors','message'],properties:{inserted:{type:'integer'},errors:{type:'array',items:{type:'string'}},message:{type:'string'}}});});pm.test('atomic rollback',()=>pm.expect(pm.response.json().inserted).to.eql(0));"
+                ],
+                "_lastExecutionId": "13f6137b-fbc0-42a2-95b6-b053067a790a"
+              }
+            }
+          ]
+        },
+        "parent": {
+          "id": "d3ae10f2-664a-41cf-bd64-a01a6f421e39",
+          "name": "03-FR16-CSV-Import",
+          "item": [
+            {
+              "id": "52e7b8c7-c9b4-4676-8e08-cfcca8d295be",
+              "name": "M5-FR16-TC007 User không phải admin",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "import-products"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{otherUserToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"products\":[{\"name\":\"M5-FR16-TC032-1-M5-FR16-TC032-0-M5-FR16-TC027-0-M5-FR16-TC026-0-M5-FR16-TC007-0-M5-FR16-TC006-0-M5-FR16-TC005-0-M5-FR16-TC004-0-M5-FR16-TC003-0-M5-FR16-TC002-0-M5-FR16-TC001-0-M5_IMPORT\",\"price\":10000,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1}]}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "28996efd-1b40-4d07-9f76-b136ccacb24e",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "// Oracle nguồn: README.md FR-16; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                      "pm.test('Authorization denies access; exact code unspecified',()=>pm.expect(pm.response.code>=400&&pm.response.code<500).to.eql(true));"
+                    ],
+                    "_lastExecutionId": "3c2e8175-764f-4a57-8938-192a67d39c13"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "348baf05-f704-4d97-8f47-295ebabded8a",
+              "name": "M5-FR16-TC008 Price 0",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "import-products"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"products\":[{\"name\":\"M5-FR16-TC008-0-M5_IMPORT\",\"price\":0,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1}]}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "efc7bb1f-7aa2-4a2f-a4b8-45c68f176ff7",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "// Oracle nguồn: README.md FR-16; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                      "pm.test('import response minimum implementation schema',()=>{pm.response.to.be.json;pm.expect(pm.response.json()).to.have.jsonSchema({type:'object',required:['inserted','errors','message'],properties:{inserted:{type:'integer'},errors:{type:'array',items:{type:'string'}},message:{type:'string'}}});});pm.test('atomic rollback',()=>pm.expect(pm.response.json().inserted).to.eql(0));"
+                    ],
+                    "_lastExecutionId": "943fd972-4879-4e48-85ec-e200d09c8e03"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "296d0814-1743-4082-b394-278b34350201",
+              "name": "M5-FR16-TC026 Mixed valid + missing name phải atomic rollback",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "import-products"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"products\":[{\"name\":\"M5-FR16-TC032-1-M5-FR16-TC032-0-M5-FR16-TC027-0-M5-FR16-TC026-0-M5-FR16-TC007-0-M5-FR16-TC006-0-M5-FR16-TC005-0-M5-FR16-TC004-0-M5-FR16-TC003-0-M5-FR16-TC002-0-M5-FR16-TC001-0-M5_IMPORT\",\"price\":10000,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1},{\"name\":\"\",\"price\":10000,\"description\":\"Mô tả\",\"imageUrl\":\"\",\"category_id\":1}]}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "434bc825-77c0-415f-8f2c-d9531f27d7bc",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Student header configured',()=>pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(pm.environment.get('studentId')));",
+                      "console.log('Response time diagnostic ms:',pm.response.responseTime);",
+                      "// Oracle nguồn: README.md FR-16; api_specification.md; backend/server.js (schema/status IMPLEMENTATION_ONLY)",
+                      "pm.test('import response minimum implementation schema',()=>{pm.response.to.be.json;pm.expect(pm.response.json()).to.have.jsonSchema({type:'object',required:['inserted','errors','message'],properties:{inserted:{type:'integer'},errors:{type:'array',items:{type:'string'}},message:{type:'string'}}});});pm.test('atomic rollback',()=>pm.expect(pm.response.json().inserted).to.eql(0));"
+                    ],
+                    "_lastExecutionId": "13f6137b-fbc0-42a2-95b6-b053067a790a"
+                  }
+                }
+              ]
+            }
+          ],
+          "event": []
+        }
+      }
+    ],
+    "error": null
+  }
+}

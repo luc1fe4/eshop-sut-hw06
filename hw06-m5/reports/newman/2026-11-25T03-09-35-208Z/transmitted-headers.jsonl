@@ -1,0 +1,117 @@
+{"at":"2026-11-25T03:09:38.697Z","name":"SETUP-01 Verify isolated fixture user A (101) ready [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:38.782Z","name":"M5-FR04-TC001 Đọc profile user A","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:38.905Z","name":"M5-FR04-TC002 Đọc profile user B","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:38.999Z","name":"M5-FR04-TC003 Đọc profile admin","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:39.075Z","name":"M5-FR04-TC004 GET: thiếu JWT","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":401}
+{"at":"2026-11-25T03:09:39.167Z","name":"M5-FR04-TC005 GET: JWT sai","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":403}
+{"at":"2026-11-25T03:09:39.261Z","name":"M5-FR04-TC006 GET: JWT hết hạn","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":403}
+{"at":"2026-11-25T03:09:39.324Z","name":"M5-FR04-TC007 GET: JWT sửa payload","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":403}
+{"at":"2026-11-25T03:09:39.431Z","name":"M5-FR04-TC008 PUT: thiếu JWT","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":401}
+{"at":"2026-11-25T03:09:39.524Z","name":"M5-FR04-TC009 PUT: JWT sai","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":403}
+{"at":"2026-11-25T03:09:39.617Z","name":"M5-FR04-TC010 PUT: JWT hết hạn","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":403}
+{"at":"2026-11-25T03:09:39.712Z","name":"M5-FR04-TC011 PUT: JWT sửa payload","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":403}
+{"at":"2026-11-25T03:09:39.803Z","name":"M5-FR04-TC012 baseline [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:39.884Z","name":"M5-FR04-TC012 Phone 10 digits","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:39.973Z","name":"M5-FR04-TC012 verify [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:40.065Z","name":"M5-FR04-TC013 baseline [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:40.144Z","name":"M5-FR04-TC013 Phone 11 digits","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:40.235Z","name":"M5-FR04-TC013 verify [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:40.329Z","name":"M5-FR04-TC014 baseline [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:40.425Z","name":"M5-FR04-TC014 Tên tiếng Việt","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:40.517Z","name":"M5-FR04-TC014 verify [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:40.594Z","name":"M5-FR04-TC015 baseline [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:40.689Z","name":"M5-FR04-TC015 Địa chỉ có comma/quotes","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:40.765Z","name":"M5-FR04-TC015 verify [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:40.860Z","name":"M5-FR04-TC016 baseline [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:40.956Z","name":"M5-FR04-TC016 Tên SQL-like literal","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:41.045Z","name":"M5-FR04-TC016 verify [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:41.139Z","name":"M5-FR04-TC017 baseline [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:41.235Z","name":"M5-FR04-TC017 Update lặp cùng giá trị","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:41.323Z","name":"M5-FR04-TC017 verify [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:41.414Z","name":"M5-FR04-TC018 baseline [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:41.510Z","name":"M5-FR04-TC018 Cập nhật chỉ own hồ sơ với id B","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:41.602Z","name":"M5-FR04-TC018 verify [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:41.695Z","name":"M5-FR04-TC019 baseline [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:41.775Z","name":"M5-FR04-TC019 Phone 9 digits","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:41.867Z","name":"M5-FR04-TC019 verify [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:41.958Z","name":"M5-FR04-TC020 baseline [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:42.057Z","name":"M5-FR04-TC020 Phone 12 digits","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:42.146Z","name":"M5-FR04-TC020 verify [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:42.239Z","name":"M5-FR04-TC021 baseline [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:42.321Z","name":"M5-FR04-TC021 Phone sai prefix","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:42.411Z","name":"M5-FR04-TC021 verify [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:42.505Z","name":"M5-FR04-TC022 baseline [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:42.601Z","name":"M5-FR04-TC022 Phone alphabet","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:42.693Z","name":"M5-FR04-TC022 verify [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:42.757Z","name":"M5-FR04-TC023 baseline [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:42.806Z","name":"M5-FR04-TC023 Phone whitespace","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:42.881Z","name":"M5-FR04-TC023 verify [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:42.975Z","name":"M5-FR04-TC024 baseline [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:43.073Z","name":"M5-FR04-TC024 Phone dấu cộng","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:43.162Z","name":"M5-FR04-TC024 verify [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:43.256Z","name":"M5-FR04-TC027 baseline [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:43.336Z","name":"M5-FR04-TC027 Phone number","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:43.428Z","name":"M5-FR04-TC027 verify [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:43.520Z","name":"M5-FR04-TC028 baseline [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:43.602Z","name":"M5-FR04-TC028 Phone array","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:43.676Z","name":"M5-FR04-TC028 verify [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:43.753Z","name":"M5-FR04-TC029 baseline [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:43.831Z","name":"M5-FR04-TC029 Phone object","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:43.923Z","name":"M5-FR04-TC029 verify [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:44.017Z","name":"M5-FR04-TC030 baseline [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:44.100Z","name":"M5-FR04-TC030 Không được đổi email","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:44.176Z","name":"M5-FR04-TC030 verify [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:44.269Z","name":"M5-FR04-TC031 baseline [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:44.348Z","name":"M5-FR04-TC031 Không đổi password","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:44.425Z","name":"M5-FR04-TC031 verify [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:44.519Z","name":"M5-FR04-TC032 baseline [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:44.615Z","name":"M5-FR04-TC032 Không tự nâng role admin","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:44.705Z","name":"M5-FR04-TC032 verify [helper]","url":"http://127.0.0.1:3000/api/users/me","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:44.784Z","name":"M5-FR11-TC001 List A nhiều orders","url":"http://127.0.0.1:3000/api/orders/my-orders","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:44.860Z","name":"M5-FR11-TC002 List B có order","url":"http://127.0.0.1:3000/api/orders/my-orders","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:44.953Z","name":"M5-FR11-TC003 List C không order","url":"http://127.0.0.1:3000/api/orders/my-orders","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:45.044Z","name":"M5-FR11-TC004 /api/orders/my-orders: thiếu JWT","url":"http://127.0.0.1:3000/api/orders/my-orders","studentId":"23120330","status":401}
+{"at":"2026-11-25T03:09:45.122Z","name":"M5-FR11-TC005 /api/orders/my-orders: JWT sai","url":"http://127.0.0.1:3000/api/orders/my-orders","studentId":"23120330","status":403}
+{"at":"2026-11-25T03:09:45.216Z","name":"M5-FR11-TC006 /api/orders/my-orders: JWT hết hạn","url":"http://127.0.0.1:3000/api/orders/my-orders","studentId":"23120330","status":403}
+{"at":"2026-11-25T03:09:45.293Z","name":"M5-FR11-TC007 /api/orders/my-orders: JWT bị sửa","url":"http://127.0.0.1:3000/api/orders/my-orders","studentId":"23120330","status":403}
+{"at":"2026-11-25T03:09:45.371Z","name":"M5-FR11-TC008 /api/orders/201: thiếu JWT","url":"http://127.0.0.1:3000/api/orders/201","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:45.464Z","name":"M5-FR11-TC009 /api/orders/201: JWT sai","url":"http://127.0.0.1:3000/api/orders/201","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:45.558Z","name":"M5-FR11-TC010 /api/orders/201: JWT hết hạn","url":"http://127.0.0.1:3000/api/orders/201","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:45.650Z","name":"M5-FR11-TC011 /api/orders/201: JWT bị sửa","url":"http://127.0.0.1:3000/api/orders/201","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:45.744Z","name":"M5-FR11-TC012 Detail A own pending","url":"http://127.0.0.1:3000/api/orders/201","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:45.821Z","name":"M5-FR11-TC013 Detail A own delivered","url":"http://127.0.0.1:3000/api/orders/202","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:45.915Z","name":"M5-FR11-TC014 Detail B own canceled","url":"http://127.0.0.1:3000/api/orders/203","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:46.009Z","name":"M5-FR11-TC015 Detail A confirmed","url":"http://127.0.0.1:3000/api/orders/204","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:46.103Z","name":"M5-FR11-TC016 Detail A shipping","url":"http://127.0.0.1:3000/api/orders/205","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:46.197Z","name":"M5-FR11-TC017 IDOR A đọc B","url":"http://127.0.0.1:3000/api/orders/203","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:46.290Z","name":"M5-FR11-TC018 IDOR B đọc A","url":"http://127.0.0.1:3000/api/orders/201","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:46.383Z","name":"M5-FR11-TC019 IDOR C đọc A","url":"http://127.0.0.1:3000/api/orders/202","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:46.462Z","name":"M5-FR11-TC020 IDOR C đọc B","url":"http://127.0.0.1:3000/api/orders/203","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:46.541Z","name":"M5-FR11-TC034 Query user_id B không làm lộ orders B","url":"http://127.0.0.1:3000/api/orders/my-orders?user_id=102","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:46.634Z","name":"M5-FR11-TC035 GET list lặp không mutate database","url":"http://127.0.0.1:3000/api/orders/my-orders","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:46.731Z","name":"M5-FR16-TC001 Một dòng hợp lệ","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:46.828Z","name":"M5-FR16-TC002 Hai dòng hợp lệ","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:46.914Z","name":"M5-FR16-TC003 Anonymous","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":401}
+{"at":"2026-11-25T03:09:46.989Z","name":"M5-FR16-TC004 Invalid JWT","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":403}
+{"at":"2026-11-25T03:09:47.080Z","name":"M5-FR16-TC005 Expired JWT","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":403}
+{"at":"2026-11-25T03:09:47.173Z","name":"M5-FR16-TC006 Tampered JWT","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":403}
+{"at":"2026-11-25T03:09:47.271Z","name":"M5-FR16-TC007 User không phải admin","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:47.362Z","name":"M5-FR16-TC008 Price 0","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:47.455Z","name":"M5-FR16-TC009 Price -1","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:47.549Z","name":"M5-FR16-TC010 Price decimal >0","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:47.639Z","name":"M5-FR16-TC011 Price 1","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:47.733Z","name":"M5-FR16-TC013 Price alphabet","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:47.827Z","name":"M5-FR16-TC014 Price null","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:47.918Z","name":"M5-FR16-TC018 Name missing","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:47.980Z","name":"M5-FR16-TC019 Name empty","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:48.075Z","name":"M5-FR16-TC022 Description Unicode","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:48.168Z","name":"M5-FR16-TC023 Comma/quote literal JSON","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:48.262Z","name":"M5-FR16-TC024 SQL-like literal","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:48.341Z","name":"M5-FR16-TC025 Formula-like literal","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:48.434Z","name":"M5-FR16-TC026 Mixed valid + missing name phải atomic rollback","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:48.500Z","name":"M5-FR16-TC027 Mixed valid + price negative phải rollback","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":200}
+{"at":"2026-11-25T03:09:48.585Z","name":"M5-FR16-TC028 Empty array","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":400}
+{"at":"2026-11-25T03:09:48.664Z","name":"M5-FR16-TC029 products missing","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":400}
+{"at":"2026-11-25T03:09:48.742Z","name":"M5-FR16-TC030 products null","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":400}
+{"at":"2026-11-25T03:09:48.835Z","name":"M5-FR16-TC031 products object","url":"http://127.0.0.1:3000/api/admin/import-products","studentId":"23120330","status":400}
+{"at":"2026-11-25T03:09:48.916Z","name":"CLEANUP-01 Verify User B (102) order history intact [helper]","url":"http://127.0.0.1:3000/api/orders/my-orders","studentId":"23120330","status":200}

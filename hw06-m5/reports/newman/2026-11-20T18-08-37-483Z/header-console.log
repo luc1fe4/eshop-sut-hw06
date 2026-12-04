@@ -1,0 +1,13 @@
+{"at":"2026-11-20T18:08:38.199Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC019 baseline [helper]"]}
+{"at":"2026-11-20T18:08:38.333Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC019 Phone 9 digits"]}
+{"at":"2026-11-20T18:08:38.439Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC019 verify [helper]"]}
+{"at":"2026-11-20T18:08:38.500Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC032 baseline [helper]"]}
+{"at":"2026-11-20T18:08:38.592Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC032 Không tự nâng role admin"]}
+{"at":"2026-11-20T18:08:38.670Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC032 verify [helper]"]}
+{"at":"2026-11-20T18:08:38.764Z","messages":["X-Student-Id:","23120330","request:","M5-FR11-TC008 /api/orders/201: thiếu JWT"]}
+{"at":"2026-11-20T18:08:38.857Z","messages":["X-Student-Id:","23120330","request:","M5-FR11-TC017 IDOR A đọc B"]}
+{"at":"2026-11-20T18:08:38.952Z","messages":["X-Student-Id:","23120330","request:","M5-FR16-TC007 User không phải admin"]}
+{"at":"2026-11-20T18:08:39.044Z","messages":["X-Student-Id:","23120330","request:","M5-FR16-TC008 Price 0"]}
+{"at":"2026-11-20T18:08:39.167Z","messages":["X-Student-Id:","23120330","request:","M5-FR16-TC026 Mixed valid + missing name phải atomic rollback"]}
+{"at":"2026-11-20T18:08:39.529Z","messages":["X-Student-Id:","23120330","request:","M5 data-driven profile ownership"]}
+{"at":"2026-11-20T18:08:39.619Z","messages":["X-Student-Id:","23120330","request:","M5 data-driven profile ownership"]}

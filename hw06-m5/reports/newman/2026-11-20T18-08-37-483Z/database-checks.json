@@ -1,0 +1,107 @@
+[
+  {
+    "case": "M5-FR16-TC007",
+    "expectedRows": 0,
+    "actualRows": 1,
+    "passed": false,
+    "rows": [
+      {
+        "name": "M5-FR16-TC007-0-M5_IMPORT",
+        "price": 10000,
+        "description": "Mô tả",
+        "imageUrl": "",
+        "category_id": 1
+      }
+    ]
+  },
+  {
+    "case": "M5-FR16-TC008",
+    "expectedRows": 0,
+    "actualRows": 1,
+    "passed": false,
+    "rows": [
+      {
+        "name": "M5-FR16-TC008-0-M5_IMPORT",
+        "price": 0,
+        "description": "Mô tả",
+        "imageUrl": "",
+        "category_id": 1
+      }
+    ]
+  },
+  {
+    "case": "M5-FR16-TC026",
+    "expectedRows": 0,
+    "actualRows": 1,
+    "passed": false,
+    "rows": [
+      {
+        "name": "M5-FR16-TC026-0-M5_IMPORT",
+        "price": 10000,
+        "description": "Mô tả",
+        "imageUrl": "",
+        "category_id": 1
+      }
+    ]
+  },
+  {
+    "case": "FIXTURE-ORDERS-READONLY",
+    "passed": true,
+    "actual": [
+      {
+        "id": 201,
+        "user_id": 101,
+        "total_amount": 20100,
+        "status": "pending",
+        "shipping_address": "M5 address",
+        "created_at": "2026-01-01 00:00:00"
+      },
+      {
+        "id": 202,
+        "user_id": 101,
+        "total_amount": 20200,
+        "status": "delivered",
+        "shipping_address": "M5 address",
+        "created_at": "2026-01-01 00:00:00"
+      },
+      {
+        "id": 203,
+        "user_id": 102,
+        "total_amount": 20300,
+        "status": "canceled",
+        "shipping_address": "M5 address",
+        "created_at": "2026-01-01 00:00:00"
+      },
+      {
+        "id": 204,
+        "user_id": 101,
+        "total_amount": 20400,
+        "status": "confirmed",
+        "shipping_address": "M5 address",
+        "created_at": "2026-01-01 00:00:00"
+      },
+      {
+        "id": 205,
+        "user_id": 101,
+        "total_amount": 20500,
+        "status": "shipping",
+        "shipping_address": "M5 address",
+        "created_at": "2026-01-01 00:00:00"
+      }
+    ]
+  },
+  {
+    "case": "FR04-OTHER-USER-UNCHANGED",
+    "passed": true,
+    "actual": [
+      {
+        "id": 102,
+        "name": "M5 User 102",
+        "email": "m5-102@example.invalid",
+        "role": "user",
+        "phone": "0912345678",
+        "shipping_address": "M5 baseline"
+      }
+    ]
+  }
+]

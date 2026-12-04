@@ -1,0 +1,14 @@
+{
+  "started_at": "2026-12-04T02:46:59.900Z",
+  "mode": "ci-baseline-demo-fail",
+  "command": "node scripts/run-suite.cjs --ci-baseline --demo-fail",
+  "baseUrl": "http://127.0.0.1:3000",
+  "studentId": "23120330",
+  "node": "v22.17.1",
+  "sourceHash": "47573ce5a6bf9a894748d2bb56cc8d1659ad7acd033fdd6db6b3e4d9473eb487",
+  "databaseOriginalBefore": "c63f00544180ba1fbb1427a9b9dd3f1784842698809972f33ce90482e7420ba6",
+  "report": "D:\\Regular_School\\N4\\HK1\\Testing\\HW05\\eshop-sut-main\\hw06-m5\\reports\\newman\\2026-12-04T02-46-59-897Z",
+  "finished_at": "2026-12-04T02:47:09.124Z",
+  "databaseOriginalAfter": "c63f00544180ba1fbb1427a9b9dd3f1784842698809972f33ce90482e7420ba6",
+  "originalDatabasePreserved": true
+}

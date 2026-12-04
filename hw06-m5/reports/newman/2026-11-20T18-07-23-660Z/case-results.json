@@ -1,0 +1,138 @@
+[
+  {
+    "id": "M5-FR04-TC019",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "invalid phone rejected; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "name: expected 'M5 Nguyễn An' to deeply equal 'M5 User 101'"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-07-23-660Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC032",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "persistent state oracle",
+        "error": "role immutable SEC-06: expected 'admin' to deeply equal 'user'"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-07-23-660Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC008",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "JWT rejected (implementation status)",
+        "error": "expected response to have status code 401 but got 200"
+      },
+      {
+        "assertion": "error schema minimum",
+        "error": "expected undefined to be a string"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-07-23-660Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC017",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 2,
+    "failures": [
+      {
+        "assertion": "Authorization denies access; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-07-23-660Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC007",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 2,
+    "failures": [
+      {
+        "assertion": "Authorization denies access; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-07-23-660Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC008",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "atomic rollback",
+        "error": "expected 1 to deeply equal +0"
+      }
+    ],
+    "databaseFailures": [
+      {
+        "case": "M5-FR16-TC008",
+        "expectedRows": 0,
+        "actualRows": 1,
+        "passed": false,
+        "rows": [
+          {
+            "name": "M5-FR16-TC008-0-M5_IMPORT",
+            "price": 0,
+            "description": "Mô tả",
+            "imageUrl": "",
+            "category_id": 1
+          }
+        ]
+      }
+    ],
+    "evidence": "reports/newman/2026-11-20T18-07-23-660Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC026",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "atomic rollback",
+        "error": "expected 1 to deeply equal +0"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-07-23-660Z/suite.json"
+  }
+]

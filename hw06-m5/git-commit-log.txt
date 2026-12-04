@@ -1,0 +1,3 @@
+BLOCKED: source export has no .git.
+Actual commands git status --short, git branch --show-current, git remote -v, git log -5 --oneline returned: fatal: not a git repository (or any of the parent directories): .git
+No commit hashes were generated or fabricated.

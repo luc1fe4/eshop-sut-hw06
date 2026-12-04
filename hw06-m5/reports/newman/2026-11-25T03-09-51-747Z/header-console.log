@@ -1,0 +1,78 @@
+{"at":"2026-11-25T03:09:52.542Z","messages":["X-Student-Id:","23120330","request:","SETUP-01 Verify isolated fixture user A (101) ready [helper]"]}
+{"at":"2026-11-25T03:09:52.676Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC001 Đọc profile user A"]}
+{"at":"2026-11-25T03:09:52.817Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC002 Đọc profile user B"]}
+{"at":"2026-11-25T03:09:52.895Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC003 Đọc profile admin"]}
+{"at":"2026-11-25T03:09:52.974Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC004 GET: thiếu JWT"]}
+{"at":"2026-11-25T03:09:53.068Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC005 GET: JWT sai"]}
+{"at":"2026-11-25T03:09:53.161Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC006 GET: JWT hết hạn"]}
+{"at":"2026-11-25T03:09:53.256Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC007 GET: JWT sửa payload"]}
+{"at":"2026-11-25T03:09:53.350Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC008 PUT: thiếu JWT"]}
+{"at":"2026-11-25T03:09:53.459Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC009 PUT: JWT sai"]}
+{"at":"2026-11-25T03:09:53.522Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC010 PUT: JWT hết hạn"]}
+{"at":"2026-11-25T03:09:53.586Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC011 PUT: JWT sửa payload"]}
+{"at":"2026-11-25T03:09:53.680Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC012 baseline [helper]"]}
+{"at":"2026-11-25T03:09:53.773Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC012 Phone 10 digits"]}
+{"at":"2026-11-25T03:09:53.867Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC012 verify [helper]"]}
+{"at":"2026-11-25T03:09:53.961Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC013 baseline [helper]"]}
+{"at":"2026-11-25T03:09:54.054Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC013 Phone 11 digits"]}
+{"at":"2026-11-25T03:09:54.148Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC013 verify [helper]"]}
+{"at":"2026-11-25T03:09:54.224Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC014 baseline [helper]"]}
+{"at":"2026-11-25T03:09:54.317Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC014 Tên tiếng Việt"]}
+{"at":"2026-11-25T03:09:54.395Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC014 verify [helper]"]}
+{"at":"2026-11-25T03:09:54.489Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC015 baseline [helper]"]}
+{"at":"2026-11-25T03:09:54.583Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC015 Địa chỉ có comma/quotes"]}
+{"at":"2026-11-25T03:09:54.677Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC015 verify [helper]"]}
+{"at":"2026-11-25T03:09:54.755Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC016 baseline [helper]"]}
+{"at":"2026-11-25T03:09:54.848Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC016 Tên SQL-like literal"]}
+{"at":"2026-11-25T03:09:54.928Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC016 verify [helper]"]}
+{"at":"2026-11-25T03:09:55.021Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC017 baseline [helper]"]}
+{"at":"2026-11-25T03:09:55.114Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC017 Update lặp cùng giá trị"]}
+{"at":"2026-11-25T03:09:55.207Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC017 verify [helper]"]}
+{"at":"2026-11-25T03:09:55.284Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC018 baseline [helper]"]}
+{"at":"2026-11-25T03:09:55.363Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC018 Cập nhật chỉ own hồ sơ với id B"]}
+{"at":"2026-11-25T03:09:55.456Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC018 verify [helper]"]}
+{"at":"2026-11-25T03:09:55.549Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC030 baseline [helper]"]}
+{"at":"2026-11-25T03:09:55.644Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC030 Không được đổi email"]}
+{"at":"2026-11-25T03:09:55.736Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC030 verify [helper]"]}
+{"at":"2026-11-25T03:09:55.814Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC031 baseline [helper]"]}
+{"at":"2026-11-25T03:09:55.907Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC031 Không đổi password"]}
+{"at":"2026-11-25T03:09:56.000Z","messages":["X-Student-Id:","23120330","request:","M5-FR04-TC031 verify [helper]"]}
+{"at":"2026-11-25T03:09:56.093Z","messages":["X-Student-Id:","23120330","request:","M5-FR11-TC001 List A nhiều orders"]}
+{"at":"2026-11-25T03:09:56.173Z","messages":["X-Student-Id:","23120330","request:","M5-FR11-TC002 List B có order"]}
+{"at":"2026-11-25T03:09:56.266Z","messages":["X-Student-Id:","23120330","request:","M5-FR11-TC003 List C không order"]}
+{"at":"2026-11-25T03:09:56.360Z","messages":["X-Student-Id:","23120330","request:","M5-FR11-TC004 /api/orders/my-orders: thiếu JWT"]}
+{"at":"2026-11-25T03:09:56.455Z","messages":["X-Student-Id:","23120330","request:","M5-FR11-TC005 /api/orders/my-orders: JWT sai"]}
+{"at":"2026-11-25T03:09:56.533Z","messages":["X-Student-Id:","23120330","request:","M5-FR11-TC006 /api/orders/my-orders: JWT hết hạn"]}
+{"at":"2026-11-25T03:09:56.626Z","messages":["X-Student-Id:","23120330","request:","M5-FR11-TC007 /api/orders/my-orders: JWT bị sửa"]}
+{"at":"2026-11-25T03:09:56.720Z","messages":["X-Student-Id:","23120330","request:","M5-FR11-TC012 Detail A own pending"]}
+{"at":"2026-11-25T03:09:56.815Z","messages":["X-Student-Id:","23120330","request:","M5-FR11-TC013 Detail A own delivered"]}
+{"at":"2026-11-25T03:09:56.908Z","messages":["X-Student-Id:","23120330","request:","M5-FR11-TC014 Detail B own canceled"]}
+{"at":"2026-11-25T03:09:57.003Z","messages":["X-Student-Id:","23120330","request:","M5-FR11-TC015 Detail A confirmed"]}
+{"at":"2026-11-25T03:09:57.099Z","messages":["X-Student-Id:","23120330","request:","M5-FR11-TC016 Detail A shipping"]}
+{"at":"2026-11-25T03:09:57.194Z","messages":["X-Student-Id:","23120330","request:","M5-FR11-TC034 Query user_id B không làm lộ orders B"]}
+{"at":"2026-11-25T03:09:57.288Z","messages":["X-Student-Id:","23120330","request:","M5-FR11-TC035 GET list lặp không mutate database"]}
+{"at":"2026-11-25T03:09:57.381Z","messages":["X-Student-Id:","23120330","request:","M5-FR16-TC001 Một dòng hợp lệ"]}
+{"at":"2026-11-25T03:09:57.473Z","messages":["X-Student-Id:","23120330","request:","M5-FR16-TC002 Hai dòng hợp lệ"]}
+{"at":"2026-11-25T03:09:57.568Z","messages":["X-Student-Id:","23120330","request:","M5-FR16-TC003 Anonymous"]}
+{"at":"2026-11-25T03:09:57.646Z","messages":["X-Student-Id:","23120330","request:","M5-FR16-TC004 Invalid JWT"]}
+{"at":"2026-11-25T03:09:57.740Z","messages":["X-Student-Id:","23120330","request:","M5-FR16-TC005 Expired JWT"]}
+{"at":"2026-11-25T03:09:57.818Z","messages":["X-Student-Id:","23120330","request:","M5-FR16-TC006 Tampered JWT"]}
+{"at":"2026-11-25T03:09:57.910Z","messages":["X-Student-Id:","23120330","request:","M5-FR16-TC013 Price alphabet"]}
+{"at":"2026-11-25T03:09:57.990Z","messages":["X-Student-Id:","23120330","request:","M5-FR16-TC014 Price null"]}
+{"at":"2026-11-25T03:09:58.067Z","messages":["X-Student-Id:","23120330","request:","M5-FR16-TC018 Name missing"]}
+{"at":"2026-11-25T03:09:58.161Z","messages":["X-Student-Id:","23120330","request:","M5-FR16-TC019 Name empty"]}
+{"at":"2026-11-25T03:09:58.268Z","messages":["X-Student-Id:","23120330","request:","M5-FR16-TC022 Description Unicode"]}
+{"at":"2026-11-25T03:09:58.363Z","messages":["X-Student-Id:","23120330","request:","M5-FR16-TC023 Comma/quote literal JSON"]}
+{"at":"2026-11-25T03:09:58.442Z","messages":["X-Student-Id:","23120330","request:","M5-FR16-TC024 SQL-like literal"]}
+{"at":"2026-11-25T03:09:58.535Z","messages":["X-Student-Id:","23120330","request:","M5-FR16-TC025 Formula-like literal"]}
+{"at":"2026-11-25T03:09:58.628Z","messages":["X-Student-Id:","23120330","request:","M5-FR16-TC028 Empty array"]}
+{"at":"2026-11-25T03:09:58.707Z","messages":["X-Student-Id:","23120330","request:","M5-FR16-TC029 products missing"]}
+{"at":"2026-11-25T03:09:58.785Z","messages":["X-Student-Id:","23120330","request:","M5-FR16-TC030 products null"]}
+{"at":"2026-11-25T03:09:58.862Z","messages":["X-Student-Id:","23120330","request:","M5-FR16-TC031 products object"]}
+{"at":"2026-11-25T03:09:58.956Z","messages":["X-Student-Id:","23120330","request:","CLEANUP-01 Verify User B (102) order history intact [helper]"]}
+{"at":"2026-11-25T03:09:59.284Z","messages":["X-Student-Id:","23120330","request:","M5 Data-Driven Ownership & State Verification"]}
+{"at":"2026-11-25T03:09:59.375Z","messages":["X-Student-Id:","23120330","request:","M5 Data-Driven Ownership & State Verification"]}
+{"at":"2026-11-25T03:09:59.412Z","messages":["X-Student-Id:","23120330","request:","M5 Data-Driven Ownership & State Verification"]}
+{"at":"2026-11-25T03:09:59.500Z","messages":["X-Student-Id:","23120330","request:","M5 Data-Driven Ownership & State Verification"]}
+{"at":"2026-11-25T03:09:59.593Z","messages":["X-Student-Id:","23120330","request:","M5 Data-Driven Ownership & State Verification"]}
+{"at":"2026-11-25T03:09:59.670Z","messages":["X-Student-Id:","23120330","request:","M5 Data-Driven Ownership & State Verification"]}

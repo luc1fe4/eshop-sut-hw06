@@ -1,0 +1,1976 @@
+[
+  {
+    "id": "M5-FR04-TC001",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "profile success",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "profile minimum derived schema",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC002",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "profile success",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "profile minimum derived schema",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC003",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "profile success",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "profile minimum derived schema",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC004",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "JWT rejected (implementation status)",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "error schema minimum",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC005",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "JWT rejected (implementation status)",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "error schema minimum",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC006",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "JWT rejected (implementation status)",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "error schema minimum",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC007",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "JWT rejected (implementation status)",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "error schema minimum",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC008",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "JWT rejected (implementation status)",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "error schema minimum",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC009",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "JWT rejected (implementation status)",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "error schema minimum",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC010",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "JWT rejected (implementation status)",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "error schema minimum",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC011",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "JWT rejected (implementation status)",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "error schema minimum",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC012",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "baseline ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "valid update accepted; forbidden fields must remain unchanged via verifier",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "read-after-write ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC013",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "baseline ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "valid update accepted; forbidden fields must remain unchanged via verifier",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "read-after-write ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC014",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "baseline ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "valid update accepted; forbidden fields must remain unchanged via verifier",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "read-after-write ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC015",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "baseline ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "valid update accepted; forbidden fields must remain unchanged via verifier",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "read-after-write ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC016",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "baseline ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "valid update accepted; forbidden fields must remain unchanged via verifier",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "read-after-write ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC017",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "baseline ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "valid update accepted; forbidden fields must remain unchanged via verifier",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "read-after-write ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC018",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "baseline ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "valid update accepted; forbidden fields must remain unchanged via verifier",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "read-after-write ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC019",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "baseline ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "invalid phone rejected; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "read-after-write ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC020",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "baseline ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "invalid phone rejected; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "read-after-write ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC021",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "baseline ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "invalid phone rejected; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "read-after-write ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC022",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "baseline ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "invalid phone rejected; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "read-after-write ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC023",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "baseline ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "invalid phone rejected; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "read-after-write ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC024",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "baseline ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "invalid phone rejected; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "read-after-write ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC025",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "baseline ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "invalid phone rejected; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "read-after-write ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC026",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "baseline ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "invalid phone rejected; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "read-after-write ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC027",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "baseline ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "invalid phone rejected; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "read-after-write ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC028",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "baseline ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "invalid phone rejected; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "read-after-write ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC029",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "baseline ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "invalid phone rejected; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "read-after-write ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC030",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "baseline ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "valid update accepted; forbidden fields must remain unchanged via verifier",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "read-after-write ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC031",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "baseline ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "valid update accepted; forbidden fields must remain unchanged via verifier",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "read-after-write ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC032",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "baseline ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "valid update accepted; forbidden fields must remain unchanged via verifier",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "read-after-write ready",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC033",
+    "feature": "FR04",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR04-TC034",
+    "feature": "FR04",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR04-TC035",
+    "feature": "FR04",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC001",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "list success",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "list minimum schema and ownership",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC002",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "list success",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "list minimum schema and ownership",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC003",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "list success",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "list minimum schema and ownership",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC004",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "JWT rejected (implementation status)",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "error schema minimum",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC005",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "JWT rejected (implementation status)",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "error schema minimum",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC006",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "JWT rejected (implementation status)",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "error schema minimum",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC007",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "JWT rejected (implementation status)",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "error schema minimum",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC008",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "JWT rejected (implementation status)",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "error schema minimum",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC009",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "JWT rejected (implementation status)",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "error schema minimum",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC010",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "JWT rejected (implementation status)",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "error schema minimum",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC011",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "JWT rejected (implementation status)",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "error schema minimum",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC012",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "detail success",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "detail minimum schema and fixture consistency",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC013",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "detail success",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "detail minimum schema and fixture consistency",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC014",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "detail success",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "detail minimum schema and fixture consistency",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC015",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "detail success",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "detail minimum schema and fixture consistency",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC016",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "detail success",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "detail minimum schema and fixture consistency",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC017",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 2,
+    "failures": [
+      {
+        "assertion": "Authorization denies access; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC018",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 2,
+    "failures": [
+      {
+        "assertion": "Authorization denies access; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC019",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 2,
+    "failures": [
+      {
+        "assertion": "Authorization denies access; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC020",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 2,
+    "failures": [
+      {
+        "assertion": "Authorization denies access; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC021",
+    "feature": "FR11",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC022",
+    "feature": "FR11",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC023",
+    "feature": "FR11",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC024",
+    "feature": "FR11",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC025",
+    "feature": "FR11",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC026",
+    "feature": "FR11",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC027",
+    "feature": "FR11",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC028",
+    "feature": "FR11",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC029",
+    "feature": "FR11",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC030",
+    "feature": "FR11",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC031",
+    "feature": "FR11",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC032",
+    "feature": "FR11",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC033",
+    "feature": "FR11",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC034",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "list success",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "list minimum schema and ownership",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC035",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "list success",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "list minimum schema and ownership",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC001",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "import response minimum implementation schema",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      },
+      {
+        "assertion": "valid batch inserted",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [
+      {
+        "case": "M5-FR16-TC001",
+        "expectedRows": 1,
+        "actualRows": 0,
+        "passed": false,
+        "rows": []
+      }
+    ],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC002",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "import response minimum implementation schema",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      },
+      {
+        "assertion": "valid batch inserted",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [
+      {
+        "case": "M5-FR16-TC002",
+        "expectedRows": 2,
+        "actualRows": 0,
+        "passed": false,
+        "rows": []
+      }
+    ],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC003",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "JWT rejected (implementation status)",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "error schema minimum",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC004",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "JWT rejected (implementation status)",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "error schema minimum",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC005",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "JWT rejected (implementation status)",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "error schema minimum",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC006",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "JWT rejected (implementation status)",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "error schema minimum",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC007",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 2,
+    "failures": [
+      {
+        "assertion": "Authorization denies access; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC008",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "import response minimum implementation schema",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      },
+      {
+        "assertion": "atomic rollback",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC009",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "import response minimum implementation schema",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      },
+      {
+        "assertion": "atomic rollback",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC010",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "import response minimum implementation schema",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      },
+      {
+        "assertion": "valid batch inserted",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [
+      {
+        "case": "M5-FR16-TC010",
+        "expectedRows": 1,
+        "actualRows": 0,
+        "passed": false,
+        "rows": []
+      }
+    ],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC011",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "import response minimum implementation schema",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      },
+      {
+        "assertion": "valid batch inserted",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [
+      {
+        "case": "M5-FR16-TC011",
+        "expectedRows": 1,
+        "actualRows": 0,
+        "passed": false,
+        "rows": []
+      }
+    ],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC012",
+    "feature": "FR16",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR16-TC013",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "import response minimum implementation schema",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      },
+      {
+        "assertion": "atomic rollback",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC014",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "import response minimum implementation schema",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      },
+      {
+        "assertion": "atomic rollback",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC015",
+    "feature": "FR16",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR16-TC016",
+    "feature": "FR16",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR16-TC017",
+    "feature": "FR16",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR16-TC018",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "import response minimum implementation schema",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      },
+      {
+        "assertion": "atomic rollback",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC019",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "import response minimum implementation schema",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      },
+      {
+        "assertion": "atomic rollback",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC020",
+    "feature": "FR16",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR16-TC021",
+    "feature": "FR16",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR16-TC022",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "import response minimum implementation schema",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      },
+      {
+        "assertion": "valid batch inserted",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [
+      {
+        "case": "M5-FR16-TC022",
+        "expectedRows": 1,
+        "actualRows": 0,
+        "passed": false,
+        "rows": []
+      }
+    ],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC023",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "import response minimum implementation schema",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      },
+      {
+        "assertion": "valid batch inserted",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [
+      {
+        "case": "M5-FR16-TC023",
+        "expectedRows": 1,
+        "actualRows": 0,
+        "passed": false,
+        "rows": []
+      }
+    ],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC024",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "import response minimum implementation schema",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      },
+      {
+        "assertion": "valid batch inserted",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [
+      {
+        "case": "M5-FR16-TC024",
+        "expectedRows": 1,
+        "actualRows": 0,
+        "passed": false,
+        "rows": []
+      }
+    ],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC025",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "import response minimum implementation schema",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      },
+      {
+        "assertion": "valid batch inserted",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [
+      {
+        "case": "M5-FR16-TC025",
+        "expectedRows": 1,
+        "actualRows": 0,
+        "passed": false,
+        "rows": []
+      }
+    ],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC026",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "import response minimum implementation schema",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      },
+      {
+        "assertion": "atomic rollback",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC027",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "import response minimum implementation schema",
+        "error": "expected response body to be a valid json but got error \"undefined\" is not valid JSON"
+      },
+      {
+        "assertion": "atomic rollback",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC028",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "empty/invalid container rejected",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "error string",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC029",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "empty/invalid container rejected",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "error string",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC030",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "empty/invalid container rejected",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "error string",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC031",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "empty/invalid container rejected",
+        "error": "expected PostmanResponse{ …(5) } to have property 'code'"
+      },
+      {
+        "assertion": "error string",
+        "error": "\"undefined\" is not valid JSON"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-04-04-061Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC032",
+    "feature": "FR16",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR16-TC033",
+    "feature": "FR16",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR16-TC034",
+    "feature": "FR16",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR16-TC035",
+    "feature": "FR16",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  }
+]

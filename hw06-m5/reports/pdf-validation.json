@@ -1,0 +1,20 @@
+[
+  {
+    "file": "Main_Report.pdf",
+    "pages": 7,
+    "text_chars": 14913,
+    "has_vietnamese": true
+  },
+  {
+    "file": "AI_Audit_Report.pdf",
+    "pages": 2,
+    "text_chars": 3875,
+    "has_vietnamese": true
+  },
+  {
+    "file": "AI_Critique_Draft.pdf",
+    "pages": 1,
+    "text_chars": 1625,
+    "has_vietnamese": true
+  }
+]

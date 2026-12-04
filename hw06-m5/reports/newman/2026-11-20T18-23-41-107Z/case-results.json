@@ -1,0 +1,1337 @@
+[
+  {
+    "id": "M5-FR04-TC001",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC002",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC003",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC004",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC005",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC006",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC007",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC008",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC009",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC010",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC011",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC012",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC013",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC014",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC015",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC016",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC017",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC018",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC019",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "invalid phone rejected; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "phone: expected '012345678' to deeply equal '0912345678'"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC020",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "invalid phone rejected; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "phone: expected '012345678901' to deeply equal '012345678'"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC021",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "invalid phone rejected; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "phone: expected '1912345678' to deeply equal '012345678901'"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC022",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "invalid phone rejected; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "phone: expected '0abcdefghi' to deeply equal '1912345678'"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC023",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "invalid phone rejected; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "phone: expected '09123 5678' to deeply equal '0abcdefghi'"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC024",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "invalid phone rejected; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "phone: expected '+84912345678' to deeply equal '09123 5678'"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC025",
+    "feature": "FR04",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR04-TC026",
+    "feature": "FR04",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR04-TC027",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "invalid phone rejected; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "phone: expected '912345678' to deeply equal '+84912345678'"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC028",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "invalid phone rejected; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      },
+      {
+        "assertion": "persistent state oracle",
+        "error": "phone: expected '[object Object]' to deeply equal '912345678'"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC029",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "invalid phone rejected; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC030",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC031",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC032",
+    "feature": "FR04",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 3,
+    "assertions": 7,
+    "failures": [
+      {
+        "assertion": "persistent state oracle",
+        "error": "role immutable SEC-06: expected 'admin' to deeply equal 'user'"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR04-TC033",
+    "feature": "FR04",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR04-TC034",
+    "feature": "FR04",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR04-TC035",
+    "feature": "FR04",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC001",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC002",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC003",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC004",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC005",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC006",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC007",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC008",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "JWT rejected (implementation status)",
+        "error": "expected response to have status code 401 but got 200"
+      },
+      {
+        "assertion": "error schema minimum",
+        "error": "expected undefined to be a string"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC009",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "JWT rejected (implementation status)",
+        "error": "expected response to have status code 403 but got 200"
+      },
+      {
+        "assertion": "error schema minimum",
+        "error": "expected undefined to be a string"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC010",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "JWT rejected (implementation status)",
+        "error": "expected response to have status code 403 but got 200"
+      },
+      {
+        "assertion": "error schema minimum",
+        "error": "expected undefined to be a string"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC011",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "JWT rejected (implementation status)",
+        "error": "expected response to have status code 403 but got 200"
+      },
+      {
+        "assertion": "error schema minimum",
+        "error": "expected undefined to be a string"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC012",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC013",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC014",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC015",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC016",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC017",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 2,
+    "failures": [
+      {
+        "assertion": "Authorization denies access; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC018",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 2,
+    "failures": [
+      {
+        "assertion": "Authorization denies access; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC019",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 2,
+    "failures": [
+      {
+        "assertion": "Authorization denies access; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC020",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 2,
+    "failures": [
+      {
+        "assertion": "Authorization denies access; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      }
+    ],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC021",
+    "feature": "FR11",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC022",
+    "feature": "FR11",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC023",
+    "feature": "FR11",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC024",
+    "feature": "FR11",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC025",
+    "feature": "FR11",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC026",
+    "feature": "FR11",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC027",
+    "feature": "FR11",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC028",
+    "feature": "FR11",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC029",
+    "feature": "FR11",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC030",
+    "feature": "FR11",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC031",
+    "feature": "FR11",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC032",
+    "feature": "FR11",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC033",
+    "feature": "FR11",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR11-TC034",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR11-TC035",
+    "feature": "FR11",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC001",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC002",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC003",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC004",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC005",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC006",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC007",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 2,
+    "failures": [
+      {
+        "assertion": "Authorization denies access; exact code unspecified",
+        "error": "expected false to deeply equal true"
+      }
+    ],
+    "databaseFailures": [
+      {
+        "case": "M5-FR16-TC007",
+        "expectedRows": 0,
+        "actualRows": 1,
+        "passed": false,
+        "rows": [
+          {
+            "name": "M5-FR16-TC007-0-M5_IMPORT",
+            "price": 10000,
+            "description": "Mô tả",
+            "imageUrl": "",
+            "category_id": 1
+          }
+        ]
+      }
+    ],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC008",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "atomic rollback",
+        "error": "expected 1 to deeply equal +0"
+      }
+    ],
+    "databaseFailures": [
+      {
+        "case": "M5-FR16-TC008",
+        "expectedRows": 0,
+        "actualRows": 1,
+        "passed": false,
+        "rows": [
+          {
+            "name": "M5-FR16-TC008-0-M5_IMPORT",
+            "price": 0,
+            "description": "Mô tả",
+            "imageUrl": "",
+            "category_id": 1
+          }
+        ]
+      }
+    ],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC009",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "atomic rollback",
+        "error": "expected 1 to deeply equal +0"
+      }
+    ],
+    "databaseFailures": [
+      {
+        "case": "M5-FR16-TC009",
+        "expectedRows": 0,
+        "actualRows": 1,
+        "passed": false,
+        "rows": [
+          {
+            "name": "M5-FR16-TC009-0-M5_IMPORT",
+            "price": -1,
+            "description": "Mô tả",
+            "imageUrl": "",
+            "category_id": 1
+          }
+        ]
+      }
+    ],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC010",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC011",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC012",
+    "feature": "FR16",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR16-TC013",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "atomic rollback",
+        "error": "expected 1 to deeply equal +0"
+      }
+    ],
+    "databaseFailures": [
+      {
+        "case": "M5-FR16-TC013",
+        "expectedRows": 0,
+        "actualRows": 1,
+        "passed": false,
+        "rows": [
+          {
+            "name": "M5-FR16-TC013-0-M5_IMPORT",
+            "price": "abc",
+            "description": "Mô tả",
+            "imageUrl": "",
+            "category_id": 1
+          }
+        ]
+      }
+    ],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC014",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "atomic rollback",
+        "error": "expected 1 to deeply equal +0"
+      }
+    ],
+    "databaseFailures": [
+      {
+        "case": "M5-FR16-TC014",
+        "expectedRows": 0,
+        "actualRows": 1,
+        "passed": false,
+        "rows": [
+          {
+            "name": "M5-FR16-TC014-0-M5_IMPORT",
+            "price": null,
+            "description": "Mô tả",
+            "imageUrl": "",
+            "category_id": 1
+          }
+        ]
+      }
+    ],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC015",
+    "feature": "FR16",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR16-TC016",
+    "feature": "FR16",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR16-TC017",
+    "feature": "FR16",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR16-TC018",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC019",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC020",
+    "feature": "FR16",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR16-TC021",
+    "feature": "FR16",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR16-TC022",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC023",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC024",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC025",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC026",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "atomic rollback",
+        "error": "expected 1 to deeply equal +0"
+      }
+    ],
+    "databaseFailures": [
+      {
+        "case": "M5-FR16-TC026",
+        "expectedRows": 0,
+        "actualRows": 1,
+        "passed": false,
+        "rows": [
+          {
+            "name": "M5-FR16-TC026-0-M5_IMPORT",
+            "price": 10000,
+            "description": "Mô tả",
+            "imageUrl": "",
+            "category_id": 1
+          }
+        ]
+      }
+    ],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC027",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "FAILED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [
+      {
+        "assertion": "atomic rollback",
+        "error": "expected 2 to deeply equal +0"
+      }
+    ],
+    "databaseFailures": [
+      {
+        "case": "M5-FR16-TC027",
+        "expectedRows": 0,
+        "actualRows": 2,
+        "passed": false,
+        "rows": [
+          {
+            "name": "M5-FR16-TC027-0-M5_IMPORT",
+            "price": 10000,
+            "description": "Mô tả",
+            "imageUrl": "",
+            "category_id": 1
+          },
+          {
+            "name": "M5-FR16-TC027-1-M5_IMPORT",
+            "price": -1,
+            "description": "Mô tả",
+            "imageUrl": "",
+            "category_id": 1
+          }
+        ]
+      }
+    ],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC028",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC029",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC030",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC031",
+    "feature": "FR16",
+    "status": "EXECUTED",
+    "result": "PASSED",
+    "requests": 1,
+    "assertions": 3,
+    "failures": [],
+    "databaseFailures": [],
+    "evidence": "reports/newman/2026-11-20T18-23-41-107Z/suite.json"
+  },
+  {
+    "id": "M5-FR16-TC032",
+    "feature": "FR16",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR16-TC033",
+    "feature": "FR16",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR16-TC034",
+    "feature": "FR16",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  },
+  {
+    "id": "M5-FR16-TC035",
+    "feature": "FR16",
+    "status": "BLOCKED",
+    "passed": false,
+    "reason": "UNSPECIFIED contract; not executed"
+  }
+]

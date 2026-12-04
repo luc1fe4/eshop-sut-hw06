@@ -1,0 +1,33 @@
+{
+  "finished_at": "2026-11-20T18:08:39.771Z",
+  "generated": 105,
+  "humanReviewed": 0,
+  "studentAuthored": 0,
+  "executed": 7,
+  "passed": 0,
+  "failed": 7,
+  "blocked": 0,
+  "mainRequests": {
+    "total": 11,
+    "pending": 0,
+    "failed": 0
+  },
+  "mainAssertions": {
+    "total": 27,
+    "pending": 0,
+    "failed": 9
+  },
+  "dataDrivenRequests": {
+    "total": 2,
+    "pending": 0,
+    "failed": 0
+  },
+  "dataDrivenAssertions": {
+    "total": 4,
+    "pending": 0,
+    "failed": 0
+  },
+  "databaseAssertions": 5,
+  "databaseFailed": 3,
+  "controlledDemo": false
+}

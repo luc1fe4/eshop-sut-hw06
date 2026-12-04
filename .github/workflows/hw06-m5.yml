@@ -1,0 +1,84 @@
+name: HW06 M5 API Testing CI
+on:
+  workflow_dispatch:
+    inputs:
+      demo_fail:
+        description: Inject exactly one controlled failing test case on CI baseline
+        type: boolean
+        default: false
+  push:
+    paths: ['hw06-m5/**', 'backend/**', '.github/workflows/hw06-m5.yml']
+  pull_request:
+    paths: ['hw06-m5/**', 'backend/**', '.github/workflows/hw06-m5.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  ci-regression-gate:
+    name: CI Regression Gate (61 Baseline + 6 Data-Driven)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: hw06-m5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: hw06-m5/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Run CI baseline regression suite (Pass or 1-Fail Demo)
+        env:
+          STUDENT_ID: '23120330'
+          CI_MODE: 'baseline'
+          DEMO_FAIL: ${{ inputs.demo_fail && '1' || '0' }}
+        run: |
+          set -o pipefail
+          node scripts/run-suite.cjs --ci-baseline 2>&1 | tee ci-baseline-console.log
+      - name: Upload CI baseline Newman reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m5-ci-baseline-${{ github.sha }}
+          path: |
+            hw06-m5/reports/newman/
+            hw06-m5/reports/ci-baseline-pass-run.json
+            hw06-m5/reports/ci-demo-fail-run.json
+            hw06-m5/ci-baseline-console.log
+          if-no-files-found: warn
+
+  full-bug-discovery-audit:
+    name: Full Contract & Bug-Discovery Suite (92 Cases)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: hw06-m5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: hw06-m5/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Run full 92-case contract suite on isolated SUT
+        continue-on-error: true
+        env:
+          STUDENT_ID: '23120330'
+        run: |
+          set -o pipefail
+          node scripts/run-suite.cjs 2>&1 | tee execution-console.log
+      - name: Upload full Newman HTML/JSON reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m5-full-audit-${{ github.sha }}
+          path: |
+            hw06-m5/reports/newman/
+            hw06-m5/reports/latest-run.json
+            hw06-m5/execution-console.log
+          if-no-files-found: warn

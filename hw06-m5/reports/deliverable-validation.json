@@ -1,0 +1,148 @@
+{
+  "executed_at": "2026-11-25T03:13:32.980846+00:00",
+  "checks": [
+    {
+      "check": "all source files and original DB unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "105 cases, 35 each",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "original preserved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "human approval not fabricated",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "105 audit proposals separate from human review",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "audit proposals cover VALID, INCOMPLETE, and INVALID",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "every request has student header",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no feature scope expansion",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "central header pre-request",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "setup and cleanup folders populated",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "saved mock server examples present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no tokens in committed template",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "case counts from actual final run",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "all actual header events match student ID",
+      "passed": true,
+      "detail": "123"
+    },
+    {
+      "check": "actual hosts loopback",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "real HTTP no transport failures",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "data-driven suite 6 iterations all pass",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CI baseline pass run 52/52 PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CI controlled 1-fail run 51 PASS / 1 FAIL",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reproduction 7 unique cases",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "8 local confirmed bug drafts, no published URLs invented",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "OpenAPI 3.0.3 spec and audit present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Excel contains 7 sheets",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Excel formula summary exported",
+      "passed": true,
+      "detail": "36"
+    },
+    {
+      "check": "three nonempty PDFs",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "skill frontmatter manually validated",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "critique 200-300 words",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "exported text contains no JWT fixture secrets",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "limitations": [
+    "Human review (105 cases), 15 student-authored extensions, self-drawn diagram, authentic Postman UI screenshots, public GitHub repo/Issues/Actions runs, and final self-assessed grade remain pending student action."
+  ]
+}
