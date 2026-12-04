@@ -1,0 +1,373 @@
+[
+  {
+    "id": "M5-FR16-TC001",
+    "issue": "Shared mutable fixture aliasing trong AI builder làm prefix bị ghi đè",
+    "original_input": {
+      "products": [
+        {
+          "name": "M5-FR16-TC032-1-M5-FR16-TC032-0-M5-FR16-TC027-0-M5-FR16-TC026-0-M5-FR16-TC007-0-M5-FR16-TC006-0-M5-FR16-TC005-0-M5-FR16-TC004-0-M5-FR16-TC003-0-M5-FR16-TC002-0-M5-FR16-TC001-0-M5_IMPORT",
+          "price": 10000,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        }
+      ]
+    },
+    "corrected_ai_input": {
+      "products": [
+        {
+          "name": "M5-FR16-TC001-0-M5_IMPORT",
+          "price": 10000,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        }
+      ]
+    },
+    "classification_proposed": "INVALID",
+    "human_classification": null,
+    "approval": "PENDING_HUMAN_REVIEW"
+  },
+  {
+    "id": "M5-FR16-TC002",
+    "issue": "Shared mutable fixture aliasing trong AI builder làm prefix bị ghi đè",
+    "original_input": {
+      "products": [
+        {
+          "name": "M5-FR16-TC032-1-M5-FR16-TC032-0-M5-FR16-TC027-0-M5-FR16-TC026-0-M5-FR16-TC007-0-M5-FR16-TC006-0-M5-FR16-TC005-0-M5-FR16-TC004-0-M5-FR16-TC003-0-M5-FR16-TC002-0-M5-FR16-TC001-0-M5_IMPORT",
+          "price": 10000,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        },
+        {
+          "name": "M5-FR16-TC002-1-M5_IMPORT_2",
+          "price": 20000,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        }
+      ]
+    },
+    "corrected_ai_input": {
+      "products": [
+        {
+          "name": "M5-FR16-TC002-0-M5_IMPORT",
+          "price": 10000,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        },
+        {
+          "name": "M5-FR16-TC002-1-M5_IMPORT_2",
+          "price": 20000,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        }
+      ]
+    },
+    "classification_proposed": "INVALID",
+    "human_classification": null,
+    "approval": "PENDING_HUMAN_REVIEW"
+  },
+  {
+    "id": "M5-FR16-TC003",
+    "issue": "Shared mutable fixture aliasing trong AI builder làm prefix bị ghi đè",
+    "original_input": {
+      "products": [
+        {
+          "name": "M5-FR16-TC032-1-M5-FR16-TC032-0-M5-FR16-TC027-0-M5-FR16-TC026-0-M5-FR16-TC007-0-M5-FR16-TC006-0-M5-FR16-TC005-0-M5-FR16-TC004-0-M5-FR16-TC003-0-M5-FR16-TC002-0-M5-FR16-TC001-0-M5_IMPORT",
+          "price": 10000,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        }
+      ]
+    },
+    "corrected_ai_input": {
+      "products": [
+        {
+          "name": "M5-FR16-TC003-0-M5_IMPORT",
+          "price": 10000,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        }
+      ]
+    },
+    "classification_proposed": "INVALID",
+    "human_classification": null,
+    "approval": "PENDING_HUMAN_REVIEW"
+  },
+  {
+    "id": "M5-FR16-TC004",
+    "issue": "Shared mutable fixture aliasing trong AI builder làm prefix bị ghi đè",
+    "original_input": {
+      "products": [
+        {
+          "name": "M5-FR16-TC032-1-M5-FR16-TC032-0-M5-FR16-TC027-0-M5-FR16-TC026-0-M5-FR16-TC007-0-M5-FR16-TC006-0-M5-FR16-TC005-0-M5-FR16-TC004-0-M5-FR16-TC003-0-M5-FR16-TC002-0-M5-FR16-TC001-0-M5_IMPORT",
+          "price": 10000,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        }
+      ]
+    },
+    "corrected_ai_input": {
+      "products": [
+        {
+          "name": "M5-FR16-TC004-0-M5_IMPORT",
+          "price": 10000,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        }
+      ]
+    },
+    "classification_proposed": "INVALID",
+    "human_classification": null,
+    "approval": "PENDING_HUMAN_REVIEW"
+  },
+  {
+    "id": "M5-FR16-TC005",
+    "issue": "Shared mutable fixture aliasing trong AI builder làm prefix bị ghi đè",
+    "original_input": {
+      "products": [
+        {
+          "name": "M5-FR16-TC032-1-M5-FR16-TC032-0-M5-FR16-TC027-0-M5-FR16-TC026-0-M5-FR16-TC007-0-M5-FR16-TC006-0-M5-FR16-TC005-0-M5-FR16-TC004-0-M5-FR16-TC003-0-M5-FR16-TC002-0-M5-FR16-TC001-0-M5_IMPORT",
+          "price": 10000,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        }
+      ]
+    },
+    "corrected_ai_input": {
+      "products": [
+        {
+          "name": "M5-FR16-TC005-0-M5_IMPORT",
+          "price": 10000,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        }
+      ]
+    },
+    "classification_proposed": "INVALID",
+    "human_classification": null,
+    "approval": "PENDING_HUMAN_REVIEW"
+  },
+  {
+    "id": "M5-FR16-TC006",
+    "issue": "Shared mutable fixture aliasing trong AI builder làm prefix bị ghi đè",
+    "original_input": {
+      "products": [
+        {
+          "name": "M5-FR16-TC032-1-M5-FR16-TC032-0-M5-FR16-TC027-0-M5-FR16-TC026-0-M5-FR16-TC007-0-M5-FR16-TC006-0-M5-FR16-TC005-0-M5-FR16-TC004-0-M5-FR16-TC003-0-M5-FR16-TC002-0-M5-FR16-TC001-0-M5_IMPORT",
+          "price": 10000,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        }
+      ]
+    },
+    "corrected_ai_input": {
+      "products": [
+        {
+          "name": "M5-FR16-TC006-0-M5_IMPORT",
+          "price": 10000,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        }
+      ]
+    },
+    "classification_proposed": "INVALID",
+    "human_classification": null,
+    "approval": "PENDING_HUMAN_REVIEW"
+  },
+  {
+    "id": "M5-FR16-TC007",
+    "issue": "Shared mutable fixture aliasing trong AI builder làm prefix bị ghi đè",
+    "original_input": {
+      "products": [
+        {
+          "name": "M5-FR16-TC032-1-M5-FR16-TC032-0-M5-FR16-TC027-0-M5-FR16-TC026-0-M5-FR16-TC007-0-M5-FR16-TC006-0-M5-FR16-TC005-0-M5-FR16-TC004-0-M5-FR16-TC003-0-M5-FR16-TC002-0-M5-FR16-TC001-0-M5_IMPORT",
+          "price": 10000,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        }
+      ]
+    },
+    "corrected_ai_input": {
+      "products": [
+        {
+          "name": "M5-FR16-TC007-0-M5_IMPORT",
+          "price": 10000,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        }
+      ]
+    },
+    "classification_proposed": "INVALID",
+    "human_classification": null,
+    "approval": "PENDING_HUMAN_REVIEW"
+  },
+  {
+    "id": "M5-FR16-TC026",
+    "issue": "Shared mutable fixture aliasing trong AI builder làm prefix bị ghi đè",
+    "original_input": {
+      "products": [
+        {
+          "name": "M5-FR16-TC032-1-M5-FR16-TC032-0-M5-FR16-TC027-0-M5-FR16-TC026-0-M5-FR16-TC007-0-M5-FR16-TC006-0-M5-FR16-TC005-0-M5-FR16-TC004-0-M5-FR16-TC003-0-M5-FR16-TC002-0-M5-FR16-TC001-0-M5_IMPORT",
+          "price": 10000,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        },
+        {
+          "name": "",
+          "price": 10000,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        }
+      ]
+    },
+    "corrected_ai_input": {
+      "products": [
+        {
+          "name": "M5-FR16-TC026-0-M5_IMPORT",
+          "price": 10000,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        },
+        {
+          "name": "",
+          "price": 10000,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        }
+      ]
+    },
+    "classification_proposed": "INVALID",
+    "human_classification": null,
+    "approval": "PENDING_HUMAN_REVIEW"
+  },
+  {
+    "id": "M5-FR16-TC027",
+    "issue": "Shared mutable fixture aliasing trong AI builder làm prefix bị ghi đè",
+    "original_input": {
+      "products": [
+        {
+          "name": "M5-FR16-TC032-1-M5-FR16-TC032-0-M5-FR16-TC027-0-M5-FR16-TC026-0-M5-FR16-TC007-0-M5-FR16-TC006-0-M5-FR16-TC005-0-M5-FR16-TC004-0-M5-FR16-TC003-0-M5-FR16-TC002-0-M5-FR16-TC001-0-M5_IMPORT",
+          "price": 10000,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        },
+        {
+          "name": "M5-FR16-TC027-1-M5_IMPORT",
+          "price": -1,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        }
+      ]
+    },
+    "corrected_ai_input": {
+      "products": [
+        {
+          "name": "M5-FR16-TC027-0-M5_IMPORT",
+          "price": 10000,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        },
+        {
+          "name": "M5-FR16-TC027-1-M5_IMPORT",
+          "price": -1,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        }
+      ]
+    },
+    "classification_proposed": "INVALID",
+    "human_classification": null,
+    "approval": "PENDING_HUMAN_REVIEW"
+  },
+  {
+    "id": "M5-FR16-TC031",
+    "issue": "Shared mutable fixture aliasing trong AI builder làm prefix bị ghi đè",
+    "original_input": {
+      "products": {
+        "name": "M5-FR16-TC032-1-M5-FR16-TC032-0-M5-FR16-TC027-0-M5-FR16-TC026-0-M5-FR16-TC007-0-M5-FR16-TC006-0-M5-FR16-TC005-0-M5-FR16-TC004-0-M5-FR16-TC003-0-M5-FR16-TC002-0-M5-FR16-TC001-0-M5_IMPORT",
+        "price": 10000,
+        "description": "Mô tả",
+        "imageUrl": "",
+        "category_id": 1
+      }
+    },
+    "corrected_ai_input": {
+      "products": {
+        "name": "M5_IMPORT",
+        "price": 10000,
+        "description": "Mô tả",
+        "imageUrl": "",
+        "category_id": 1
+      }
+    },
+    "classification_proposed": "INVALID",
+    "human_classification": null,
+    "approval": "PENDING_HUMAN_REVIEW"
+  },
+  {
+    "id": "M5-FR16-TC032",
+    "issue": "Shared mutable fixture aliasing trong AI builder làm prefix bị ghi đè",
+    "original_input": {
+      "products": [
+        {
+          "name": "M5-FR16-TC032-1-M5-FR16-TC032-0-M5-FR16-TC027-0-M5-FR16-TC026-0-M5-FR16-TC007-0-M5-FR16-TC006-0-M5-FR16-TC005-0-M5-FR16-TC004-0-M5-FR16-TC003-0-M5-FR16-TC002-0-M5-FR16-TC001-0-M5_IMPORT",
+          "price": 10000,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        },
+        {
+          "name": "M5-FR16-TC032-1-M5-FR16-TC032-0-M5-FR16-TC027-0-M5-FR16-TC026-0-M5-FR16-TC007-0-M5-FR16-TC006-0-M5-FR16-TC005-0-M5-FR16-TC004-0-M5-FR16-TC003-0-M5-FR16-TC002-0-M5-FR16-TC001-0-M5_IMPORT",
+          "price": 10000,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        }
+      ]
+    },
+    "corrected_ai_input": {
+      "products": [
+        {
+          "name": "M5-FR16-TC032-1-M5-FR16-TC032-0-M5_IMPORT",
+          "price": 10000,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        },
+        {
+          "name": "M5-FR16-TC032-1-M5-FR16-TC032-0-M5_IMPORT",
+          "price": 10000,
+          "description": "Mô tả",
+          "imageUrl": "",
+          "category_id": 1
+        }
+      ]
+    },
+    "classification_proposed": "INVALID",
+    "human_classification": null,
+    "approval": "PENDING_HUMAN_REVIEW"
+  }
+]
